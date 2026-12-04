@@ -28,7 +28,7 @@ function getDemoParams(): BattleParams {
   return {
     listId: list ? list.id : 'demo', listName: list ? list.name : '課堂熱身',
     words: list && list.words.length >= 4 ? list.words : DEMO_WORDS,
-    config: copyConfig(DEFAULT_CONFIG), chars: { p1: 'blaze', p2: 'frost' }, names: { p1: '', p2: '' },
+    config: copyConfig(DEFAULT_CONFIG), chars: { p1: 'torchbun', p2: 'bubblefin' }, names: { p1: '', p2: '' },
   };
 }
 function modeText(config: BattleConfig): string { return config.mode === 'zh2en' ? '中 → 英' : config.mode === 'mixed' ? '混合題型' : '英 → 中'; }
@@ -181,7 +181,7 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
     combo(player, 0); feedback(player, '超時！', 'timeout'); ctx.audio.play('timeout');
   };
   const projectile = (from: PlayerId): void => {
-    const element = chars[from].element; const count = element === 'ice' ? 3 : 1;
+    const element = chars[from].element; const count = element === 'ice' || element === 'grass' ? 3 : 1;
     for (let i = 0; i < count; i += 1) {
       const fx = h('div', { class: `bt-projectile bt-${element} bt-projectile-${from}` }); if (count === 3) fx.style.marginTop = `${(i - 1) * 28}px`;
       ui.effects.appendChild(fx); later(() => fx.remove(), 430);

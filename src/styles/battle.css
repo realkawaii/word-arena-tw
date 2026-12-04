@@ -156,6 +156,12 @@
 .bt-ice.bt-projectile-p1 { left: 520px; }
 .bt-ice.bt-projectile-p2 { left: auto; right: 520px; }
 .bt-thunder { height: 90px; border-radius: 0; background: #e3fcff; clip-path: polygon(38% 0,63% 0,49% 36%,72% 36%,23% 100%,40% 55%,18% 55%); box-shadow: 0 0 25px #91f7ff; }
+.bt-water { width: 70px; height: 46px; background: radial-gradient(ellipse at 30% 40%,#fff 0,#bfe9ff 18%,#3aa0ff 55%,transparent 72%); box-shadow: 0 0 20px #3aa0ff; }
+.bt-grass { width: 52px; height: 30px; left: 0; border-radius: 0 100% 0 100%; background: linear-gradient(135deg,#d6ff9a,#5fd068 55%,#2f9a3e); box-shadow: 0 0 14px #7be36a; }
+.bt-grass.bt-projectile-p1 { left: 520px; }
+.bt-grass.bt-projectile-p2 { left: auto; right: 520px; }
+.bt-wind { background: transparent; border: 7px solid #c9fff0; border-left-color: transparent; border-bottom-color: transparent; box-shadow: 0 0 22px #36d1a8; animation-name: bt-ring-fly; }
+.bt-ghost { width: 56px; height: 56px; background: radial-gradient(circle at 50% 50%,#fff6d0 0,#ffd77a 22%,#b36bff 55%,transparent 72%); box-shadow: 0 0 26px #b36bff; }
 .bt-steel { background: transparent; border: 6px solid #d2baff; box-shadow: 0 0 25px #9d6fff,inset 0 0 18px #a777ff; animation-name: bt-ring-fly; }
 .bt-impact { position: absolute; z-index: 17; top: 254px; width: 115px; height: 115px; border-radius: 50%; background: repeating-conic-gradient(from 0deg,rgba(255,247,191,.95) 0deg 5deg,transparent 5deg 22deg); animation: bt-impact .48s ease-out forwards; }
 .bt-impact-p1 { left: 300px; }

@@ -159,7 +159,17 @@ export interface IBattleEngine {
 // 介面之間傳的引數
 // ---------------------------------------------------------------------
 
-export type CharacterId = 'blaze' | 'frost' | 'volt' | 'titan';
+export const CHARACTER_ID_LIST = [
+  'torchbun',
+  'bubblefin',
+  'sproutfawn',
+  'voltmoth',
+  'frostmochi',
+  'boltshell',
+  'puffwing',
+  'lanternwisp',
+] as const;
+export type CharacterId = (typeof CHARACTER_ID_LIST)[number];
 
 export interface BattleParams {
   listId: string;

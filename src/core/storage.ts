@@ -1,5 +1,5 @@
 import { SAMPLE_LISTS } from '../data/samples';
-import { DEFAULT_CONFIG, type CharacterId, type Settings, type WordList } from './types';
+import { CHARACTER_ID_LIST, DEFAULT_CONFIG, type CharacterId, type Settings, type WordList } from './types';
 
 const KEY_LISTS = 'wordarena.lists.v1';
 const KEY_SETTINGS = 'wordarena.settings.v1';
@@ -7,7 +7,7 @@ const KEY_SETTINGS = 'wordarena.settings.v1';
 const memStore: Record<string, string> = {};
 
 function isCharId(v: unknown): v is CharacterId {
-  return v === 'blaze' || v === 'frost' || v === 'volt' || v === 'titan';
+  return typeof v === 'string' && (CHARACTER_ID_LIST as readonly string[]).indexOf(v) >= 0;
 }
 
 function readKey(key: string): string | null {
@@ -48,7 +48,7 @@ function defaultSettings(): Settings {
       mode: DEFAULT_CONFIG.mode,
     },
     lastListId: null,
-    chars: { p1: 'blaze', p2: 'frost' },
+    chars: { p1: 'torchbun', p2: 'bubblefin' },
     names: { p1: '', p2: '' },
     muted: false,
     bgm: true,
@@ -172,8 +172,8 @@ export function loadSettings(): Settings {
       if (typeof p.names.p2 === 'string') d.names.p2 = p.names.p2;
     }
     if (p.chars && typeof p.chars === 'object') {
-      d.chars.p1 = isCharId(p.chars.p1) ? p.chars.p1 : 'blaze';
-      d.chars.p2 = isCharId(p.chars.p2) ? p.chars.p2 : 'frost';
+      d.chars.p1 = isCharId(p.chars.p1) ? p.chars.p1 : 'torchbun';
+      d.chars.p2 = isCharId(p.chars.p2) ? p.chars.p2 : 'bubblefin';
     }
     if (p.config && typeof p.config === 'object') {
       const c = p.config;

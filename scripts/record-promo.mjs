@@ -106,7 +106,7 @@ async function main() {
   const seed = seedArg >= 0 ? args[seedArg + 1] : '20261202';
   await send('Page.navigate', { url: BASE + '#home?demo=show&seed=' + seed });
   await sleep(1500);
-  await evaluate(`localStorage.clear(); localStorage.setItem('wordarena.settings.v1', JSON.stringify({ chars: { p1: 'blaze', p2: 'frost' }, names: { p1: '', p2: '' }, lastListId: 'builtin-animals', muted: false, bgm: true, config: { maxHp: 2000, timePerQuestion: 10, mode: 'en2zh' } })); true`);
+  await evaluate(`localStorage.clear(); localStorage.setItem('wordarena.settings.v1', JSON.stringify({ chars: { p1: 'torchbun', p2: 'bubblefin' }, names: { p1: '', p2: '' }, lastListId: 'builtin-animals', muted: false, bgm: true, config: { maxHp: 2000, timePerQuestion: 10, mode: 'en2zh' } })); true`);
   await send('Page.reload');
   await sleep(2500);
   // 觸發一次點選，解鎖音訊
