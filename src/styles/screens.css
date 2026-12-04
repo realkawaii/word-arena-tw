@@ -1,10 +1,10 @@
 /* =====================================================================
-   单词擂台 · 主页 / 开局设置 / 结算（D1）
-   class 一律 sc- 前缀。复用 base.css 的按钮、面板、chip、toast。
-   舞台 1920×1080 绝对像素。flex 不用 gap（Chrome 84+），改用 margin。
+   單詞擂台 · 主頁 / 開局設定 / 結算（D1）
+   class 一律 sc- 字首。複用 base.css 的按鈕、面板、chip、toast。
+   舞台 1920×1080 絕對畫素。flex 不用 gap（Chrome 84+），改用 margin。
    ===================================================================== */
 
-/* ---------- 主页 ---------- */
+/* ---------- 主頁 ---------- */
 .sc-home {
   position: relative;
   width: 1920px;
@@ -191,7 +191,7 @@
   letter-spacing: 0.08em;
 }
 
-/* ---------- 开局设置 ---------- */
+/* ---------- 開局設定 ---------- */
 .sc-setup {
   position: relative;
   width: 1920px;
@@ -458,7 +458,7 @@
   padding: 0 72px;
 }
 
-/* ---------- 结算 ---------- */
+/* ---------- 結算 ---------- */
 .sc-result {
   position: relative;
   width: 1920px;
@@ -707,7 +707,7 @@
   font-size: 44px;
 }
 
-/* ---------- 动画 ---------- */
+/* ---------- 動畫 ---------- */
 @-webkit-keyframes sc-spin {
   from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
   to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }

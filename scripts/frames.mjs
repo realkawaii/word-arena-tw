@@ -1,6 +1,6 @@
-// 从录好的视频里按时间点抽帧存 PNG（用无头 Edge 解码，不用 ffmpeg）。
-// 用法：node scripts/frames.mjs <视频相对项目根的路径> <输出目录> <秒,秒,...> [宽度=960]
-// 视频要能通过开发服务器访问（http://localhost:5198/<路径>）。
+// 從錄好的影片裡按時間點抽幀存 PNG（用無頭 Edge 解碼，不用 ffmpeg）。
+// 用法：node scripts/frames.mjs <影片相對專案根的路徑> <輸出目錄> <秒,秒,...> [寬度=960]
+// 影片要能通過開發伺服器訪問（http://localhost:5198/<路徑>）。
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -33,19 +33,19 @@ async function main() {
   }
   ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));
-  ws.onclose = () => { for (const p of pending.values()) p.rej(new Error('调试连接断开')); pending.clear(); };
+  ws.onclose = () => { for (const p of pending.values()) p.rej(new Error('除錯連線斷開')); pending.clear(); };
   ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { const p = pending.get(d.id); pending.delete(d.id); d.error ? p.rej(new Error(d.error.message)) : p.res(d.result); } };
   await send('Page.navigate', { url: 'http://localhost:5198/scripts/' });
   await sleep(800);
   await evaluate(`(async () => {
     window.v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = '/${video.replace(/\\/g, '/')}';
     document.body.appendChild(v);
-    await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error('视频加载失败')); });
+    await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error('影片載入失敗')); });
     window.c = document.createElement('canvas'); c.width = ${TW}; c.height = Math.round(${TW} * 9 / 16);
     return v.duration;
   })()`);
   if (times.startsWith('grid:')) {
-    // grid:起,止,步长 —— 拼成一张 5 列的缩略图，每格左上角标时间
+    // grid:起,止,步長 —— 拼成一張 5 列的縮圖，每格左上角標時間
     const [a, b, step] = times.slice(5).split(',').map(Number);
     const ts = []; for (let t = a; t <= b + 1e-6; t += step) ts.push(Math.round(t * 10) / 10);
     const b64 = await evaluate(`(async () => {
@@ -73,7 +73,7 @@ async function main() {
 main().catch((e) => { console.error(e); process.exitCode = 1; }).finally(async () => { try { ws && ws.close(); } catch {} await closeEdge(); });
 
 async function closeEdge() {
-  // msedge.exe 会再拉起真正的浏览器进程后自己退出，所以不能只结束 spawn 出来的那个 pid：先用调试协议正常关，再按本次的临时配置目录兜底清理
+  // msedge.exe 會再拉起真正的瀏覽器程序後自己退出，所以不能只結束 spawn 出來的那個 pid：先用除錯協議正常關，再按本次的臨時配置目錄兜底清理
   try {
     const ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json();
     const b = new WebSocket(ver.webSocketDebuggerUrl);

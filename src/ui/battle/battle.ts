@@ -10,8 +10,8 @@ import arenaUrl from '../../assets/arena.svg';
 const PLAYERS: PlayerId[] = ['p1', 'p2'];
 const KEYS: Record<PlayerId, string[]> = { p1: ['A', 'S', 'D', 'F'], p2: ['J', 'K', 'L', ';'] };
 const DEMO_WORDS: WordEntry[] = [
-  { en: 'always', zh: '总是' }, { en: 'sometimes', zh: '有时' }, { en: 'never', zh: '从不' }, { en: 'often', zh: '常常' },
-  { en: 'homework', zh: '家庭作业' }, { en: 'weekday', zh: '工作日' }, { en: 'practice', zh: '练习' }, { en: 'together', zh: '一起' },
+  { en: 'always', zh: '總是' }, { en: 'sometimes', zh: '有時' }, { en: 'never', zh: '從不' }, { en: 'often', zh: '常常' },
+  { en: 'homework', zh: '家庭作業' }, { en: 'weekday', zh: '工作日' }, { en: 'practice', zh: '練習' }, { en: 'together', zh: '一起' },
 ];
 
 interface PlayerUi {
@@ -26,12 +26,12 @@ function copyConfig(config: BattleConfig): BattleConfig { return { ...config, da
 function getDemoParams(): BattleParams {
   const list = loadLists()[0];
   return {
-    listId: list ? list.id : 'demo', listName: list ? list.name : '课堂热身',
+    listId: list ? list.id : 'demo', listName: list ? list.name : '課堂熱身',
     words: list && list.words.length >= 4 ? list.words : DEMO_WORDS,
     config: copyConfig(DEFAULT_CONFIG), chars: { p1: 'blaze', p2: 'frost' }, names: { p1: '', p2: '' },
   };
 }
-function modeText(config: BattleConfig): string { return config.mode === 'zh2en' ? '中 → 英' : config.mode === 'mixed' ? '混合题型' : '英 → 中'; }
+function modeText(config: BattleConfig): string { return config.mode === 'zh2en' ? '中 → 英' : config.mode === 'mixed' ? '混合題型' : '英 → 中'; }
 function replay(el: HTMLElement, className: string): void { el.classList.remove(className); void el.offsetWidth; el.classList.add(className); }
 function questionSize(q: Question): string {
   if (q.mode === 'en2zh') return q.prompt.length > 22 ? 'bt-prompt-xs' : q.prompt.length > 14 ? 'bt-prompt-sm' : 'bt-prompt-en';
@@ -53,7 +53,7 @@ function healthHud(player: PlayerId, char: CharacterDef, params: BattleParams) {
   const charge = h('div', { class: 'bt-charge' });
   for (let i = 0; i < params.config.superCharge; i += 1) charge.appendChild(h('i', { class: 'bt-charge-cell' }));
   const combo = h('div', { class: 'bt-combo display' }, 'COMBO ×0');
-  const resources = h('div', { class: 'bt-resources' }, h('span', { class: 'bt-resource-label' }, '护盾'), shields, h('span', { class: 'bt-resource-label bt-charge-label' }, '能量'), charge);
+  const resources = h('div', { class: 'bt-resources' }, h('span', { class: 'bt-resource-label' }, '護盾'), shields, h('span', { class: 'bt-resource-label bt-charge-label' }, '能量'), charge);
   const hud = h('div', { class: `bt-hud bt-hud-${player}` }, h('div', { class: 'bt-player-tag display' }, player.toUpperCase()), health, h('div', { class: 'bt-hud-meta' }, identity, resources, combo));
   return { hud, fill, trail, hpText, combo, shields, charge };
 }
@@ -70,7 +70,7 @@ function makePanel(player: PlayerId, char: CharacterDef, params: BattleParams) {
   const timerFill = h('i', { class: 'bt-timer-fill' });
   const timer = h('div', { class: `bt-timer${params.config.timePerQuestion === 0 ? ' bt-hidden' : ''}` }, secs, h('div', { class: 'bt-timer-track' }, timerFill));
   const label = h('div', { class: 'bt-panel-player' }, h('span', { class: 'bt-panel-badge display' }, player.toUpperCase()), h('strong', null, params.names[player] || char.nameZh));
-  const prompt = h('div', { class: 'bt-prompt bt-prompt-ready' }, '准备迎战');
+  const prompt = h('div', { class: 'bt-prompt bt-prompt-ready' }, '準備迎戰');
   const options: HTMLButtonElement[] = [];
   const grid = h('div', { class: 'bt-options' });
   for (let i = 0; i < 4; i += 1) {
@@ -96,10 +96,10 @@ function buildUi(root: HTMLElement, params: BattleParams) {
   arena.appendChild(h('div', { class: 'bt-floor-glow bt-floor-p1' })); arena.appendChild(h('div', { class: 'bt-floor-glow bt-floor-p2' }));
   arena.appendChild(a1.actor); arena.appendChild(a2.actor); arena.appendChild(effects);
   const h1 = healthHud('p1', chars.p1, params); const h2 = healthHud('p2', chars.p2, params);
-  const pauseButton = h('button', { class: 'icon-btn bt-pause', type: 'button', title: '暂停' }, 'Ⅱ');
+  const pauseButton = h('button', { class: 'icon-btn bt-pause', type: 'button', title: '暫停' }, 'Ⅱ');
   const center = h('div', { class: 'bt-center-hud' }, h('div', { class: 'bt-vs' }, h('span', { class: 'display' }, 'VS')), h('div', { class: 'bt-mode' }, modeText(params.config)), pauseButton);
   const p1 = makePanel('p1', chars.p1, params); const p2 = makePanel('p2', chars.p2, params);
-  const footer = h('div', { class: 'bt-rule' }, `连对伤害 ${params.config.damageLadder.join(' → ')} · 答错给对方回血 ${params.config.wrongHeal} · 连对 ${params.config.superCharge} 题攒满大招`);
+  const footer = h('div', { class: 'bt-rule' }, `連對傷害 ${params.config.damageLadder.join(' → ')} · 答錯給對方回血 ${params.config.wrongHeal} · 連對 ${params.config.superCharge} 題攢滿大招`);
   root.appendChild(background); root.appendChild(h('div', { class: 'bt-vignette' })); root.appendChild(arena);
   root.appendChild(h1.hud); root.appendChild(h2.hud); root.appendChild(center);
   root.appendChild(p1.panel); root.appendChild(p2.panel); root.appendChild(p1.superButton); root.appendChild(p2.superButton); root.appendChild(footer); root.appendChild(overlay);
@@ -124,7 +124,7 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
   try { engine = createBattle(params.words, params.config); }
   catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    ui.overlay.appendChild(h('div', { class: 'bt-engine-wait panel' }, h('strong', null, '对战引擎加载中'), h('span', null, message)));
+    ui.overlay.appendChild(h('div', { class: 'bt-engine-wait panel' }, h('strong', null, '對戰引擎載入中'), h('span', null, message)));
     return () => { disposed = true; ctx.audio.stopBgm(); };
   }
 
@@ -173,12 +173,12 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
     const view = ui.players[player]; view.panel.classList.add('bt-feedback-hold');
     view.options[chosen].classList.add('bt-wrong'); view.options[answerIndex].classList.add('bt-answer');
     (view.options[answerIndex].querySelector('.bt-mark') as HTMLElement).textContent = '✓'; replay(view.options[chosen], 'bt-wrong-shake');
-    combo(player, 0); feedback(player, '答错！对手回血', 'wrong'); ctx.audio.play('wrong');
+    combo(player, 0); feedback(player, '答錯！對手回血', 'wrong'); ctx.audio.play('wrong');
   };
   const timeout = (player: PlayerId, answerIndex: number): void => {
     const view = ui.players[player]; view.panel.classList.add('bt-feedback-hold');
     view.options[answerIndex].classList.add('bt-answer'); (view.options[answerIndex].querySelector('.bt-mark') as HTMLElement).textContent = '✓';
-    combo(player, 0); feedback(player, '超时！', 'timeout'); ctx.audio.play('timeout');
+    combo(player, 0); feedback(player, '超時！', 'timeout'); ctx.audio.play('timeout');
   };
   const projectile = (from: PlayerId): void => {
     const element = chars[from].element; const count = element === 'ice' ? 3 : 1;
@@ -264,10 +264,10 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
   const resume = (): void => { if (paused) { clearModal(); events(engine.resume(performance.now())); } };
   const pause = (): void => {
     if (engine.state.status !== 'fighting' || paused || koStarted) return; events(engine.pause(performance.now()));
-    const goOn = h('button', { class: 'btn btn-primary', type: 'button' }, '继续');
-    const again = h('button', { class: 'btn btn-ghost', type: 'button' }, '重新开始');
-    const home = h('button', { class: 'btn btn-ghost', type: 'button' }, '返回主页');
-    const mask = h('div', { class: 'modal-mask bt-pause-mask' }, h('div', { class: 'modal bt-pause-modal' }, h('div', { class: 'bt-pause-kicker display' }, 'BATTLE PAUSED'), h('h2', null, '对战暂停'), h('p', null, '喘口气，准备好就继续。'), h('div', { class: 'actions' }, goOn, again, home)));
+    const goOn = h('button', { class: 'btn btn-primary', type: 'button' }, '繼續');
+    const again = h('button', { class: 'btn btn-ghost', type: 'button' }, '重新開始');
+    const home = h('button', { class: 'btn btn-ghost', type: 'button' }, '返回主頁');
+    const mask = h('div', { class: 'modal-mask bt-pause-mask' }, h('div', { class: 'modal bt-pause-modal' }, h('div', { class: 'bt-pause-kicker display' }, 'BATTLE PAUSED'), h('h2', null, '對戰暫停'), h('p', null, '喘口氣，準備好就繼續。'), h('div', { class: 'actions' }, goOn, again, home)));
     ui.root.appendChild(mask); unbinds.push(onTap(goOn, resume)); unbinds.push(onTap(again, () => ctx.go('battle', params))); unbinds.push(onTap(home, () => ctx.go('home')));
   };
   PLAYERS.forEach((p) => { ui.players[p].options.forEach((b, i) => unbinds.push(onTap(b, () => answer(p, i)))); unbinds.push(onTap(ui.players[p].superButton, () => release(p))); });
@@ -313,8 +313,8 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
     };
     later(step, 4050);
   }
-  // 宣传片用（从 #home?demo=show 进来）：模拟两个真人的节奏——1.3～2.9 秒答一题，基础正确率约 78%，
-  // 血量落后 300 以上的一方手感变好、领先 500 以上的一方容易失误，让比分咬住；大招满了 0.7～1.1 秒后放
+  // 宣傳片用（從 #home?demo=show 進來）：模擬兩個真人的節奏——1.3～2.9 秒答一題，基礎正確率約 78%，
+  // 血量落後 300 以上的一方手感變好、領先 500 以上的一方容易失誤，讓比分咬住；大招滿了 0.7～1.1 秒後放
   const show = /(^|&)demo=show(?:&|$)/.test(location.hash.split('?')[1] || '');
   if (show) {
     const seedMatch = /(?:^|&)seed=(\d+)/.exec(location.hash.split('?')[1] || '');

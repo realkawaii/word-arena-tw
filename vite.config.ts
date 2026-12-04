@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
-// 产物是一个自包含的 dist/index.html（脚本、样式、图片全内嵌），
-// 双击本地文件即可离线运行，也可以直接放到任意静态网站上。
+// 產物是一個自包含的 dist/index.html（指令碼、樣式、圖片全內嵌），
+// 雙擊本地檔案即可離線執行，也可以直接放到任意靜態網站上。
 export default defineConfig({
   base: './',
   plugins: [viteSingleFile()],

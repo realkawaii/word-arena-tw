@@ -11,18 +11,18 @@ import type {
 import { validateForBattle } from '../../core/wordlist';
 import { h, onTap } from '../common/dom';
 
-type GradeFilter = 'all' | '小学' | '初中' | 'mine';
+type GradeFilter = 'all' | '國小' | '國中' | 'mine';
 
 const MODE_ITEMS: { value: QuestionMode; label: string }[] = [
-  { value: 'en2zh', label: '看英文选中文' },
-  { value: 'zh2en', label: '看中文选英文' },
+  { value: 'en2zh', label: '看英文選中文' },
+  { value: 'zh2en', label: '看中文選英文' },
   { value: 'mixed', label: '混合' },
 ];
 
 const HP_ITEMS: { value: number; label: string }[] = [
   { value: 1200, label: '短局' },
-  { value: 2000, label: '标准' },
-  { value: 3000, label: '长局' },
+  { value: 2000, label: '標準' },
+  { value: 3000, label: '長局' },
 ];
 
 const TIME_ITEMS: { value: number; label: string }[] = [
@@ -30,13 +30,13 @@ const TIME_ITEMS: { value: number; label: string }[] = [
   { value: 8, label: '8 秒' },
   { value: 10, label: '10 秒' },
   { value: 15, label: '15 秒' },
-  { value: 0, label: '不限时' },
+  { value: 0, label: '不限時' },
 ];
 
 const FILTER_ITEMS: { value: GradeFilter; label: string }[] = [
   { value: 'all', label: '全部' },
-  { value: '小学', label: '小学' },
-  { value: '初中', label: '初中' },
+  { value: '國小', label: '國小' },
+  { value: '國中', label: '國中' },
   { value: 'mine', label: '我的' },
 ];
 
@@ -60,7 +60,7 @@ export const mountSetup: MountFn = (root, ctx) => {
 
   let mode: QuestionMode = ctx.settings.config.mode;
   let maxHp = ctx.settings.config.maxHp;
-  if (!HP_ITEMS.some((it) => it.value === maxHp)) maxHp = 2000; // 旧版存的血量档位，落到「标准」
+  if (!HP_ITEMS.some((it) => it.value === maxHp)) maxHp = 2000; // 舊版存的血量檔位，落到「標準」
   let timePerQuestion = ctx.settings.config.timePerQuestion;
   let p1Char: CharacterId = ctx.settings.chars.p1;
   let p2Char: CharacterId = ctx.settings.chars.p2;
@@ -103,15 +103,15 @@ export const mountSetup: MountFn = (root, ctx) => {
   const renderGrid = () => {
     grid.innerHTML = '';
     if (!lists.length) {
-      const addBtn = h('button', { class: 'btn btn-primary btn-sm', type: 'button' }, '去添加词表');
+      const addBtn = h('button', { class: 'btn btn-primary btn-sm', type: 'button' }, '去新增詞表');
       onTap(addBtn, () => {
         tap();
         ctx.go('lists');
       });
       grid.appendChild(
         h('div', { class: 'sc-empty' },
-          h('div', { class: 'sc-empty-msg cn-strong' }, '还没有词表'),
-          h('div', { class: 'sc-empty-sub dim' }, '先加一份，才能开战'),
+          h('div', { class: 'sc-empty-msg cn-strong' }, '還沒有詞表'),
+          h('div', { class: 'sc-empty-sub dim' }, '先加一份，才能開戰'),
           addBtn,
         ),
       );
@@ -122,7 +122,7 @@ export const mountSetup: MountFn = (root, ctx) => {
       if (matchFilter(lists[i], filter)) shown.push(lists[i]);
     }
     if (!shown.length) {
-      grid.appendChild(h('div', { class: 'sc-empty-msg' }, '这个分类还没有词表'));
+      grid.appendChild(h('div', { class: 'sc-empty-msg' }, '這個分類還沒有詞表'));
       return;
     }
     for (let i = 0; i < shown.length; i++) {
@@ -133,7 +133,7 @@ export const mountSetup: MountFn = (root, ctx) => {
           h('div', { class: 'sc-list-meta' },
             h('span', { class: 'sc-tag' }, list.grade),
             list.unit ? h('span', { class: 'sc-list-unit' }, list.unit) : null,
-            h('span', { class: 'sc-list-count' }, list.words.length + ' 词'),
+            h('span', { class: 'sc-list-count' }, list.words.length + ' 詞'),
           ),
         );
         onTap(card, () => {
@@ -165,7 +165,7 @@ export const mountSetup: MountFn = (root, ctx) => {
     })(FILTER_ITEMS[i]);
   }
 
-  const manageBtn = h('button', { class: 'btn btn-ghost btn-sm sc-manage-btn', type: 'button' }, '管理词表');
+  const manageBtn = h('button', { class: 'btn btn-ghost btn-sm sc-manage-btn', type: 'button' }, '管理詞表');
   onTap(manageBtn, () => {
     tap();
     ctx.go('lists');
@@ -174,7 +174,7 @@ export const mountSetup: MountFn = (root, ctx) => {
   const left = h('div', { class: 'panel sc-setup-left' },
     h('div', { class: 'sc-setup-head' },
       h('div', { class: 'panel-title' }, 'WORD LIST'),
-      h('div', { class: 'sc-setup-h1 cn-strong' }, '选词表'),
+      h('div', { class: 'sc-setup-h1 cn-strong' }, '選詞表'),
       manageBtn,
     ),
     filterRow,
@@ -215,7 +215,7 @@ export const mountSetup: MountFn = (root, ctx) => {
         const on = get() === id;
         cards[i].className = 'sc-char-card' + (on ? ' on' : '');
         const ch = CHARACTERS[id];
-        // 卡片有 clip-path，外发光会被裁掉，所以选中态用内描边 + 主色底
+        // 卡片有 clip-path，外發光會被裁掉，所以選中態用內描邊 + 主色底
         cards[i].style.boxShadow = on ? 'inset 0 0 0 5px ' + ch.color : 'inset 0 0 0 2px var(--line)';
         cards[i].style.background = on
           ? 'linear-gradient(180deg, ' + ch.color + '55 0%, ' + ch.color + '18 100%)'
@@ -284,19 +284,19 @@ export const mountSetup: MountFn = (root, ctx) => {
 
   const right = h('div', { class: 'panel sc-setup-right' },
     h('div', { class: 'sc-sec' },
-      h('div', { class: 'sc-sec-title cn-strong' }, '题型'),
+      h('div', { class: 'sc-sec-title cn-strong' }, '題型'),
       chipRow(MODE_ITEMS, () => mode, (v) => { mode = v; }),
     ),
     h('div', { class: 'sc-sec' },
-      h('div', { class: 'sc-sec-title cn-strong' }, '对局长度'),
+      h('div', { class: 'sc-sec-title cn-strong' }, '對局長度'),
       chipRow(HP_ITEMS, () => maxHp, (v) => { maxHp = v; }),
     ),
     h('div', { class: 'sc-sec' },
-      h('div', { class: 'sc-sec-title cn-strong' }, '每题时间'),
+      h('div', { class: 'sc-sec-title cn-strong' }, '每題時間'),
       chipRow(TIME_ITEMS, () => timePerQuestion, (v) => { timePerQuestion = v; }),
     ),
     h('div', { class: 'sc-sec' },
-      h('div', { class: 'sc-sec-title cn-strong' }, '选角色'),
+      h('div', { class: 'sc-sec-title cn-strong' }, '選角色'),
       h('div', { class: 'sc-player-lab sc-p1' }, 'P1'),
       charRow('p1', () => p1Char, (id) => { p1Char = id; }),
       h('div', { class: 'sc-player-lab sc-p2' }, 'P2'),
@@ -312,7 +312,7 @@ export const mountSetup: MountFn = (root, ctx) => {
   );
 
   const backBtn = h('button', { class: 'btn btn-ghost', type: 'button' }, '返回');
-  const fightBtn = h('button', { class: 'btn btn-primary sc-fight-btn', type: 'button' }, '开战！');
+  const fightBtn = h('button', { class: 'btn btn-primary sc-fight-btn', type: 'button' }, '開戰！');
   onTap(backBtn, () => {
     tap();
     ctx.go('home');
@@ -324,7 +324,7 @@ export const mountSetup: MountFn = (root, ctx) => {
       if (lists[i].id === selectedId) picked = lists[i];
     }
     if (!picked) {
-      showToast('请先选一份词表');
+      showToast('請先選一份詞表');
       return;
     }
     const reason = validateForBattle(picked.words);

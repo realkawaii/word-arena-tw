@@ -1,5 +1,5 @@
-// 量音画差：在录像里找「拍板」——声音里 1kHz 提示音的起点、画面里整屏闪白的第一帧，两者相减就是音画差。
-// 用法：node scripts/av-sync.mjs <视频相对项目根的路径>（要能通过 http://localhost:5198/ 访问）
+// 量音畫差：在錄影裡找「拍板」——聲音裡 1kHz 提示音的起點、畫面裡整屏閃白的第一幀，兩者相減就是音畫差。
+// 用法：node scripts/av-sync.mjs <影片相對專案根的路徑>（要能通過 http://localhost:5198/ 訪問）
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,7 +25,7 @@ const ev = async (e) => { const r = await send('Runtime.evaluate', { expression:
     for (let i = 0; i < L.length; i += 48) { let ss = 0; for (let k = i; k < i + 48 && k < L.length; k++) ss += L[k] * L[k]; const x = Math.sqrt(ss / 48); if (x > 0.05 && prev <= 0.05) aOn.push(+(i / sr).toFixed(3)); prev = x; }
     const v = document.createElement('video'); v.muted = true; v.src = src; await new Promise((res) => (v.onloadeddata = res));
     const c = document.createElement('canvas'); c.width = 32; c.height = 18; const g = c.getContext('2d'); const vOn = []; let was = false;
-    // 只扫开头 6 秒和结尾 6 秒（拍板在片头片尾）
+    // 只掃開頭 6 秒和結尾 6 秒（拍板在片頭片尾）
     const ts = []; for (let tt = 0; tt < v.duration; tt += 1 / 30) if (tt < 6 || tt > v.duration - 6) ts.push(tt);
     for (const tt of ts) {
       v.currentTime = tt; await new Promise((res) => (v.onseeked = res)); g.drawImage(v, 0, 0, 32, 18);
@@ -36,11 +36,11 @@ const ev = async (e) => { const r = await send('Runtime.evaluate', { expression:
   })()`);
   console.log(JSON.stringify(r));
   const n = Math.min(r.aOn.length, r.vOn.length);
-  for (let i = 0; i < n; i++) console.log(`拍板 ${i + 1}: 画面 ${r.vOn[i]}s，声音 ${r.aOn[i]}s，声音比画面晚 ${((r.aOn[i] - r.vOn[i]) * 1000).toFixed(0)}ms`);
+  for (let i = 0; i < n; i++) console.log(`拍板 ${i + 1}: 畫面 ${r.vOn[i]}s，聲音 ${r.aOn[i]}s，聲音比畫面晚 ${((r.aOn[i] - r.vOn[i]) * 1000).toFixed(0)}ms`);
 })().catch((e) => { console.error(e); process.exitCode = 1; }).finally(async () => { try { ws && ws.close(); } catch {} await closeEdge(); });
 
 async function closeEdge() {
-  // msedge.exe 会再拉起真正的浏览器进程后自己退出，所以不能只结束 spawn 出来的那个 pid：先用调试协议正常关，再按本次的临时配置目录兜底清理
+  // msedge.exe 會再拉起真正的瀏覽器程序後自己退出，所以不能只結束 spawn 出來的那個 pid：先用除錯協議正常關，再按本次的臨時配置目錄兜底清理
   try {
     const ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json();
     const b = new WebSocket(ver.webSocketDebuggerUrl);

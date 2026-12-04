@@ -1,42 +1,42 @@
 // =====================================================================
-// 单词擂台 · 公共类型契约（主控维护，其他人只读，改动先报告主控）
+// 單詞擂台 · 公共型別契約（主控維護，其他人只讀，改動先報告主控）
 // =====================================================================
 
 export type PlayerId = 'p1' | 'p2';
 export const PLAYERS: PlayerId[] = ['p1', 'p2'];
 export const other = (p: PlayerId): PlayerId => (p === 'p1' ? 'p2' : 'p1');
 
-/** 一个词条。en 可以是词组（hardly ever），zh 可以带分号（常常；时常）。 */
+/** 一個詞條。en 可以是片語（hardly ever），zh 可以帶分號（常常；時常）。 */
 export interface WordEntry {
   en: string;
   zh: string;
 }
 
-export type Grade = '小学' | '初中' | '高中' | '其他';
+export type Grade = '國小' | '國中' | '高中' | '其他';
 
 export interface WordList {
-  id: string; // 内置词表以 builtin- 开头
-  name: string; // 例：「频率副词」
+  id: string; // 內建詞表以 builtin- 開頭
+  name: string; // 例：「頻率副詞」
   grade: Grade;
-  unit: string; // 例：「八上 Unit 2」，可为空串
+  unit: string; // 例：「八上 Unit 2」，可為空串
   words: WordEntry[];
-  builtin: boolean; // 内置词表只读，可「复制一份」再改
+  builtin: boolean; // 內建詞表只讀，可「複製一份」再改
   createdAt: number;
   updatedAt: number;
 }
 
-/** en2zh：看英文选中文；zh2en：看中文选英文；mixed：每题随机二选一 */
+/** en2zh：看英文選中文；zh2en：看中文選英文；mixed：每題隨機二選一 */
 export type QuestionMode = 'en2zh' | 'zh2en' | 'mixed';
 
 export interface BattleConfig {
-  maxHp: number; // 默认 2000（短 1200 / 标准 2000 / 长 3000）；满分选手标准局约 8～9 题打完
-  timePerQuestion: number; // 秒，默认 10；0 = 不限时
-  damageLadder: number[]; // 连对第 1 / 2 / 3+ 题的伤害，默认 [100, 150, 220]
-  wrongHeal: number; // 答错或超时：给对手回血，默认 100，不超过满血
-  superCharge: number; // 攒满大招需要答对几题，默认 3（答错不清空充能）
-  superDamage: number; // 大招伤害，默认 300，无视护盾
-  shields: number; // 开局护盾数，默认 1：挡下一次会致死的普通攻击，保留 1 HP
-  feedbackMs: number; // 作答后到下一题的间隔，默认 650
+  maxHp: number; // 預設 2000（短 1200 / 標準 2000 / 長 3000）；滿分選手標準局約 8～9 題打完
+  timePerQuestion: number; // 秒，預設 10；0 = 不限時
+  damageLadder: number[]; // 連對第 1 / 2 / 3+ 題的傷害，預設 [100, 150, 220]
+  wrongHeal: number; // 答錯或超時：給對手回血，預設 100，不超過滿血
+  superCharge: number; // 攢滿大招需要答對幾題，預設 3（答錯不清空充能）
+  superDamage: number; // 大招傷害，預設 300，無視護盾
+  shields: number; // 開局護盾數，預設 1：擋下一次會致死的普通攻擊，保留 1 HP
+  feedbackMs: number; // 作答後到下一題的間隔，預設 650
   mode: QuestionMode;
 }
 
@@ -53,10 +53,10 @@ export const DEFAULT_CONFIG: BattleConfig = {
 };
 
 export interface Question {
-  id: number; // 本局内自增
-  mode: 'en2zh' | 'zh2en'; // 实际题型（mixed 时已经落定）
-  prompt: string; // 题面（en2zh 时是英文）
-  options: string[]; // 恰好 4 个，互不相同
+  id: number; // 本局內自增
+  mode: 'en2zh' | 'zh2en'; // 實際題型（mixed 時已經落定）
+  prompt: string; // 題面（en2zh 時是英文）
+  options: string[]; // 恰好 4 個，互不相同
   answerIndex: number; // 0..3
   word: WordEntry;
 }
@@ -67,20 +67,20 @@ export interface PlayerState {
   id: PlayerId;
   hp: number;
   maxHp: number;
-  combo: number; // 当前连对数，答错/超时归零
+  combo: number; // 當前連對數，答錯/超時歸零
   maxCombo: number;
   charge: number; // 大招充能 0..superCharge
-  superReady: boolean; // charge 已满，等玩家点击释放
+  superReady: boolean; // charge 已滿，等玩家點選釋放
   shields: number;
   correct: number;
-  wrong: number; // 不含超时
+  wrong: number; // 不含超時
   timeouts: number;
   damageDealt: number;
   phase: PlayerPhase;
   question: Question | null;
-  questionStartedAt: number; // ms（调用方传入的 now 时间轴）
+  questionStartedAt: number; // ms（呼叫方傳入的 now 時間軸）
   feedbackUntil: number; // ms
-  missedWords: WordEntry[]; // 答错或超时的词，按 en 去重，保持首次出现顺序
+  missedWords: WordEntry[]; // 答錯或超時的詞，按 en 去重，保持首次出現順序
 }
 
 export type BattleStatus = 'ready' | 'fighting' | 'paused' | 'ko';
@@ -94,17 +94,17 @@ export interface BattleState {
   config: BattleConfig;
 }
 
-/** 连击档位：1=第一下，2=二连，3=三连及以上 */
+/** 連擊檔位：1=第一下，2=二連，3=三連及以上 */
 export type HitTier = 1 | 2 | 3;
 
 /**
- * 引擎每次调用返回的事件序列，UI 按顺序播放动画/音效。
- * 典型顺序：
- *  答对：correct → attack（→ guard）→ charge →（ko）
- *  答错：wrong → heal（对手满血时没有 heal）
- *  超时：timeout → heal
+ * 引擎每次呼叫返回的事件序列，UI 按順序播放動畫/音效。
+ * 典型順序：
+ *  答對：correct → attack（→ guard）→ charge →（ko）
+ *  答錯：wrong → heal（對手滿血時沒有 heal）
+ *  超時：timeout → heal
  *  大招：super →（ko）
- *  下一题：question
+ *  下一題：question
  */
 export type BattleEvent =
   | { type: 'start' }
@@ -126,7 +126,7 @@ export interface PlayerSummary {
   wrong: number;
   timeouts: number;
   answered: number; // correct + wrong + timeouts
-  accuracy: number; // 0..1，answered 为 0 时为 0
+  accuracy: number; // 0..1，answered 為 0 時為 0
   maxCombo: number;
   damageDealt: number;
   hpLeft: number;
@@ -135,28 +135,28 @@ export interface PlayerSummary {
 
 export interface BattleSummary {
   winner: PlayerId | null;
-  durationMs: number; // 不含暂停时长
+  durationMs: number; // 不含暫停時長
   players: Record<PlayerId, PlayerSummary>;
 }
 
 export interface IBattleEngine {
   readonly state: BattleState;
-  /** 开局：两人各发一题。返回 [start, question(p1), question(p2)] */
+  /** 開局：兩人各發一題。返回 [start, question(p1), question(p2)] */
   start(now: number): BattleEvent[];
-  /** 玩家作答。不在 answering 阶段、已暂停或已结束时返回 []。 */
+  /** 玩家作答。不在 answering 階段、已暫停或已結束時返回 []。 */
   answer(player: PlayerId, optionIndex: number, now: number): BattleEvent[];
-  /** 释放大招。superReady 为 false、已暂停或已结束时返回 []。 */
+  /** 釋放大招。superReady 為 false、已暫停或已結束時返回 []。 */
   releaseSuper(player: PlayerId, now: number): BattleEvent[];
-  /** 每帧调用：处理超时、feedback 结束后发下一题。 */
+  /** 每幀呼叫：處理超時、feedback 結束後發下一題。 */
   update(now: number): BattleEvent[];
-  /** 暂停/继续：暂停期间计时冻结，继续时把各计时点顺延暂停时长。 */
+  /** 暫停/繼續：暫停期間計時凍結，繼續時把各計時點順延暫停時長。 */
   pause(now: number): BattleEvent[];
   resume(now: number): BattleEvent[];
   summary(): BattleSummary;
 }
 
 // ---------------------------------------------------------------------
-// 界面之间传的参数
+// 介面之間傳的引數
 // ---------------------------------------------------------------------
 
 export type CharacterId = 'blaze' | 'frost' | 'volt' | 'titan';
@@ -167,7 +167,7 @@ export interface BattleParams {
   words: WordEntry[];
   config: BattleConfig;
   chars: Record<PlayerId, CharacterId>;
-  names: Record<PlayerId, string>; // 玩家名字，空串时界面显示「P1」「P2」
+  names: Record<PlayerId, string>; // 玩家名字，空串時介面顯示「P1」「P2」
 }
 
 export interface ResultParams {
@@ -181,5 +181,5 @@ export interface Settings {
   chars: Record<PlayerId, CharacterId>;
   names: Record<PlayerId, string>;
   muted: boolean;
-  bgm: boolean; // 背景音乐开关
+  bgm: boolean; // 背景音樂開關
 }

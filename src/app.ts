@@ -1,4 +1,4 @@
-// 应用外壳（主控维护）：1920×1080 固定舞台等比缩放、界面切换、全局防误触。
+// 應用外殼（主控維護）：1920×1080 固定舞台等比縮放、介面切換、全域性防誤觸。
 import type { Settings } from './core/types';
 import type { IAudio } from './audio/types';
 import { loadSettings, saveSettings } from './core/storage';
@@ -12,17 +12,17 @@ import { mountBattle } from './ui/battle/battle';
 export type ScreenName = 'home' | 'setup' | 'battle' | 'result' | 'lists';
 
 export interface AppContext {
-  /** 切换界面。params 的类型见各界面说明（battle: BattleParams，result: ResultParams，其余无参数）。 */
+  /** 切換介面。params 的型別見各介面說明（battle: BattleParams，result: ResultParams，其餘無引數）。 */
   go(screen: ScreenName, params?: unknown): void;
   audio: IAudio;
-  /** 当前设置（内存里的一份，改完要调用 updateSettings 才会保存）。 */
+  /** 當前設定（記憶體裡的一份，改完要呼叫 updateSettings 才會儲存）。 */
   readonly settings: Settings;
   updateSettings(patch: Partial<Settings>): void;
   toggleFullscreen(): void;
   isFullscreen(): boolean;
 }
 
-/** 界面挂载函数：把界面渲染进 root（root 已清空，尺寸 1920×1080），返回卸载函数（清定时器、解绑全局事件）。 */
+/** 介面掛載函式：把介面渲染進 root（root 已清空，尺寸 1920×1080），返回解除安裝函式（清定時器、解綁全域性事件）。 */
 export type MountFn = (root: HTMLElement, ctx: AppContext, params: any) => (() => void) | void;
 
 const SCREENS: Record<ScreenName, MountFn> = {
@@ -52,7 +52,7 @@ export function startApp(host: HTMLElement): AppContext {
   window.addEventListener('resize', fit);
   fit();
 
-  // 防误触：长按菜单、双指缩放、拖拽图片、选中文字（输入框除外）
+  // 防誤觸：長按選單、雙指縮放、拖拽圖片、選中文字（輸入框除外）
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   document.addEventListener('gesturestart', (e) => e.preventDefault() as any);
   document.addEventListener('dragstart', (e) => e.preventDefault());
@@ -68,7 +68,7 @@ export function startApp(host: HTMLElement): AppContext {
   const audio = createAudio();
   audio.setMuted(settings.muted);
   audio.setBgmEnabled(settings.bgm);
-  // 第一次点击时解锁音频
+  // 第一次點選時解鎖音訊
   const unlock = () => audio.unlock();
   document.addEventListener('pointerdown', unlock, { capture: true });
 
@@ -79,7 +79,7 @@ export function startApp(host: HTMLElement): AppContext {
       try {
         if (unmount) unmount();
       } catch (err) {
-        console.error('卸载界面出错', err);
+        console.error('解除安裝介面出錯', err);
       }
       unmount = undefined;
       stage.innerHTML = '';
@@ -115,7 +115,7 @@ export function startApp(host: HTMLElement): AppContext {
     },
   };
 
-  // 开发调试：地址后面加 #battle / #setup / #lists / #result 直接进对应界面（不带参数，界面自己用演示数据）
+  // 開發除錯：地址後面加 #battle / #setup / #lists / #result 直接進對應介面（不帶引數，介面自己用演示資料）
   const start = location.hash.slice(1).split('?')[0] as ScreenName;
   ctx.go(SCREENS[start] ? start : 'home');
   return ctx;

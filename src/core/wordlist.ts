@@ -122,7 +122,7 @@ export function parseWordText(
       continue;
     }
     if (CJK_RE.test(en)) {
-      errors.push({ line: i + 1, text: raw, reason: '英文里有中文' });
+      errors.push({ line: i + 1, text: raw, reason: '英文裡有中文' });
       continue;
     }
 
@@ -154,7 +154,7 @@ export function validateForBattle(words: WordEntry[]): string | null {
     zhs.add(words[i].zh);
   }
   if (ens.size < 4 || zhs.size < 4) {
-    return '至少要 4 个不同的词才能出 4 选 1';
+    return '至少要 4 個不同的詞才能出 4 選 1';
   }
   return null;
 }

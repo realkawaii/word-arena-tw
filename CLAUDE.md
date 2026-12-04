@@ -1,5 +1,5 @@
-# 单词擂台
+# 單詞擂台
 
-规则正本在 `AGENTS.md`（grok、Codex 也读它）。改规则只改 AGENTS.md。
+規則正本在 `AGENTS.md`（grok、Codex 也讀它）。改規則只改 AGENTS.md。
 
 @AGENTS.md

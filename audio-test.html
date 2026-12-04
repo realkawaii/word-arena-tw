@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <title>单词擂台 · 音效试听</title>
+    <title>單詞擂台 · 音效試聽</title>
     <style>
       html, body {
         margin: 0;
@@ -86,9 +86,9 @@
     </style>
   </head>
   <body>
-    <h1>音效试听</h1>
-    <div class="sub">第一次点击会解锁音频。开发服务器：http://localhost:5188/audio-test.html</div>
-    <div id="status">未解锁</div>
+    <h1>音效試聽</h1>
+    <div class="sub">第一次點選會解鎖音訊。開發伺服器：http://localhost:5188/audio-test.html</div>
+    <div id="status">未解鎖</div>
     <div class="row ctrl" id="controls"></div>
     <div class="row" id="sfx"></div>
     <script type="module">
@@ -102,11 +102,11 @@
       const statusEl = document.getElementById('status');
       function renderStatus() {
         statusEl.textContent =
-          (unlocked ? '已解锁' : '未解锁') +
+          (unlocked ? '已解鎖' : '未解鎖') +
           '  ·  ' +
-          (muted ? '静音' : '有声') +
+          (muted ? '靜音' : '有聲') +
           '  ·  ' +
-          (bgmOn ? '音乐播放中' : '音乐停止');
+          (bgmOn ? '音樂播放中' : '音樂停止');
       }
 
       function unlockOnce() {
@@ -138,14 +138,14 @@
       }
 
       const controls = document.getElementById('controls');
-      makeBtn(controls, '开始音乐', 'startBgm', function () {
+      makeBtn(controls, '開始音樂', 'startBgm', function () {
         audio.startBgm();
         bgmOn = true;
         renderStatus();
       });
       makeBtn(
         controls,
-        '停止音乐',
+        '停止音樂',
         'stopBgm',
         function () {
           audio.stopBgm();
@@ -156,7 +156,7 @@
       );
       makeBtn(
         controls,
-        '静音',
+        '靜音',
         'setMuted(true)',
         function () {
           muted = true;
@@ -167,7 +167,7 @@
       );
       makeBtn(
         controls,
-        '取消静音',
+        '取消靜音',
         'setMuted(false)',
         function () {
           muted = false;
@@ -178,24 +178,24 @@
       );
 
       const sfx = [
-        ['点击', 'tap'],
-        ['选中', 'select'],
-        ['答对', 'correct'],
-        ['答错', 'wrong'],
-        ['超时', 'timeout'],
-        ['一击', 'hit1'],
-        ['二连', 'hit2'],
-        ['三连', 'hit3'],
+        ['點選', 'tap'],
+        ['選中', 'select'],
+        ['答對', 'correct'],
+        ['答錯', 'wrong'],
+        ['超時', 'timeout'],
+        ['一擊', 'hit1'],
+        ['二連', 'hit2'],
+        ['三連', 'hit3'],
         ['回血', 'heal'],
-        ['格挡', 'guard'],
-        ['蓄满', 'chargeReady'],
+        ['格擋', 'guard'],
+        ['蓄滿', 'chargeReady'],
         ['大招起', 'superStart'],
         ['大招中', 'superHit'],
-        ['倒计时', 'countdown'],
+        ['倒計時', 'countdown'],
         ['FIGHT', 'fight'],
         ['滴答', 'tick'],
         ['K.O.', 'ko'],
-        ['胜利', 'victory'],
+        ['勝利', 'victory'],
       ];
       const sfxBox = document.getElementById('sfx');
       for (let i = 0; i < sfx.length; i++) {

@@ -1,4 +1,4 @@
-/* 词表管理（D2）：舞台 1920×1080 绝对像素。class 一律 ls- 前缀。flex 不用 gap。 */
+/* 詞表管理（D2）：舞台 1920×1080 絕對畫素。class 一律 ls- 字首。flex 不用 gap。 */
 
 .ls-root {
   position: absolute;
@@ -198,7 +198,7 @@
   pointer-events: none;
 }
 
-/* ---------- 编辑视图 ---------- */
+/* ---------- 編輯檢視 ---------- */
 
 .ls-banner {
   flex-shrink: 0;

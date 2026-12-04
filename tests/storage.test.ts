@@ -90,7 +90,7 @@ describe('storage', () => {
     const good: WordList = {
       id: 'user-1',
       name: '我的表',
-      grade: '小学',
+      grade: '國小',
       unit: '',
       builtin: true,
       createdAt: 1,
@@ -101,8 +101,8 @@ describe('storage', () => {
       JSON.stringify([
         good,
         { name: '', words: [{ en: 'a', zh: '一' }] },
-        { name: '坏', words: [{ en: 'a', zh: '' }] },
-        { name: '也坏', words: 'nope' },
+        { name: '壞', words: [{ en: 'a', zh: '' }] },
+        { name: '也壞', words: 'nope' },
       ]),
     );
     expect(r.added).toBe(1);
@@ -117,7 +117,7 @@ describe('storage', () => {
     const r = importListsJson('{not json');
     expect(r.added).toBe(0);
     expect(r.skipped).toBe(0);
-    expect(r.error).toBe('词表数据不是有效的 JSON');
+    expect(r.error).toBe('詞表資料不是有效的 JSON');
   });
 
   it('ignores saving and deleting builtin lists', () => {
@@ -131,13 +131,13 @@ describe('storage', () => {
   it('saves user lists and sorts them by updatedAt desc', () => {
     saveList({
       id: 'u-old',
-      name: '旧',
+      name: '舊',
       grade: '其他',
       unit: '',
       builtin: false,
       createdAt: 1,
       updatedAt: 1,
-      words: [{ en: 'old', zh: '旧' }],
+      words: [{ en: 'old', zh: '舊' }],
     });
     const raw = JSON.parse(ls().getItem('wordarena.lists.v1') || '[]');
     raw[0].updatedAt = 1;

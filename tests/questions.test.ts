@@ -4,14 +4,14 @@ import { mulberry32 } from '../src/core/rng';
 import type { WordEntry } from '../src/core/types';
 
 const WORDS: WordEntry[] = [
-  { en: 'cat', zh: '猫' },
+  { en: 'cat', zh: '貓' },
   { en: 'dog', zh: '狗' },
-  { en: 'bird', zh: '鸟' },
-  { en: 'fish', zh: '鱼' },
-  { en: 'horse', zh: '马' },
+  { en: 'bird', zh: '鳥' },
+  { en: 'fish', zh: '魚' },
+  { en: 'horse', zh: '馬' },
   { en: 'sheep', zh: '羊' },
   { en: 'cow', zh: '牛' },
-  { en: 'pig', zh: '猪' },
+  { en: 'pig', zh: '豬' },
 ];
 
 describe('QuestionDeck', () => {
@@ -55,7 +55,7 @@ describe('QuestionDeck', () => {
 
   it('throws when the list is too small', () => {
     expect(() => new QuestionDeck(WORDS.slice(0, 3), 'en2zh', mulberry32(1))).toThrow(
-      '至少要 4 个不同的词才能出 4 选 1',
+      '至少要 4 個不同的詞才能出 4 選 1',
     );
   });
 

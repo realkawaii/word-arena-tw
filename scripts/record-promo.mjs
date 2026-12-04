@@ -1,7 +1,7 @@
-// 录宣传视频：无头 Edge 打开游戏，用标签页自录（getDisplayMedia + MediaRecorder）把画面和游戏声音一起录成 MP4。
-// 用法：先 `npx vite --port 5198` 起开发服务器，再
-//   node scripts/record-promo.mjs --test            # 只录主页 3 秒，验证环境
-//   node scripts/record-promo.mjs --out 宣传.mp4     # 录完整流程：主页 → 开局设置 → 对战（演示 AI）→ 结算
+// 錄宣傳影片：無頭 Edge 開啟遊戲，用標籤頁自錄（getDisplayMedia + MediaRecorder）把畫面和遊戲聲音一起錄成 MP4。
+// 用法：先 `npx vite --port 5198` 起開發伺服器，再
+//   node scripts/record-promo.mjs --test            # 只錄主頁 3 秒，驗證環境
+//   node scripts/record-promo.mjs --out 宣傳.mp4     # 錄完整流程：主頁 → 開局設定 → 對戰（演示 AI）→ 結算
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -14,8 +14,8 @@ const OUT = resolve(outArg >= 0 ? args[outArg + 1] : TEST ? '_reports/promo/test
 const BASE = 'http://localhost:5198/';
 const PORT = 9400 + Math.floor(Math.random() * 500);
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-// 默认按 1280×720 录：无头 Edge 用 CPU 渲染，1080p 只有 25～33 帧且常卡 100～300ms，画面会比声音晚 0.3～1 秒；
-// 720p 稳定 60 帧。转码时再放大到 1080p（transcode-x.ps1）。要原生 1080p 用 --size 1920x1080
+// 預設按 1280×720 錄：無頭 Edge 用 CPU 渲染，1080p 只有 25～33 幀且常卡 100～300ms，畫面會比聲音晚 0.3～1 秒；
+// 720p 穩定 60 幀。轉碼時再放大到 1080p（transcode-x.ps1）。要原生 1080p 用 --size 1920x1080
 const sizeArg = args.indexOf('--size');
 const [W, H] = (sizeArg >= 0 ? args[sizeArg + 1] : '1280x720').split('x').map(Number);
 const REC_TITLE = 'WORDARENA-REC-7c1f';
@@ -27,7 +27,7 @@ mkdirSync(resolve(OUT, '..'), { recursive: true });
 
 const edge = spawn(EDGE, [
   '--headless=new', `--remote-debugging-port=${PORT}`, `--window-size=${W},${H}`, `--user-data-dir=${profile}`,
-  // 只录游戏这个标签页：按标题自动选中（标题在下面录制前改成 REC_TITLE）。不要加 --use-fake-ui-for-media-stream，那个会自动选整块屏幕
+  // 只錄遊戲這個標籤頁：按標題自動選中（標題在下面錄製前改成 REC_TITLE）。不要加 --use-fake-ui-for-media-stream，那個會自動選整塊螢幕
   '--autoplay-policy=no-user-gesture-required', `--auto-select-tab-capture-source-by-title=${REC_TITLE}`,
   '--hide-scrollbars', '--force-device-scale-factor=1', '--no-first-run', '--disable-features=Translate',
   'about:blank',
@@ -42,7 +42,7 @@ function send(method, params = {}) {
 }
 async function evaluate(expr, opts = {}) {
   const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true, userGesture: true, ...opts });
-  if (r.exceptionDetails) throw new Error('页面报错：' + JSON.stringify(r.exceptionDetails).slice(0, 500));
+  if (r.exceptionDetails) throw new Error('頁面報錯：' + JSON.stringify(r.exceptionDetails).slice(0, 500));
   return r.result.value;
 }
 async function click(x, y) {
@@ -50,10 +50,10 @@ async function click(x, y) {
     await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1, pointerType: 'mouse' });
   }
 }
-/** 按按钮文字找到它在页面上的中心点再点（舞台有缩放，用 getBoundingClientRect 拿真实坐标） */
+/** 按按鈕文字找到它在頁面上的中心點再點（舞台有縮放，用 getBoundingClientRect 拿真實座標） */
 async function clickText(text) {
   const p = await evaluate(`(() => { const b = [...document.querySelectorAll('button, .chip, .sc-list-card, .sc-char-card')].find(e => e.innerText.replace(/\\s+/g,'').includes(${JSON.stringify(text)})); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
-  if (!p) throw new Error('找不到按钮：' + text);
+  if (!p) throw new Error('找不到按鈕：' + text);
   await click(p.x, p.y);
 }
 
@@ -66,7 +66,7 @@ async function main() {
     } catch {}
     if (!target) await sleep(200);
   }
-  if (!target) throw new Error('连不上 Edge 调试端口');
+  if (!target) throw new Error('連不上 Edge 除錯埠');
   ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));
   ws.onmessage = (m) => {
@@ -80,15 +80,15 @@ async function main() {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
-  // 声音不抓标签页（无头 Edge 抓出来只有一层低频嗡声），改为在游戏自己的音频图上接一路出来：
-  // 游戏第一次把节点连到 destination 时，同时连到一个 MediaStreamDestination，录像时用它的音轨
+  // 聲音不抓標籤頁（無頭 Edge 抓出來只有一層低頻嗡聲），改為在遊戲自己的音訊圖上接一路出來：
+  // 遊戲第一次把節點連到 destination 時，同時連到一個 MediaStreamDestination，錄影時用它的音軌
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
     const orig = AudioNode.prototype.connect;
     AudioNode.prototype.connect = function (dest, ...rest) {
       const r = orig.call(this, dest, ...rest);
       try {
         if (dest && dest === this.context.destination && !window.__recDest) {
-          // 录制这一路单独做响度：放大 2.2 倍再过限幅（游戏原始输出偏小，RMS 约 0.05），不影响游戏本身的声音
+          // 錄製這一路單獨做響度：放大 2.2 倍再過限幅（遊戲原始輸出偏小，RMS 約 0.05），不影響遊戲本身的聲音
           const c = this.context, g = c.createGain(), lim = c.createDynamicsCompressor();
           g.gain.value = 2.2;
           lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
@@ -101,7 +101,7 @@ async function main() {
       return r;
     };
   })();` });
-  // 宣传片固定角色和词表：每次录都从干净的设置开始
+  // 宣傳片固定角色和詞表：每次錄都從乾淨的設定開始
   const seedArg = args.indexOf('--seed');
   const seed = seedArg >= 0 ? args[seedArg + 1] : '20261202';
   await send('Page.navigate', { url: BASE + '#home?demo=show&seed=' + seed });
@@ -109,15 +109,15 @@ async function main() {
   await evaluate(`localStorage.clear(); localStorage.setItem('wordarena.settings.v1', JSON.stringify({ chars: { p1: 'blaze', p2: 'frost' }, names: { p1: '', p2: '' }, lastListId: 'builtin-animals', muted: false, bgm: true, config: { maxHp: 2000, timePerQuestion: 10, mode: 'en2zh' } })); true`);
   await send('Page.reload');
   await sleep(2500);
-  // 触发一次点击，解锁音频
+  // 觸發一次點選，解鎖音訊
   await click(5, 5);
 
   const mime = await evaluate(`(async () => {
     document.title = ${JSON.stringify(REC_TITLE)};
-    if (!window.__recDest) throw new Error('游戏音频还没起来（没接到 destination），没录');
+    if (!window.__recDest) throw new Error('遊戲音訊還沒起來（沒接到 destination），沒錄');
     const shot = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30, width: ${W}, height: ${H}, displaySurface: 'browser' }, audio: false, selfBrowserSurface: 'include', surfaceSwitching: 'exclude', monitorTypeSurfaces: 'exclude' });
     const surf = shot.getVideoTracks()[0].getSettings().displaySurface;
-    if (surf !== 'browser') { shot.getTracks().forEach((t) => t.stop()); throw new Error('选中的不是标签页（' + surf + '），已停止，没录'); }
+    if (surf !== 'browser') { shot.getTracks().forEach((t) => t.stop()); throw new Error('選中的不是標籤頁（' + surf + '），已停止，沒錄'); }
     const stream = new MediaStream([...shot.getVideoTracks(), ...window.__recDest.stream.getAudioTracks()]);
     const types = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1,opus', 'video/mp4', 'video/webm;codecs=vp9,opus'];
     const mime = types.find((t) => MediaRecorder.isTypeSupported(t));
@@ -138,9 +138,9 @@ async function main() {
     return mime;
   })()`);
   const info = await evaluate('window.__recInfo');
-  console.log('录制格式', mime, JSON.stringify(info));
+  console.log('錄製格式', mime, JSON.stringify(info));
 
-  // 拍板：画面闪白 100ms，同时往录音那一路送 100ms 的 1kHz 提示音，用来量音画差
+  // 拍板：畫面閃白 100ms，同時往錄音那一路送 100ms 的 1kHz 提示音，用來量音畫差
   const clap = () => evaluate(`(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;background:#fff;z-index:99999'; document.body.appendChild(d); const c = window.__recCtx, o = c.createOscillator(), gg = c.createGain(); o.frequency.value = 1000; gg.gain.value = 0.4; o.connect(gg); gg.connect(window.__recIn); o.start(); o.stop(c.currentTime + 0.1); setTimeout(() => d.remove(), 100); return performance.now(); })()`);
   if (args.includes('--clap-test')) {
     const t0 = Date.now();
@@ -149,41 +149,41 @@ async function main() {
   }
   const level = () => evaluate(`(() => { const a = window.__recAn; const t = new Float32Array(a.fftSize); a.getFloatTimeDomainData(t); let s = 0; for (const x of t) s += x * x; return Math.sqrt(s / t.length).toFixed(3); })()`);
   if (args.includes('--clap-test')) {
-    // 只量音画差，上面已经拍完
+    // 只量音畫差，上面已經拍完
   } else if (TEST) {
-    // 测试：主页 2 秒 → 进设置 → 开战，录到对战开头 12 秒，顺便打印游戏输出电平
+    // 測試：主頁 2 秒 → 進設定 → 開戰，錄到對戰開頭 12 秒，順便列印遊戲輸出電平
     await sleep(2000);
-    console.log('主页电平', await level());
-    await clickText('开始对战'); await sleep(1500); await clickText('开战');
-    for (let i = 0; i < 6; i++) { await sleep(2000); console.log('对战电平', await level()); }
+    console.log('主頁電平', await level());
+    await clickText('開始對戰'); await sleep(1500); await clickText('開戰');
+    for (let i = 0; i < 6; i++) { await sleep(2000); console.log('對戰電平', await level()); }
   } else {
-    // 片头预留：主页停 1.5 秒拍一次板（转码时裁掉），再停 3 秒正片开始
-    await sleep(1500); await clap(); console.log('片头拍板');
+    // 片頭預留：主頁停 1.5 秒拍一次板（轉碼時裁掉），再停 3 秒正片開始
+    await sleep(1500); await clap(); console.log('片頭拍板');
     await sleep(1500);
-    await sleep(3000); // 主页
-    await clickText('开始对战');
-    await sleep(1400); // 开局设置：给两个学生填上名字再开战
-    for (const [ph, name] of [['P1', '小明'], ['P2', '小红']]) {
+    await sleep(3000); // 主頁
+    await clickText('開始對戰');
+    await sleep(1400); // 開局設定：給兩個學生填上名字再開戰
+    for (const [ph, name] of [['P1', '小明'], ['P2', '小紅']]) {
       const p = await evaluate(`(() => { const el = [...document.querySelectorAll('input')].find(e => (e.placeholder || '').indexOf(${JSON.stringify(ph)}) === 0); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.x + 40, y: r.y + r.height / 2 }; })()`);
-      if (!p) throw new Error('找不到名字输入框 ' + ph);
+      if (!p) throw new Error('找不到名字輸入框 ' + ph);
       await click(p.x, p.y);
       await sleep(350);
       for (const ch of name) { await send('Input.insertText', { text: ch }); await sleep(260); }
       await sleep(400);
     }
     await sleep(700);
-    await clickText('开战');
-    // 对战：等结算页出现，最多 150 秒
+    await clickText('開戰');
+    // 對戰：等結算頁出現，最多 150 秒
     const t0 = Date.now();
     while (Date.now() - t0 < 150000) {
       await sleep(1000);
       const onResult = await evaluate(`!!document.querySelector('.screen-result')`);
       if (onResult) break;
     }
-    console.log('对战用时', ((Date.now() - t0) / 1000).toFixed(1), '秒');
-    await sleep(5500); // 结算页停留
-    console.log('结算', await evaluate(`(document.querySelector('.sc-result-sub') || {}).innerText + ' | ' + [...document.querySelectorAll('.sc-acc-num')].map(e => e.innerText).join(' vs ')`));
-    await clap(); console.log('片尾拍板'); // 转码时裁掉
+    console.log('對戰用時', ((Date.now() - t0) / 1000).toFixed(1), '秒');
+    await sleep(5500); // 結算頁停留
+    console.log('結算', await evaluate(`(document.querySelector('.sc-result-sub') || {}).innerText + ' | ' + [...document.querySelectorAll('.sc-acc-num')].map(e => e.innerText).join(' vs ')`));
+    await clap(); console.log('片尾拍板'); // 轉碼時裁掉
     await sleep(1200);
   }
 
@@ -196,7 +196,7 @@ async function main() {
   }
   const file = mime.startsWith('video/webm') ? OUT.replace(/\.mp4$/i, '.webm') : OUT;
   writeFileSync(file, Buffer.concat(parts));
-  console.log(`已保存 ${file}（${(size / 1024 / 1024).toFixed(1)} MB）`);
+  console.log(`已儲存 ${file}（${(size / 1024 / 1024).toFixed(1)} MB）`);
 }
 
 main()
@@ -204,7 +204,7 @@ main()
   .finally(async () => { try { ws && ws.close(); } catch {} await closeEdge(); });
 
 async function closeEdge() {
-  // msedge.exe 会再拉起真正的浏览器进程后自己退出，所以不能只结束 spawn 出来的那个 pid：先用调试协议正常关，再按本次的临时配置目录兜底清理
+  // msedge.exe 會再拉起真正的瀏覽器程序後自己退出，所以不能只結束 spawn 出來的那個 pid：先用除錯協議正常關，再按本次的臨時配置目錄兜底清理
   try {
     const ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json();
     const b = new WebSocket(ver.webSocketDebuggerUrl);

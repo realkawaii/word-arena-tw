@@ -1,51 +1,53 @@
-# 单词擂台 WORD ARENA
+# 單詞擂台 WORD ARENA（繁體中文版）
 
-教室触控大屏上的双人单词对战游戏。两个学生站在屏幕前各答各的题，看英文选中文（四选一）。答对一题，自己的角色就出一招打对方，先把对方血条打空的人赢。
+> 本專案改編自 [Finderchangchang/word-arena](https://github.com/Finderchangchang/word-arena)（MIT 授權），介面與文件全部改為繁體中文。
 
-![对战画面](docs/img/battle.jpg)
+教室觸控大屏上的雙人單詞對戰遊戲。兩個學生站在螢幕前各答各的題，看英文選中文（四選一）。答對一題，自己的角色就出一招打對方，先把對方血條打空的人贏。
 
-- **在线试玩**：https://finderchangchang.github.io/word-arena/
-- **下载单文件**：去 [Releases](https://github.com/Finderchangchang/word-arena/releases/latest) 下载 `word-arena.html`，拷到一体机上双击就能玩。不用联网，也不用安装。
+![對戰畫面](docs/img/battle.jpg)
 
-## 能干什么
+- **線上試玩**：https://realkawaii.github.io/word-arena-tw/
+- **下載單檔案**：下載本倉庫的 [`docs/index.html`](docs/index.html)，拷到一體機上雙擊就能玩。不用聯網，也不用安裝。
 
-- 两人可以同时点，互不影响（多点触控）。左边是 P1，右边是 P2。
-- 连续答对伤害越打越高，答对 3 题攒满大招，每人还有一次护盾。一局一两分钟。
-- 内置 8 份词表，覆盖小学到初中。老师也可以录自己的词表：从 Excel 或 Word 整列复制粘贴就行。词表能导出、导入，方便老师之间互相传。
-- 整个游戏就是一个约 300 KB 的 HTML 文件，断网也能用。构建降到 ES2017，照顾一体机上常见的老内核（Chrome 61～90）。
-- 美术、角色、文案全部原创。音效和背景音乐是用 Web Audio 实时合成的，没有音频文件。
+## 能幹什麼
 
-| 主页 | 开局设置 | 大招 |
+- 兩人可以同時點，互不影響（多點觸控）。左邊是 P1，右邊是 P2。
+- 連續答對傷害越打越高，答對 3 題攢滿大招，每人還有一次護盾。一局一兩分鐘。
+- 內建 8 份詞表，覆蓋國小到國中。老師也可以錄自己的詞表：從 Excel 或 Word 整列複製貼上就行。詞表能匯出、匯入，方便老師之間互相傳。
+- 整個遊戲就是一個約 300 KB 的 HTML 檔案，斷網也能用。構建降到 ES2017，照顧一體機上常見的老核心（Chrome 61～90）。
+- 美術、角色、文案全部原創。音效和背景音樂是用 Web Audio 即時合成的，沒有音訊檔案。
+
+| 主頁 | 開局設定 | 大招 |
 |---|---|---|
-| ![主页](docs/img/home.jpg) | ![开局设置](docs/img/setup.jpg) | ![大招](docs/img/super.jpg) |
+| ![主頁](docs/img/home.jpg) | ![開局設定](docs/img/setup.jpg) | ![大招](docs/img/super.jpg) |
 
-| K.O. | 结算 |
+| K.O. | 結算 |
 |---|---|
-| ![K.O.](docs/img/ko.jpg) | ![结算](docs/img/result.jpg) |
+| ![K.O.](docs/img/ko.jpg) | ![結算](docs/img/result.jpg) |
 
-老师怎么用、规则细节、词表格式，见 [使用说明.md](使用说明.md)。
+老師怎麼用、規則細節、詞表格式，見 [使用說明.md](使用說明.md)。
 
-## 开发
+## 開發
 
 需要 Node 18 以上。
 
 ```
 npm install
-npm run dev     # 开发服务器 http://localhost:5188
-npm test        # 引擎单元测试（Vitest）
-npm run build   # 产物 dist/index.html（单文件），同时复制出 dist/单词擂台.html 和 docs/index.html
+npm run dev     # 開發伺服器 http://localhost:5188
+npm test        # 引擎單元測試（Vitest）
+npm run build   # 產物 dist/index.html（單檔案），同時複製出 dist/單詞擂台.html 和 docs/index.html
 ```
 
-技术栈：Vite 5 + TypeScript，没用前端框架，直接写原生 DOM。`vite-plugin-singlefile` 把脚本、样式、图片全部打进一个 HTML。
+技術棧：Vite 5 + TypeScript，沒用前端框架，直接寫原生 DOM。`vite-plugin-singlefile` 把指令碼、樣式、圖片全部打進一個 HTML。
 
-`docs/index.html` 就是 GitHub Pages 上的在线试玩版，每次 `npm run build` 都会自动更新它。
+`docs/index.html` 就是 GitHub Pages 上的線上試玩版，每次 `npm run build` 都會自動更新它。
 
-## 怎么做出来的
+## 怎麼做出來的
 
-这个项目是用 AI 多 agent 协作写出来的：一个主控负责拆活、定公共类型、做验收，其他 agent 按文件分工，分别做引擎、音效、战斗界面、菜单、词表管理和美术。分工规则写在 [AGENTS.md](AGENTS.md) 里。
+這個專案是用 AI 多 agent 協作寫出來的：一個主控負責拆活、定公共型別、做驗收，其他 agent 按檔案分工，分別做引擎、音效、戰鬥介面、選單、詞表管理和美術。分工規則寫在 [AGENTS.md](AGENTS.md) 裡。
 
-`scripts/record-promo.mjs` 是录宣传视频用的脚本：它用无头 Edge 跑一局演示对战，直接从游戏的 Web Audio 输出里录声音。
+`scripts/record-promo.mjs` 是錄宣傳影片用的指令碼：它用無頭 Edge 跑一局演示對戰，直接從遊戲的 Web Audio 輸出裡錄聲音。
 
-## 许可
+## 許可
 
-[MIT](LICENSE)。学校、老师随便用，随便改。
+[MIT](LICENSE)。學校、老師隨便用，隨便改。

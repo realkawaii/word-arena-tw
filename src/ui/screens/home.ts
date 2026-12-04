@@ -8,7 +8,7 @@ export const mountHome: MountFn = (root, ctx) => {
   const p1 = CHARACTERS[ctx.settings.chars.p1];
   const p2 = CHARACTERS[ctx.settings.chars.p2];
 
-  const muteBtn = h('button', { class: 'icon-btn', type: 'button', title: '静音' }, ctx.settings.muted ? '🔇' : '🔊');
+  const muteBtn = h('button', { class: 'icon-btn', type: 'button', title: '靜音' }, ctx.settings.muted ? '🔇' : '🔊');
   const fsBtn = h('button', { class: 'icon-btn', type: 'button', title: '全屏' }, '⛶');
   onTap(muteBtn, () => {
     const next = !ctx.settings.muted;
@@ -22,8 +22,8 @@ export const mountHome: MountFn = (root, ctx) => {
     ctx.toggleFullscreen();
   });
 
-  const startBtn = h('button', { class: 'btn btn-primary sc-home-start', type: 'button' }, '开始对战');
-  const listsBtn = h('button', { class: 'btn btn-ghost sc-home-lists', type: 'button' }, '词表管理');
+  const startBtn = h('button', { class: 'btn btn-primary sc-home-start', type: 'button' }, '開始對戰');
+  const listsBtn = h('button', { class: 'btn btn-ghost sc-home-lists', type: 'button' }, '詞表管理');
   onTap(startBtn, () => {
     ctx.audio.play('tap');
     ctx.go('setup');
@@ -64,8 +64,8 @@ export const mountHome: MountFn = (root, ctx) => {
   root.appendChild(
     h('div', { class: 'sc-home-center' },
       h('div', { class: 'sc-logo-zh' },
-        h('span', { class: 'sc-logo-shadow' }, '单词擂台'),
-        h('span', { class: 'sc-logo-fill' }, '单词擂台'),
+        h('span', { class: 'sc-logo-shadow' }, '單詞擂台'),
+        h('span', { class: 'sc-logo-fill' }, '單詞擂台'),
       ),
       h('div', { class: 'sc-logo-en display' },
         h('span', { class: 'sc-slash' }, '/'),
@@ -76,6 +76,6 @@ export const mountHome: MountFn = (root, ctx) => {
     ),
   );
   root.appendChild(
-    h('div', { class: 'sc-home-note' }, '两人同屏对战 · 离线可用 · 词表只存在这台电脑上'),
+    h('div', { class: 'sc-home-note' }, '兩人同屏對戰 · 離線可用 · 詞表只存在這台電腦上'),
   );
 };

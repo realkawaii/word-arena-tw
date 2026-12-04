@@ -11,7 +11,7 @@ import {
 import { parseWordText, serializeWords, validateForBattle, type ParseError } from '../../core/wordlist';
 import { h, onTap, uid } from '../common/dom';
 
-type FilterKey = '全部' | '小学' | '初中' | '我的';
+type FilterKey = '全部' | '國小' | '國中' | '我的';
 
 interface ParseResult {
   words: WordEntry[];
@@ -34,10 +34,10 @@ interface Editor {
   snapText: string;
 }
 
-const FILTERS: FilterKey[] = ['全部', '小学', '初中', '我的'];
-const GRADES: Grade[] = ['小学', '初中', '高中', '其他'];
+const FILTERS: FilterKey[] = ['全部', '國小', '國中', '我的'];
+const GRADES: Grade[] = ['國小', '國中', '高中', '其他'];
 const PLACEHOLDER =
-  'hurt 伤害\n' + 'often,常常；时常\n' + 'hardly ever\t几乎从不';
+  'hurt 傷害\n' + 'often,常常；時常\n' + 'hardly ever\t幾乎從不';
 
 function hashQuery(): URLSearchParams {
   const raw = location.hash.charAt(0) === '#' ? location.hash.slice(1) : location.hash;
@@ -188,14 +188,14 @@ export const mountLists: MountFn = (root, ctx, params) => {
     } catch {
       parsed = {
         words: [],
-        errors: [{ line: 1, text: '', reason: '解析失败' }],
+        errors: [{ line: 1, text: '', reason: '解析失敗' }],
         duplicates: [],
       };
     }
     try {
       battleWarn = validateForBattle(parsed.words);
     } catch {
-      battleWarn = '这份词表还不能用来对战';
+      battleWarn = '這份詞表還不能用來對戰';
     }
   }
 
@@ -239,9 +239,9 @@ export const mountLists: MountFn = (root, ctx, params) => {
   function leaveEditor() {
     if (isDirty()) {
       showModal({
-        title: '放弃修改？',
-        body: '还没保存，离开后改动会丢掉。',
-        ok: '放弃',
+        title: '放棄修改？',
+        body: '還沒儲存，離開後改動會丟掉。',
+        ok: '放棄',
         okClass: 'btn-danger',
         onOk: goBrowse,
       });
@@ -255,13 +255,13 @@ export const mountLists: MountFn = (root, ctx, params) => {
       mode: 'new',
       id: uid('list-'),
       name: '',
-      grade: '小学',
+      grade: '國小',
       unit: '',
       text: '',
       builtin: false,
       createdAt: Date.now(),
       snapName: '',
-      snapGrade: '小学',
+      snapGrade: '國小',
       snapUnit: '',
       snapText: '',
     };
@@ -272,7 +272,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
     try {
       battleWarn = validateForBattle([]);
     } catch {
-      battleWarn = '这份词表还不能用来对战';
+      battleWarn = '這份詞表還不能用來對戰';
     }
     setHash('new=1');
     paintEditor();
@@ -281,7 +281,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
   function openExisting(id: string) {
     const list = findList(id);
     if (!list) {
-      showToast('找不到这份词表');
+      showToast('找不到這份詞表');
       goBrowse();
       return;
     }
@@ -330,22 +330,22 @@ export const mountLists: MountFn = (root, ctx, params) => {
       updatedAt: now,
     };
     saveList(list);
-    showToast('已保存');
+    showToast('已儲存');
     goBrowse();
   }
 
   function doDelete() {
     if (!editor || editor.builtin || editor.mode !== 'edit') return;
     const id = editor.id;
-    const name = editor.name.trim() || '这份词表';
+    const name = editor.name.trim() || '這份詞表';
     showModal({
-      title: '删除『' + name + '』？',
-      body: '删除后找不回来',
-      ok: '删除',
+      title: '刪除『' + name + '』？',
+      body: '刪除後找不回來',
+      ok: '刪除',
       okClass: 'btn-danger',
       onOk: () => {
         deleteList(id);
-        showToast('已删除');
+        showToast('已刪除');
         goBrowse();
       },
     });
@@ -367,28 +367,28 @@ export const mountLists: MountFn = (root, ctx, params) => {
   function doExport() {
     const userLists = loadLists().filter((l) => !l.builtin);
     if (!userLists.length) {
-      showToast('没有可导出的用户词表');
+      showToast('沒有可匯出的使用者詞表');
       return;
     }
     let json = '';
     try {
       json = exportListsJson(userLists);
     } catch {
-      showToast('导出失败');
+      showToast('匯出失敗');
       return;
     }
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = h('a', {
       href: url,
-      download: '单词擂台词表-' + ymd() + '.json',
+      download: '單詞擂台詞表-' + ymd() + '.json',
       style: { display: 'none' },
     }) as HTMLAnchorElement;
     document.body.appendChild(a);
     a.click();
     if (a.parentNode) a.parentNode.removeChild(a);
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-    showToast('已导出 ' + userLists.length + ' 份');
+    showToast('已匯出 ' + userLists.length + ' 份');
   }
 
   fileInput.addEventListener('change', () => {
@@ -403,17 +403,17 @@ export const mountLists: MountFn = (root, ctx, params) => {
       try {
         result = importListsJson(text);
       } catch {
-        showToast('导入失败');
+        showToast('匯入失敗');
         return;
       }
       if (result.error) {
         showToast(result.error);
         return;
       }
-      showToast('导入 ' + result.added + ' 份，跳过 ' + result.skipped + ' 份');
+      showToast('匯入 ' + result.added + ' 份，跳過 ' + result.skipped + ' 份');
       if (view === 'browse') paintBrowse();
     };
-    reader.onerror = () => showToast('读取文件失败');
+    reader.onerror = () => showToast('讀取檔案失敗');
     reader.readAsText(file, 'utf-8');
   });
 
@@ -438,7 +438,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
       const card = h(
         'div',
         { class: 'panel ls-card', dataset: { id: list.id } },
-        list.builtin ? h('div', { class: 'ls-badge' }, '内置') : null,
+        list.builtin ? h('div', { class: 'ls-badge' }, '內建') : null,
         h('div', { class: 'ls-card-name' }, list.name),
         h(
           'div',
@@ -446,7 +446,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
           h('span', { class: 'ls-tag' }, list.grade),
           list.unit ? h('span', { class: 'ls-unit' }, list.unit) : null,
         ),
-        h('div', { class: 'ls-count' }, String(list.words.length) + ' 词'),
+        h('div', { class: 'ls-count' }, String(list.words.length) + ' 詞'),
       );
       tap(card, () => openExisting(list.id));
       return card;
@@ -455,12 +455,12 @@ export const mountLists: MountFn = (root, ctx, params) => {
     const empty = h(
       'div',
       { class: 'ls-empty' },
-      loadLists().length === 0 ? '还没有词表，点下面「＋ 新建词表」开始。' : '这个分类还没有词表',
+      loadLists().length === 0 ? '還沒有詞表，點下面「＋ 新建詞表」開始。' : '這個分類還沒有詞表',
     );
 
-    const btnNew = h('button', { type: 'button', class: 'btn btn-primary' }, '＋ 新建词表');
-    const btnExport = h('button', { type: 'button', class: 'btn btn-ghost' }, '导出全部');
-    const btnImport = h('button', { type: 'button', class: 'btn btn-ghost' }, '导入');
+    const btnNew = h('button', { type: 'button', class: 'btn btn-primary' }, '＋ 新建詞表');
+    const btnExport = h('button', { type: 'button', class: 'btn btn-ghost' }, '匯出全部');
+    const btnImport = h('button', { type: 'button', class: 'btn btn-ghost' }, '匯入');
     tap(btnNew, openNew);
     tap(btnExport, doExport);
     tap(btnImport, () => fileInput.click());
@@ -469,7 +469,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
       h(
         'div',
         { class: 'ls-col' },
-        h('div', { class: 'ls-head' }, back, h('div', { class: 'ls-title' }, '词表管理')),
+        h('div', { class: 'ls-head' }, back, h('div', { class: 'ls-title' }, '詞表管理')),
         h('div', { class: 'ls-filters' }, chips),
         h('div', { class: 'ls-grid-wrap ls-scroll' }, h('div', { class: 'ls-grid' }, cards.length ? cards : empty)),
         h('div', { class: 'ls-foot' }, btnNew, btnExport, btnImport),
@@ -483,12 +483,12 @@ export const mountLists: MountFn = (root, ctx, params) => {
     if (!ed) return;
 
     const locked = ed.builtin;
-    const titleText = ed.builtin ? '内置词表' : ed.mode === 'new' ? '新建词表' : '编辑词表';
+    const titleText = ed.builtin ? '內建詞表' : ed.mode === 'new' ? '新建詞表' : '編輯詞表';
 
     const nameInput = h('input', {
       class: 'ls-input ls-name',
       type: 'text',
-      placeholder: '给这份词表起个名',
+      placeholder: '給這份詞表起個名',
       maxlength: '48',
     }) as HTMLInputElement;
     nameInput.value = ed.name;
@@ -539,10 +539,10 @@ export const mountLists: MountFn = (root, ctx, params) => {
     const errBox = h('div', { class: 'ls-err-list ls-scroll' });
     const battleBox = h('div', { class: 'ls-battle-warn' });
 
-    const saveBtn = h('button', { type: 'button', class: 'btn btn-primary' }, '保存') as HTMLButtonElement;
+    const saveBtn = h('button', { type: 'button', class: 'btn btn-primary' }, '儲存') as HTMLButtonElement;
     const cancelBtn = h('button', { type: 'button', class: 'btn btn-ghost' }, '取消');
-    const delBtn = h('button', { type: 'button', class: 'btn btn-danger' }, '删除');
-    const copyBtn = h('button', { type: 'button', class: 'btn btn-primary' }, '复制一份来改');
+    const delBtn = h('button', { type: 'button', class: 'btn btn-danger' }, '刪除');
+    const copyBtn = h('button', { type: 'button', class: 'btn btn-primary' }, '複製一份來改');
 
     function syncSave() {
       const ok = canSave();
@@ -552,23 +552,23 @@ export const mountLists: MountFn = (root, ctx, params) => {
     }
 
     function paintPreview() {
-      statOk.textContent = '识别 ' + parsed.words.length + ' 个词';
+      statOk.textContent = '識別 ' + parsed.words.length + ' 個詞';
       if (parsed.errors.length) {
         statBad.style.display = '';
-        statBad.textContent = parsed.errors.length + ' 行有问题';
+        statBad.textContent = parsed.errors.length + ' 行有問題';
       } else {
         statBad.style.display = 'none';
       }
       if (parsed.duplicates.length) {
         statDup.style.display = '';
-        statDup.textContent = parsed.duplicates.length + ' 个重复已合并';
+        statDup.textContent = parsed.duplicates.length + ' 個重複已合併';
       } else {
         statDup.style.display = 'none';
       }
 
       wordBox.innerHTML = '';
       if (!parsed.words.length) {
-        wordBox.appendChild(h('div', { class: 'ls-preview-empty' }, '左边写词，这里会立刻出现。'));
+        wordBox.appendChild(h('div', { class: 'ls-preview-empty' }, '左邊寫詞，這裡會立刻出現。'));
       } else {
         for (let i = 0; i < parsed.words.length; i++) {
           const w = parsed.words[i];
@@ -581,7 +581,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
       errBox.innerHTML = '';
       if (parsed.errors.length) {
         errBox.style.display = '';
-        errBox.appendChild(h('div', { class: 'ls-preview-label' }, '问题行'));
+        errBox.appendChild(h('div', { class: 'ls-preview-label' }, '問題行'));
         for (let i = 0; i < parsed.errors.length; i++) {
           const err = parsed.errors[i];
           errBox.appendChild(
@@ -632,15 +632,15 @@ export const mountLists: MountFn = (root, ctx, params) => {
         'div',
         { class: 'ls-col' },
         h('div', { class: 'ls-head' }, h('div', { class: 'ls-title' }, titleText)),
-        locked ? h('div', { class: 'ls-banner' }, '内置词表不能直接改') : null,
+        locked ? h('div', { class: 'ls-banner' }, '內建詞表不能直接改') : null,
         h(
           'div',
           { class: 'ls-fields' },
-          h('div', { class: 'ls-field' }, h('div', { class: 'ls-label' }, '名称'), nameInput),
-          h('div', { class: 'ls-field ls-field-grades' }, h('div', { class: 'ls-label' }, '学段'), h('div', { class: 'ls-grades' }, gradeChips)),
-          h('div', { class: 'ls-field' }, h('div', { class: 'ls-label' }, '单元'), unitInput),
+          h('div', { class: 'ls-field' }, h('div', { class: 'ls-label' }, '名稱'), nameInput),
+          h('div', { class: 'ls-field ls-field-grades' }, h('div', { class: 'ls-label' }, '學段'), h('div', { class: 'ls-grades' }, gradeChips)),
+          h('div', { class: 'ls-field' }, h('div', { class: 'ls-label' }, '單元'), unitInput),
         ),
-        h('div', { class: 'ls-hint' }, '每行一个：英文 + 中文，中间空格、逗号、Tab 都行。可以从 Excel 两列直接复制粘贴。'),
+        h('div', { class: 'ls-hint' }, '每行一個：英文 + 中文，中間空格、逗號、Tab 都行。可以從 Excel 兩列直接複製貼上。'),
         h(
           'div',
           { class: 'ls-body' },
@@ -649,7 +649,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
             'div',
             { class: 'panel ls-preview' },
             h('div', { class: 'ls-preview-stats' }, statOk, statBad, statDup),
-            h('div', { class: 'ls-preview-label' }, '识别结果'),
+            h('div', { class: 'ls-preview-label' }, '識別結果'),
             wordBox,
             errBox,
             battleBox,

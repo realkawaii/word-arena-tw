@@ -1,8 +1,8 @@
 /* =====================================================================
-   单词擂台 · 基础样式与设计规范（主控维护）
-   视觉方向：「夜场街机」——深靛蓝夜空底色 + 斜切面板 + 霓虹描边 + 粗斜体大字。
-   所有界面共用这里的变量和组件类，不要另起一套配色。
-   兼容：目标是一体机上的旧 Chrome（61+），不要用 CSS 嵌套、:has()、容器查询、@layer。
+   單詞擂台 · 基礎樣式與設計規範（主控維護）
+   視覺方向：「夜場街機」——深靛藍夜空底色 + 斜切面板 + 霓虹描邊 + 粗斜體大字。
+   所有介面共用這裡的變數和元件類，不要另起一套配色。
+   相容：目標是一體機上的舊 Chrome（61+），不要用 CSS 巢狀、:has()、容器查詢、@layer。
    ===================================================================== */
 
 :root {
@@ -23,7 +23,7 @@
   --bad: #ff4d6d;
   --heal: #5dffb0;
 
-  /* 玩家主色：默认值，战斗界面按所选角色覆盖 */
+  /* 玩家主色：預設值，戰鬥介面按所選角色覆蓋 */
   --p1: #ff5a36;
   --p1-glow: #ffb03a;
   --p2: #2fc8ff;
@@ -37,7 +37,7 @@
   --cut: 22px;
   --clip-cut: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
   --clip-cut-sm: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  --clip-para: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%); /* 平行四边形 */
+  --clip-para: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%); /* 平行四邊形 */
 }
 
 * {
@@ -80,7 +80,7 @@ select {
   background: #000;
 }
 
-/* 固定 1920×1080 舞台，由 app.ts 等比缩放居中 */
+/* 固定 1920×1080 舞台，由 app.ts 等比縮放居中 */
 #stage {
   position: absolute;
   left: 50%;
@@ -96,7 +96,7 @@ select {
     linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
 }
 
-/* 斜线纹理层：任何界面根元素加 .bg-stripes 即可 */
+/* 斜線紋理層：任何介面根元素加 .bg-stripes 即可 */
 .bg-stripes::before {
   content: '';
   position: absolute;
@@ -131,7 +131,7 @@ select {
   color: var(--text-dim);
 }
 
-/* ---------- 按钮 ---------- */
+/* ---------- 按鈕 ---------- */
 .btn {
   position: relative;
   display: inline-flex;
@@ -153,7 +153,7 @@ select {
   transition: transform 0.08s ease, filter 0.15s ease, background 0.15s ease;
 }
 .btn::after {
-  /* 顶部高光 */
+  /* 頂部高光 */
   content: '';
   position: absolute;
   left: 0;
@@ -191,7 +191,7 @@ select {
   padding: 0 40px;
 }
 
-/* 圆形图标按钮（静音、全屏、暂停） */
+/* 圓形圖示按鈕（靜音、全屏、暫停） */
 .icon-btn {
   width: 76px;
   height: 76px;
@@ -224,7 +224,7 @@ select {
   color: var(--gold);
 }
 
-/* 选择卡（单选组）：.chip，选中加 .on */
+/* 選擇卡（單選組）：.chip，選中加 .on */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -246,7 +246,7 @@ select {
   box-shadow: 0 0 24px rgba(255, 210, 63, 0.4);
 }
 
-/* ---------- 弹窗 ---------- */
+/* ---------- 彈窗 ---------- */
 .modal-mask {
   position: absolute;
   left: 0;
@@ -285,7 +285,7 @@ select {
   justify-content: center;
 }
 
-/* ---------- 提示条 ---------- */
+/* ---------- 提示條 ---------- */
 .toast {
   position: absolute;
   left: 50%;
@@ -311,7 +311,7 @@ select {
   }
 }
 
-/* 通用动画 */
+/* 通用動畫 */
 @keyframes pulse-glow {
   0%,
   100% {

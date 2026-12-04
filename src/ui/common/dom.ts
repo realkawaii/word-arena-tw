@@ -1,4 +1,4 @@
-// 小工具（主控维护）：创建元素、绑定点击。界面代码统一用这里的 h() 和 onTap()。
+// 小工具（主控維護）：建立元素、繫結點選。介面程式碼統一用這裡的 h() 和 onTap()。
 
 type Attrs = Record<string, any> | null | undefined;
 type Child = Node | string | number | null | undefined | false | Child[];
@@ -32,9 +32,9 @@ function append(el: Node, children: Child[]) {
 }
 
 /**
- * 触屏友好的点击：pointerdown 立刻响应（大屏上 click 有延迟，两人同时点也互不影响）。
- * 同一元素 250ms 内重复触发会被忽略（防抖，避免一次点击触发两次）。
- * 返回解绑函数。
+ * 觸屏友好的點選：pointerdown 立刻響應（大屏上 click 有延遲，兩人同時點也互不影響）。
+ * 同一元素 250ms 內重複觸發會被忽略（防抖，避免一次點選觸發兩次）。
+ * 返回解綁函式。
  */
 export function onTap(el: HTMLElement, handler: (e: PointerEvent) => void): () => void {
   let last = 0;
@@ -49,7 +49,7 @@ export function onTap(el: HTMLElement, handler: (e: PointerEvent) => void): () =
   return () => el.removeEventListener('pointerdown', fn);
 }
 
-/** 生成一个短 id */
+/** 生成一個短 id */
 export function uid(prefix = ''): string {
   return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }

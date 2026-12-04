@@ -1,4 +1,4 @@
-/** 可复现的 32 位伪随机（Mulberry32），返回 [0, 1)。 */
+/** 可復現的 32 位偽隨機（Mulberry32），返回 [0, 1)。 */
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return function () {
@@ -10,7 +10,7 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
-/** Fisher-Yates，返回打乱后的新数组，不改原数组。 */
+/** Fisher-Yates，返回打亂後的新陣列，不改原陣列。 */
 export function shuffle<T>(arr: T[], rng: () => number): T[] {
   const out = arr.slice();
   for (let i = out.length - 1; i > 0; i--) {

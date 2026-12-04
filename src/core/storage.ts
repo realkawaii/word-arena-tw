@@ -30,7 +30,7 @@ function writeKey(key: string, value: string): void {
       ls.setItem(key, value);
     }
   } catch {
-    // 隐私模式 / file:// 写失败时退回内存
+    // 隱私模式 / file:// 寫失敗時退回記憶體
   }
 }
 
@@ -89,10 +89,7 @@ function loadUserLists(): WordList[] {
       out.push({
         id: item.id,
         name: item.name,
-        grade:
-          item.grade === '小学' || item.grade === '初中' || item.grade === '高中' || item.grade === '其他'
-            ? item.grade
-            : '其他',
+        grade: validGrade(item.grade),
         unit: typeof item.unit === 'string' ? item.unit : '',
         words: item.words
           .filter(function (w: any) {
@@ -124,8 +121,14 @@ function newListId(existing: Set<string>): string {
   return id;
 }
 
+// 舊版（未改名）的年級值對應到新名稱，匯入舊詞表時不會變成「其他」。
+const LEGACY_GRADES: Record<string, WordList['grade']> = {
+  小學: '國小', 初中: '國中', 高中: '高中', 其他: '其他',
+};
+
 function validGrade(v: unknown): WordList['grade'] {
-  if (v === '小学' || v === '初中' || v === '高中' || v === '其他') return v;
+  if (v === '國小' || v === '國中' || v === '高中' || v === '其他') return v;
+  if (typeof v === 'string' && LEGACY_GRADES[v]) return LEGACY_GRADES[v];
   return '其他';
 }
 
@@ -273,7 +276,7 @@ export function importListsJson(
   try {
     data = JSON.parse(json);
   } catch {
-    return { added: 0, skipped: 0, error: '词表数据不是有效的 JSON' };
+    return { added: 0, skipped: 0, error: '詞表資料不是有效的 JSON' };
   }
   let items: unknown[];
   if (Array.isArray(data)) {
@@ -281,7 +284,7 @@ export function importListsJson(
   } else if (data && typeof data === 'object' && Array.isArray((data as any).lists)) {
     items = (data as any).lists;
   } else {
-    return { added: 0, skipped: 0, error: '词表数据格式不对' };
+    return { added: 0, skipped: 0, error: '詞表資料格式不對' };
   }
 
   const existing = new Set(

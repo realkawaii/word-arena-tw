@@ -1,5 +1,5 @@
-// 角色定义（主控维护）。全部是本项目原创角色，不得改成任何现有游戏、动漫的角色。
-// 立绘由 src/assets/chars/<id>-idle.svg（站姿）和 <id>-attack.svg（出招）提供。
+// 角色定義（主控維護）。全部是本專案原創角色，不得改成任何現有遊戲、動漫的角色。
+// 立繪由 src/assets/chars/<id>-idle.svg（站姿）和 <id>-attack.svg（出招）提供。
 import type { CharacterId } from './core/types';
 
 import blazeIdle from './assets/chars/blaze-idle.svg';
@@ -13,17 +13,17 @@ import titanAttack from './assets/chars/titan-attack.svg';
 
 export interface CharacterDef {
   id: CharacterId;
-  nameZh: string; // 单字名，大字显示
+  nameZh: string; // 單字名，大字顯示
   nameEn: string;
-  title: string; // 英文小字称号
-  color: string; // 主色（血条、面板描边、特效）
-  glow: string; // 发光色
-  element: 'fire' | 'ice' | 'thunder' | 'steel'; // 普通攻击特效的属性
+  title: string; // 英文小字稱號
+  color: string; // 主色（血條、面板描邊、特效）
+  glow: string; // 發光色
+  element: 'fire' | 'ice' | 'thunder' | 'steel'; // 普通攻擊特效的屬性
   superZh: string; // 大招中文名
   superEn: string; // 大招英文名
-  superLine: string; // 过场副标题
-  idle: string; // 站姿立绘 URL
-  attack: string; // 出招立绘 URL
+  superLine: string; // 過場副標題
+  idle: string; // 站姿立繪 URL
+  attack: string; // 出招立繪 URL
 }
 
 export const CHARACTERS: Record<CharacterId, CharacterDef> = {
@@ -35,9 +35,9 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#ff5a36',
     glow: '#ffb03a',
     element: 'fire',
-    superZh: '爆炎连拳',
+    superZh: '爆炎連拳',
     superEn: 'INFERNO RUSH',
-    superLine: '拳出如火 · 一口气打穿',
+    superLine: '拳出如火 · 一口氣打穿',
     idle: blazeIdle,
     attack: blazeAttack,
   },
@@ -49,9 +49,9 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#2fc8ff',
     glow: '#b8f1ff',
     element: 'ice',
-    superZh: '冰河千枪',
+    superZh: '冰河千槍',
     superEn: 'GLACIER STORM',
-    superLine: '千枪落雪 · 冻住全场',
+    superLine: '千槍落雪 · 凍住全場',
     idle: frostIdle,
     attack: frostAttack,
   },
@@ -63,23 +63,23 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#ffd23f',
     glow: '#fff3a8',
     element: 'thunder',
-    superZh: '万雷天降',
+    superZh: '萬雷天降',
     superEn: 'THUNDER FALL',
-    superLine: '雷光一闪 · 快到看不见',
+    superLine: '雷光一閃 · 快到看不見',
     idle: voltIdle,
     attack: voltAttack,
   },
   titan: {
     id: 'titan',
-    nameZh: '钢',
+    nameZh: '鋼',
     nameEn: 'TITAN',
     title: 'IRON GUARDIAN',
     color: '#a78bff',
     glow: '#e2d8ff',
     element: 'steel',
-    superZh: '钢铁重炮',
+    superZh: '鋼鐵重炮',
     superEn: 'TITAN CANNON',
-    superLine: '全弹发射 · 一炮定胜负',
+    superLine: '全彈發射 · 一炮定勝負',
     idle: titanIdle,
     attack: titanAttack,
   },

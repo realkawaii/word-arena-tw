@@ -1,4 +1,4 @@
-/* 单词擂台 · 对战舞台 */
+/* 單詞擂台 · 對戰舞台 */
 .bt-root { overflow: hidden; isolation: isolate; background: #070a1c; }
 .bt-background, .bt-vignette, .bt-arena, .bt-effects, .bt-overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 .bt-background { z-index: -3; background-position: center; background-size: cover; opacity: .86; }
@@ -189,7 +189,7 @@
 .bt-super-copy strong { font: 900 112px/1.15 var(--font-cn); white-space: nowrap; }
 .bt-super-copy b { margin-top: 5px; color: var(--gold); font-size: 54px; font-style: italic; }
 .bt-super-copy span { margin-top: 14px; color: #d4e3ff; font: 30px/1.3 var(--font-cn); }
-/* 大招过场的入场/退场动作（主控补）：整条 1.36s，框弹开 → 光带横扫 → 立绘滑入并缓慢推进 → 招式名砸下来 → 收尾淡出 */
+/* 大招過場的入場/退場動作（主控補）：整條 1.36s，框彈開 → 光帶橫掃 → 立繪滑入並緩慢推進 → 招式名砸下來 → 收尾淡出 */
 .bt-super-cutin { -webkit-transform-origin: 50% 50%; transform-origin: 50% 50%; animation: bt-cutin-open .2s cubic-bezier(.2,.9,.3,1.15) both, bt-cutin-close .14s ease-in 1.22s forwards; }
 .bt-super-cutin::before { animation: bt-band-sweep 1.36s cubic-bezier(.25,.6,.4,1) both; }
 .bt-super-cutin-p2::before { animation-name: bt-band-sweep-p2; }

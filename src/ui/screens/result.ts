@@ -6,16 +6,16 @@ import { h, onTap } from '../common/dom';
 const DEMO: ResultParams = {
   battle: {
     listId: 'demo',
-    listName: '演示词表',
+    listName: '演示詞表',
     words: [
-      { en: 'always', zh: '总是' },
+      { en: 'always', zh: '總是' },
       { en: 'usually', zh: '通常' },
-      { en: 'often', zh: '经常' },
-      { en: 'sometimes', zh: '有时' },
+      { en: 'often', zh: '經常' },
+      { en: 'sometimes', zh: '有時' },
     ],
     config: { ...DEFAULT_CONFIG },
     chars: { p1: 'blaze', p2: 'frost' },
-    names: { p1: '小明', p2: '小红' },
+    names: { p1: '小明', p2: '小紅' },
   },
   summary: {
     winner: 'p2',
@@ -31,10 +31,10 @@ const DEMO: ResultParams = {
         damageDealt: 980,
         hpLeft: 0,
         missedWords: [
-          { en: 'always', zh: '总是' },
-          { en: 'hardly ever', zh: '几乎从不' },
-          { en: 'hurt', zh: '伤害' },
-          { en: 'look after', zh: '照顾；照看' },
+          { en: 'always', zh: '總是' },
+          { en: 'hardly ever', zh: '幾乎從不' },
+          { en: 'hurt', zh: '傷害' },
+          { en: 'look after', zh: '照顧；照看' },
         ],
       },
       p2: {
@@ -48,7 +48,7 @@ const DEMO: ResultParams = {
         hpLeft: 420,
         missedWords: [
           { en: 'seldom', zh: '很少' },
-          { en: 'once', zh: '曾经；一次' },
+          { en: 'once', zh: '曾經；一次' },
         ],
       },
     },
@@ -89,7 +89,7 @@ function scoreCard(id: PlayerId, data: ResultParams, isWinner: boolean, isDraw: 
 
   const missBody: HTMLElement[] = [];
   if (!missed.length) {
-    missBody.push(h('div', { class: 'sc-miss-empty' }, '全对，太强了！'));
+    missBody.push(h('div', { class: 'sc-miss-empty' }, '全對，太強了！'));
   } else {
     const list = h('div', { class: 'sc-miss-grid' });
     for (let i = 0; i < shown.length; i++) {
@@ -102,7 +102,7 @@ function scoreCard(id: PlayerId, data: ResultParams, isWinner: boolean, isDraw: 
       );
     }
     missBody.push(list);
-    if (extra > 0) missBody.push(h('div', { class: 'sc-miss-more dim' }, '还有 ' + extra + ' 个'));
+    if (extra > 0) missBody.push(h('div', { class: 'sc-miss-more dim' }, '還有 ' + extra + ' 個'));
   }
 
   const card = h('div', { class: 'panel sc-score-card' + (isWinner && !isDraw ? ' sc-score-win' : '') + (!isDraw && !isWinner ? ' sc-score-lose' : '') },
@@ -118,16 +118,16 @@ function scoreCard(id: PlayerId, data: ResultParams, isWinner: boolean, isDraw: 
         h('div', { class: 'sc-acc-num display' }, pct(sum.accuracy)),
         h('div', { class: 'sc-acc-bar' }, accFill),
         h('div', { class: 'sc-score-stats' },
-          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '答对'), h('span', { class: 'sc-stat-v' }, sum.correct + ' / ' + sum.answered)),
-          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '连击'), h('span', { class: 'sc-stat-v' }, String(sum.maxCombo))),
-          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '伤害'), h('span', { class: 'sc-stat-v' }, String(sum.damageDealt))),
-          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '剩余'), h('span', { class: 'sc-stat-v' }, String(sum.hpLeft))),
+          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '答對'), h('span', { class: 'sc-stat-v' }, sum.correct + ' / ' + sum.answered)),
+          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '連擊'), h('span', { class: 'sc-stat-v' }, String(sum.maxCombo))),
+          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '傷害'), h('span', { class: 'sc-stat-v' }, String(sum.damageDealt))),
+          h('div', { class: 'sc-stat' }, h('span', { class: 'sc-stat-k' }, '剩餘'), h('span', { class: 'sc-stat-v' }, String(sum.hpLeft))),
         ),
         h('div', { class: 'sc-hp-bar' }, hpFill),
       ),
     ),
     h('div', { class: 'sc-miss' },
-      h('div', { class: 'sc-miss-title' }, '要再练的词'),
+      h('div', { class: 'sc-miss-title' }, '要再練的詞'),
       missBody,
     ),
   );
@@ -149,12 +149,12 @@ export const mountResult: MountFn = (root, ctx, params) => {
     ? h('div', { class: 'sc-result-big cn-strong sc-result-draw' }, '平局')
     : h('div', { class: 'sc-result-big display sc-result-victory' }, 'VICTORY');
   const sub = isDraw
-    ? '势均力敌，再来一局！'
-    : playerLabel(winner, data.battle) + ' 获胜！';
+    ? '勢均力敵，再來一局！'
+    : playerLabel(winner, data.battle) + ' 獲勝！';
 
-  const again = h('button', { class: 'btn btn-primary sc-result-again', type: 'button' }, '再来一局');
-  const setup = h('button', { class: 'btn btn-ghost', type: 'button' }, '换词表 / 换人');
-  const home = h('button', { class: 'btn btn-ghost', type: 'button' }, '回主页');
+  const again = h('button', { class: 'btn btn-primary sc-result-again', type: 'button' }, '再來一局');
+  const setup = h('button', { class: 'btn btn-ghost', type: 'button' }, '換詞表 / 換人');
+  const home = h('button', { class: 'btn btn-ghost', type: 'button' }, '回主頁');
   onTap(again, () => {
     ctx.audio.play('tap');
     ctx.go('battle', data.battle);

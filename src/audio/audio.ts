@@ -1,4 +1,4 @@
-// Web Audio 现场合成：街机格斗风音效 + 程序化战斗 BGM。不加载任何音频文件。
+// Web Audio 現場合成：街機格鬥風音效 + 程式化戰鬥 BGM。不載入任何音訊檔案。
 import type { IAudio, SfxName } from './types';
 
 const SFX_GAIN = 0.8;
@@ -515,7 +515,7 @@ export function createAudio(): IAudio {
     trackBgm(v, t + 0.18);
   }
 
-  // A 小调：Am / F / Dm / E，八分音符（偶数 16 分步）
+  // A 小調：Am / F / Dm / E，八分音符（偶數 16 分步）
   const BASS_8TH: number[] = [
     110, 110, 130.81, 110, 164.81, 130.81, 110, 98, // Am
     87.31, 87.31, 110, 87.31, 130.81, 110, 87.31, 98, // F
@@ -1233,7 +1233,7 @@ export function createAudio(): IAudio {
         v,
       );
     };
-    // C 大调和弦推进，铜管感锯齿 + 低通
+    // C 大調和絃推進，銅管感鋸齒 + 低通
     brass(261.63, t + 0.0, 0.24, 0.14);
     brass(329.63, t + 0.0, 0.24, 0.12);
     brass(392.0, t + 0.0, 0.24, 0.1);
