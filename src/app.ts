@@ -3,6 +3,7 @@ import type { Settings } from './core/types';
 import type { IAudio } from './audio/types';
 import { loadSettings, saveSettings } from './core/storage';
 import { createAudio } from './audio/audio';
+import { onRemoteData, startCloudSync } from './core/cloud';
 import { mountHome } from './ui/screens/home';
 import { mountSetup } from './ui/screens/setup';
 import { mountLists } from './ui/screens/lists';
@@ -73,6 +74,7 @@ export function startApp(host: HTMLElement): AppContext {
   document.addEventListener('pointerdown', unlock, { capture: true });
 
   let unmount: (() => void) | void = undefined;
+  let current: ScreenName = 'home';
 
   const ctx: AppContext = {
     go(screen, params) {
@@ -82,6 +84,7 @@ export function startApp(host: HTMLElement): AppContext {
         console.error('解除安裝介面出錯', err);
       }
       unmount = undefined;
+      current = screen;
       stage.innerHTML = '';
       stage.className = `screen-${screen}`;
       const root = document.createElement('div');
@@ -118,5 +121,11 @@ export function startApp(host: HTMLElement): AppContext {
   // 開發除錯：地址後面加 #battle / #setup / #lists / #result 直接進對應介面（不帶引數，介面自己用演示資料）
   const start = location.hash.slice(1).split('?')[0] as ScreenName;
   ctx.go(SCREENS[start] ? start : 'home');
+
+  // 雲端詞表同步：別台裝置新增的詞表拉下來後，開局設定畫面要重畫才看得到
+  startCloudSync();
+  onRemoteData(() => {
+    if (current === 'setup') ctx.go('setup');
+  });
   return ctx;
 }

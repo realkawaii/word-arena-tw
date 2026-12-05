@@ -10,6 +10,7 @@ import {
 } from '../../core/storage';
 import { parseWordText, serializeWords, validateForBattle, type ParseError } from '../../core/wordlist';
 import { h, onTap, uid } from '../common/dom';
+import { canUpload, getStatus, getToken, onRemoteData, onStatus, repoInfo, setToken, syncNow, type CloudStatus } from '../../core/cloud';
 
 type FilterKey = '全部' | '國小' | '國中' | '我的';
 
@@ -417,6 +418,101 @@ export const mountLists: MountFn = (root, ctx, params) => {
     reader.readAsText(file, 'utf-8');
   });
 
+  // ---------- 雲端同步 ----------
+  let cloudText: HTMLElement | null = null;
+
+  function cloudLabel(st: CloudStatus): string {
+    const mode = canUpload() ? '' : '（這台只下載）';
+    if (st.kind === 'syncing') return '同步中…';
+    if (st.kind === 'error') return st.message;
+    if (st.kind === 'ok') {
+      const d = new Date(st.at);
+      const p = (n: number) => (n < 10 ? '0' : '') + n;
+      return '已同步 ' + p(d.getHours()) + ':' + p(d.getMinutes()) + mode;
+    }
+    return '雲端詞表' + mode;
+  }
+
+  function paintCloud() {
+    if (!cloudText) return;
+    const st = getStatus();
+    cloudText.textContent = cloudLabel(st);
+    cloudText.className = 'ls-cloud-text' + (st.kind === 'error' ? ' err' : '');
+  }
+
+  function showCloudSettings() {
+    closeModal();
+    const r = repoInfo();
+    const input = h('input', {
+      class: 'ls-input ls-token-input',
+      type: 'password',
+      placeholder: '貼上 GitHub 金鑰（github_pat_ 開頭）',
+      autocomplete: 'off',
+    }) as HTMLInputElement;
+    input.value = getToken();
+    const saveBtn = h('button', { type: 'button', class: 'btn btn-primary' }, '儲存並同步');
+    const clearBtn = h('button', { type: 'button', class: 'btn btn-danger' }, '移除金鑰');
+    const cancelBtn = h('button', { type: 'button', class: 'btn btn-ghost' }, '關閉');
+    const mask = h(
+      'div',
+      { class: 'modal-mask' },
+      h(
+        'div',
+        { class: 'modal ls-cloud-modal' },
+        h('h2', null, '雲端詞表設定'),
+        h(
+          'p',
+          null,
+          '詞表存放在 GitHub：' + r.owner + '/' + r.repo + '。每台裝置打開網頁都會自動下載最新詞表。',
+        ),
+        h(
+          'p',
+          { class: 'ls-cloud-help' },
+          canUpload()
+            ? '這台裝置已設定金鑰：新增、修改、刪除詞表都會自動上傳。'
+            : '這台裝置目前只會下載。要讓它也能上傳，請輸入 GitHub 金鑰（只需輸入一次，只存在這台裝置）。',
+        ),
+        input,
+        h('div', { class: 'actions' }, cancelBtn, getToken() ? clearBtn : null, saveBtn),
+      ),
+    );
+    modalEl = mask;
+    shell.appendChild(mask);
+    const offs: Array<() => void> = [];
+    const done = () => {
+      for (let i = 0; i < offs.length; i++) offs[i]();
+      closeModal();
+    };
+    offs.push(onTap(saveBtn, () => {
+      const v = input.value.trim();
+      if (!v) {
+        showToast('請先貼上金鑰');
+        return;
+      }
+      setToken(v);
+      done();
+      paintCloud();
+      showToast('已儲存金鑰，正在同步…');
+      void syncNow();
+    }));
+    offs.push(onTap(clearBtn, () => {
+      setToken('');
+      done();
+      paintCloud();
+      showToast('已移除金鑰，這台裝置改成只下載');
+    }));
+    offs.push(onTap(cancelBtn, done));
+  }
+
+  pageOff.push(onStatus((st) => {
+    if (!alive) return;
+    paintCloud();
+    if (st.kind === 'error') showToast(st.message);
+  }));
+  const offRemote = onRemoteData(() => {
+    if (alive && view === 'browse') paintBrowse();
+  });
+
   function paintBrowse() {
     clearPage();
     const lists = loadLists().filter((l) => matchesFilter(l, filter));
@@ -465,11 +561,19 @@ export const mountLists: MountFn = (root, ctx, params) => {
     tap(btnExport, doExport);
     tap(btnImport, () => fileInput.click());
 
+    cloudText = h('span', { class: 'ls-cloud-text' });
+    const btnSync = h('button', { type: 'button', class: 'btn btn-ghost ls-cloud-btn' }, '立即同步');
+    const btnCloud = h('button', { type: 'button', class: 'btn btn-ghost ls-cloud-btn' }, '雲端設定');
+    tap(btnSync, () => void syncNow());
+    tap(btnCloud, showCloudSettings);
+    const cloudBox = h('div', { class: 'ls-cloud' }, cloudText, btnSync, btnCloud);
+    paintCloud();
+
     page.appendChild(
       h(
         'div',
         { class: 'ls-col' },
-        h('div', { class: 'ls-head' }, back, h('div', { class: 'ls-title' }, '詞表管理')),
+        h('div', { class: 'ls-head' }, back, h('div', { class: 'ls-title' }, '詞表管理'), cloudBox),
         h('div', { class: 'ls-filters' }, chips),
         h('div', { class: 'ls-grid-wrap ls-scroll' }, h('div', { class: 'ls-grid' }, cards.length ? cards : empty)),
         h('div', { class: 'ls-foot' }, btnNew, btnExport, btnImport),
@@ -685,5 +789,6 @@ export const mountLists: MountFn = (root, ctx, params) => {
     for (let i = 0; i < pageOff.length; i++) pageOff[i]();
     pageOff = [];
     closeModal();
+    offRemote();
   };
 };

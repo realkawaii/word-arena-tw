@@ -453,3 +453,41 @@
 .ls-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* 雲端同步 */
+.ls-cloud {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.ls-cloud-text {
+  font-size: 28px;
+  color: var(--text-dim);
+  margin-right: 20px;
+  max-width: 720px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ls-cloud-text.err {
+  color: #ff8a7a;
+}
+.ls-cloud-btn {
+  margin-left: 16px;
+  font-size: 28px;
+  padding: 14px 28px;
+}
+.ls-cloud-modal {
+  max-width: 1200px;
+}
+.ls-cloud-modal p {
+  margin-bottom: 20px;
+}
+.ls-cloud-help {
+  color: var(--text-dim);
+}
+.ls-token-input {
+  width: 100%;
+  margin: 8px 0 36px;
+  box-sizing: border-box;
+}

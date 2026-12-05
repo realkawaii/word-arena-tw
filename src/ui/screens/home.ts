@@ -76,6 +76,6 @@ export const mountHome: MountFn = (root, ctx) => {
     ),
   );
   root.appendChild(
-    h('div', { class: 'sc-home-note' }, '兩人同屏對戰 · 離線可用 · 詞表只存在這台電腦上'),
+    h('div', { class: 'sc-home-note' }, '兩人同屏對戰 · 離線可用 · 詞表雲端同步'),
   );
 };

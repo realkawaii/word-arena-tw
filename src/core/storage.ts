@@ -3,6 +3,46 @@ import { CHARACTER_ID_LIST, DEFAULT_CONFIG, type CharacterId, type Settings, typ
 
 const KEY_LISTS = 'wordarena.lists.v1';
 const KEY_SETTINGS = 'wordarena.settings.v1';
+const KEY_DELETED = 'wordarena.deleted.v1';
+
+// 詞表有改動時通知（雲端同步用來自動上傳）
+const changeListeners: Array<() => void> = [];
+export function onListsChanged(fn: () => void): () => void {
+  changeListeners.push(fn);
+  return function () {
+    const i = changeListeners.indexOf(fn);
+    if (i >= 0) changeListeners.splice(i, 1);
+  };
+}
+function emitChanged(): void {
+  for (let i = 0; i < changeListeners.length; i++) {
+    try {
+      changeListeners[i]();
+    } catch {
+      // ignore
+    }
+  }
+}
+
+/** 刪除紀錄：詞表 id → 刪除時間。同步時用來讓其他裝置也刪掉。 */
+export type DeletedMap = Record<string, number>;
+
+function loadDeleted(): DeletedMap {
+  try {
+    const raw = readKey(KEY_DELETED);
+    const v = raw ? JSON.parse(raw) : null;
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+    const out: DeletedMap = {};
+    for (const k in v) if (typeof v[k] === 'number') out[k] = v[k];
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function persistDeleted(d: DeletedMap): void {
+  writeKey(KEY_DELETED, JSON.stringify(d));
+}
 
 const memStore: Record<string, string> = {};
 
@@ -245,6 +285,7 @@ export function saveList(list: WordList): void {
   }
   if (!found) users.push(saved);
   persistUserLists(users);
+  emitChanged();
 }
 
 export function deleteList(id: string): void {
@@ -253,6 +294,10 @@ export function deleteList(id: string): void {
     return l.id !== id;
   });
   persistUserLists(users);
+  const deleted = loadDeleted();
+  deleted[id] = Date.now();
+  persistDeleted(deleted);
+  emitChanged();
 }
 
 export function exportListsJson(lists: WordList[]): string {
@@ -307,5 +352,106 @@ export function importListsJson(
     added += 1;
   }
   persistUserLists(users);
+  if (added > 0) emitChanged();
   return { added, skipped, error: null };
+}
+
+// ---------- 雲端同步用 ----------
+
+export interface SyncData {
+  lists: WordList[];
+  deleted: DeletedMap;
+}
+
+/** 這台裝置上的使用者詞表與刪除紀錄。 */
+export function getLocalSyncData(): SyncData {
+  return { lists: loadUserLists(), deleted: loadDeleted() };
+}
+
+/** 把任意來源的資料整理成合法的 SyncData（壞掉的項目丟掉）。 */
+export function normalizeSyncData(raw: any): SyncData {
+  const lists: WordList[] = [];
+  const deleted: DeletedMap = {};
+  if (raw && typeof raw === 'object') {
+    if (Array.isArray(raw.lists)) {
+      for (let i = 0; i < raw.lists.length; i++) {
+        const item = raw.lists[i];
+        if (!item || typeof item.id !== 'string' || typeof item.name !== 'string' || !Array.isArray(item.words)) continue;
+        if (isBuiltinId(item.id)) continue;
+        lists.push({
+          id: item.id,
+          name: item.name,
+          grade: validGrade(item.grade),
+          unit: typeof item.unit === 'string' ? item.unit : '',
+          words: item.words
+            .filter(function (w: any) {
+              return w && typeof w.en === 'string' && typeof w.zh === 'string';
+            })
+            .map(function (w: any) {
+              return { en: w.en, zh: w.zh };
+            }),
+          builtin: false,
+          createdAt: typeof item.createdAt === 'number' ? item.createdAt : 0,
+          updatedAt: typeof item.updatedAt === 'number' ? item.updatedAt : 0,
+        });
+      }
+    }
+    if (raw.deleted && typeof raw.deleted === 'object') {
+      for (const k in raw.deleted) if (typeof raw.deleted[k] === 'number') deleted[k] = raw.deleted[k];
+    }
+  }
+  return { lists, deleted };
+}
+
+/** 合併兩邊：同一份詞表取較新的；刪除時間比最後修改晚的就刪掉。 */
+export function mergeSyncData(a: SyncData, b: SyncData): SyncData {
+  const deleted: DeletedMap = {};
+  const addDel = function (d: DeletedMap) {
+    for (const k in d) if (!(k in deleted) || d[k] > deleted[k]) deleted[k] = d[k];
+  };
+  addDel(a.deleted);
+  addDel(b.deleted);
+  const byId: Record<string, WordList> = {};
+  const order: string[] = [];
+  const addList = function (l: WordList) {
+    const cur = byId[l.id];
+    if (!cur) {
+      byId[l.id] = l;
+      order.push(l.id);
+    } else if (l.updatedAt > cur.updatedAt) {
+      byId[l.id] = l;
+    }
+  };
+  a.lists.forEach(addList);
+  b.lists.forEach(addList);
+  const lists: WordList[] = [];
+  for (let i = 0; i < order.length; i++) {
+    const l = byId[order[i]];
+    if (l.id in deleted && deleted[l.id] >= l.updatedAt) continue;
+    lists.push(l);
+  }
+  return { lists, deleted };
+}
+
+/** 兩份資料內容是否相同（用來判斷要不要上傳／重畫）。 */
+export function sameSyncData(a: SyncData, b: SyncData): boolean {
+  return canonicalSync(a) === canonicalSync(b);
+}
+
+export function canonicalSync(d: SyncData): string {
+  const lists = d.lists.slice().sort(function (x, y) {
+    return x.id < y.id ? -1 : x.id > y.id ? 1 : 0;
+  }).map(function (l) {
+    return { id: l.id, name: l.name, grade: l.grade, unit: l.unit, words: l.words, createdAt: l.createdAt, updatedAt: l.updatedAt };
+  });
+  const keys = Object.keys(d.deleted).sort();
+  const deleted: DeletedMap = {};
+  for (let i = 0; i < keys.length; i++) deleted[keys[i]] = d.deleted[keys[i]];
+  return JSON.stringify({ lists, deleted });
+}
+
+/** 用同步結果覆蓋這台裝置的資料（不觸發 onListsChanged，避免來回上傳）。 */
+export function replaceLocalSyncData(d: SyncData): void {
+  persistUserLists(d.lists.map(cloneList));
+  persistDeleted(d.deleted);
 }
