@@ -162,12 +162,15 @@ export interface IBattleEngine {
 export const CHARACTER_ID_LIST = [
   'torchbun',
   'bubblefin',
-  'sproutfawn',
+  'guabao',
   'voltmoth',
   'frostmochi',
   'boltshell',
   'puffwing',
   'lanternwisp',
+  'spotty',
+  'squeaky',
+  'fantail',
 ] as const;
 export type CharacterId = (typeof CHARACTER_ID_LIST)[number];
 

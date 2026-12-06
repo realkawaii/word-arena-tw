@@ -6,8 +6,14 @@ import torchbunIdle from './assets/chars/torchbun-idle.svg';
 import torchbunAttack from './assets/chars/torchbun-attack.svg';
 import bubblefinIdle from './assets/chars/bubblefin-idle.svg';
 import bubblefinAttack from './assets/chars/bubblefin-attack.svg';
-import sproutfawnIdle from './assets/chars/sproutfawn-idle.svg';
-import sproutfawnAttack from './assets/chars/sproutfawn-attack.svg';
+import guabaoIdle from './assets/chars/guabao-idle.svg';
+import guabaoAttack from './assets/chars/guabao-attack.svg';
+import spottyIdle from './assets/chars/spotty-idle.svg';
+import spottyAttack from './assets/chars/spotty-attack.svg';
+import squeakyIdle from './assets/chars/squeaky-idle.svg';
+import squeakyAttack from './assets/chars/squeaky-attack.svg';
+import fantailIdle from './assets/chars/fantail-idle.svg';
+import fantailAttack from './assets/chars/fantail-attack.svg';
 import voltmothIdle from './assets/chars/voltmoth-idle.svg';
 import voltmothAttack from './assets/chars/voltmoth-attack.svg';
 import frostmochiIdle from './assets/chars/frostmochi-idle.svg';
@@ -19,7 +25,7 @@ import puffwingAttack from './assets/chars/puffwing-attack.svg';
 import lanternwispIdle from './assets/chars/lanternwisp-idle.svg';
 import lanternwispAttack from './assets/chars/lanternwisp-attack.svg';
 
-export type Element = 'fire' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost';
+export type Element = 'fire' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -65,19 +71,19 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     idle: bubblefinIdle,
     attack: bubblefinAttack,
   },
-  sproutfawn: {
-    id: 'sproutfawn',
-    nameZh: '芽鹿',
-    nameEn: 'SPROUTFAWN',
-    title: 'LEAF DANCER',
-    color: '#4cc45a',
-    glow: '#c4f5a0',
+  guabao: {
+    id: 'guabao',
+    nameZh: '呱寶',
+    nameEn: 'GUABAO',
+    title: 'LILY HOPPER',
+    color: '#5cb82e',
+    glow: '#c4f08a',
     element: 'grass',
-    superZh: '萬葉迴旋',
-    superEn: 'LEAF CYCLONE',
-    superLine: '鹿角一甩 · 葉子滿天飛',
-    idle: sproutfawnIdle,
-    attack: sproutfawnAttack,
+    superZh: '荷葉彈跳',
+    superEn: 'LILY BOUNCE',
+    superLine: '肚子一鼓 · 呱一聲彈飛',
+    idle: guabaoIdle,
+    attack: guabaoAttack,
   },
   voltmoth: {
     id: 'voltmoth',
@@ -148,6 +154,48 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     superLine: '燈火一晃 · 嚇你一大跳',
     idle: lanternwispIdle,
     attack: lanternwispAttack,
+  },
+  spotty: {
+    id: 'spotty',
+    nameZh: '斑斑',
+    nameEn: 'SPOTTY',
+    title: 'SKY NECK',
+    color: '#ffb020',
+    glow: '#ffe39a',
+    element: 'star',
+    superZh: '星星頭錘',
+    superEn: 'STAR HEADBUTT',
+    superLine: '脖子一甩 · 星星滿天飛',
+    idle: spottyIdle,
+    attack: spottyAttack,
+  },
+  squeaky: {
+    id: 'squeaky',
+    nameZh: '吱吱',
+    nameEn: 'SQUEAKY',
+    title: 'CHEESE DASH',
+    color: '#9c95c9',
+    glow: '#e6e2ff',
+    element: 'cheese',
+    superZh: '起司旋風',
+    superEn: 'CHEESE STORM',
+    superLine: '吱吱亂竄 · 起司砸過來',
+    idle: squeakyIdle,
+    attack: squeakyAttack,
+  },
+  fantail: {
+    id: 'fantail',
+    nameZh: '金尾',
+    nameEn: 'FANTAIL',
+    title: 'SILK SWIMMER',
+    color: '#ff7a3a',
+    glow: '#ffc8a0',
+    element: 'water',
+    superZh: '彩尾漩渦',
+    superEn: 'RIBBON WHIRL',
+    superLine: '大尾巴一甩 · 捲起彩色漩渦',
+    idle: fantailIdle,
+    attack: fantailAttack,
   },
 };
 

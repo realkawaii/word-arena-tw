@@ -162,6 +162,8 @@
 .bt-grass.bt-projectile-p2 { left: auto; right: 520px; }
 .bt-wind { background: transparent; border: 7px solid #c9fff0; border-left-color: transparent; border-bottom-color: transparent; box-shadow: 0 0 22px #36d1a8; animation-name: bt-ring-fly; }
 .bt-ghost { width: 56px; height: 56px; background: radial-gradient(circle at 50% 50%,#fff6d0 0,#ffd77a 22%,#b36bff 55%,transparent 72%); box-shadow: 0 0 26px #b36bff; }
+.bt-star { width: 56px; height: 56px; border-radius: 0; background: linear-gradient(135deg,#fff7c0,#ffd23f 60%,#ffa020); clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); box-shadow: 0 0 20px #ffd23f; }
+.bt-cheese { width: 58px; height: 40px; border-radius: 0; background: radial-gradient(circle at 35% 60%,#e8b42a 0 5px,transparent 6px),radial-gradient(circle at 65% 45%,#e8b42a 0 4px,transparent 5px),#ffd23f; clip-path: polygon(0 100%,100% 0,100% 100%); box-shadow: 0 0 16px #ffd23f; }
 .bt-steel { background: transparent; border: 6px solid #d2baff; box-shadow: 0 0 25px #9d6fff,inset 0 0 18px #a777ff; animation-name: bt-ring-fly; }
 .bt-impact { position: absolute; z-index: 17; top: 254px; width: 115px; height: 115px; border-radius: 50%; background: repeating-conic-gradient(from 0deg,rgba(255,247,191,.95) 0deg 5deg,transparent 5deg 22deg); animation: bt-impact .48s ease-out forwards; }
 .bt-impact-p1 { left: 300px; }

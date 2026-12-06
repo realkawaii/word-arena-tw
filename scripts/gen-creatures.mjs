@@ -51,6 +51,18 @@ function blobUnion(circles, fill) {
 
 // ---------- 出招特效（畫在右側，角色面向右） ----------
 const FX = {
+  star: () => `
+<g stroke="${OUT}" stroke-width="5" stroke-linejoin="round">
+<path d="M452 330 L466 366 L504 368 L474 392 L486 430 L452 408 L418 430 L430 392 L400 368 L438 366 Z" fill="#ffd23f"/>
+<path d="M410 300 L416 314 L430 316 L420 326 L424 340 L410 332 L396 340 L400 326 L390 316 L404 314 Z" fill="#fff3a8"/>
+<circle cx="470" cy="460" r="8" fill="#fff3a8"/>
+</g>`,
+  cheese: () => `
+<g stroke="${OUT}" stroke-width="5" stroke-linejoin="round">
+<path d="M404 400 L486 360 L492 430 L410 440 Z" fill="#ffd23f"/>
+<path d="M404 400 L486 360 L470 352 L398 388 Z" fill="#ffe680"/>
+<circle cx="440" cy="414" r="9" fill="#e8b42a" stroke="none"/><circle cx="470" cy="400" r="7" fill="#e8b42a" stroke="none"/>
+</g>`,
   fire: () => `
 <g stroke="${OUT}" stroke-width="5" stroke-linejoin="round">
 <path d="M398 400 C420 340 470 350 492 300 C486 350 500 372 488 410 C500 420 496 450 470 462 C440 476 404 452 398 400 Z" fill="#ff5a36"/>
@@ -234,37 +246,117 @@ ${cheeks([[192, 438], [338, 438]], '#ff8ab0')}
 ${mouth(266, 444, m)}`;
 };
 
-// 6. 芽鹿：鹿角長出葉子的小鹿
-C.sproutfawn = (m) => {
-  const body = '#c98a4e', cream = '#fde6c4', leaf = '#5fd068';
+// 6. 呱寶：圓滾滾的青蛙，眼睛長在頭頂，深綠色粗框（手繪壁畫風）
+C.guabao = (m) => {
+  const G = '#2f6b2a', fill = '#8cc63f', light = '#b5dc5a';
+  const eye = (x, y) => m === 'attack'
+    ? `<ellipse cx="${x}" cy="${y}" rx="26" ry="22" fill="#f4f4ee"/>
+<path d="M${x - 26} ${y - 2} C${x - 10} ${y - 12} ${x + 10} ${y - 12} ${x + 26} ${y - 2} L${x + 26} ${y - 24} L${x - 26} ${y - 24} Z" fill="${fill}" stroke="none"/>
+<path d="M${x - 26} ${y - 2} C${x - 10} ${y - 12} ${x + 10} ${y - 12} ${x + 26} ${y - 2}" fill="none"/>
+<ellipse cx="${x + 4}" cy="${y + 6}" rx="10" ry="7" fill="#151515" stroke="none"/>`
+    : `<circle cx="${x}" cy="${y}" r="26" fill="#f4f4ee"/>
+<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="#b9bdb4" stroke-width="4"/>
+<circle cx="${x + 3}" cy="${y + 2}" r="12" fill="#151515" stroke="none"/>
+<circle cx="${x - 2}" cy="${y - 4}" r="4" fill="#fff" stroke="none"/>`;
+  return `<g stroke="${G}" stroke-width="9">
+<path d="M104 560 C88 476 112 404 162 376 C150 342 172 300 212 300 C242 300 258 322 260 346 C272 344 284 344 296 346 C300 318 318 300 346 302 C384 304 400 344 384 376 C430 404 420 484 404 560 C300 576 200 576 104 560 Z" fill="${fill}"/>
+<path d="M150 470 C160 520 340 524 360 470" fill="none" stroke="${light}" stroke-width="16" opacity="0.8"/>
+<path d="M140 420 C136 452 140 500 150 530 M372 430 C378 470 372 506 362 534" fill="none" stroke="#6fae2e" stroke-width="10" opacity="0.7"/>
+<ellipse cx="170" cy="562" rx="40" ry="16" fill="${fill}"/>
+<ellipse cx="338" cy="562" rx="40" ry="16" fill="${fill}"/>
+${m === 'attack' ? `<ellipse cx="404" cy="470" rx="30" ry="22" fill="${fill}"/>` : ''}
+</g>
+<g stroke="${G}" stroke-width="5">
+${eye(212, 338)}
+${eye(342, 340)}
+</g>
+<g stroke="none" fill="#f4a6b8">
+<rect x="160" y="404" width="6" height="14" rx="3"/><rect x="171" y="404" width="6" height="14" rx="3"/>
+<rect x="378" y="404" width="6" height="14" rx="3"/><rect x="389" y="404" width="6" height="14" rx="3"/>
+</g>
+${m === 'attack'
+    ? `<path d="M168 400 C210 410 300 412 380 398" fill="none" stroke="#151515" stroke-width="6"/>
+<path d="M240 404 C262 400 298 400 314 406 C306 440 286 460 276 460 C262 458 246 436 240 404 Z" fill="#a8233a" stroke="#151515" stroke-width="5"/>`
+    : `<path d="M166 396 C214 416 304 420 384 394" fill="none" stroke="#151515" stroke-width="6"/>`}`;
+};
+
+// 9. 斑斑：脖子長長、頭上有兩根小角的長頸鹿
+C.spotty = (m) => {
+  const body = '#ffd45c', spot = '#e88a3a', hoof = '#7a4a2a';
+  const head = m === 'attack' ? 'rotate(8 270 300)' : '';
   return `
-<path d="M214 306 C200 270 176 250 150 244 M192 268 C180 256 166 222 176 200 M286 306 C300 270 324 250 350 244 M308 268 C320 256 334 222 324 200" fill="none" stroke="#7b5232" stroke-width="10"/>
-<path d="M214 306 C200 270 176 250 150 244 M192 268 C180 256 166 222 176 200 M286 306 C300 270 324 250 350 244 M308 268 C320 256 334 222 324 200" fill="none" stroke="#a9744a" stroke-width="4"/>
-<g fill="${leaf}" stroke-width="5">
-<path d="M150 244 C120 250 104 230 104 214 C126 210 146 222 150 244 Z"/>
-<path d="M176 200 C160 178 168 156 182 148 C196 166 192 188 176 200 Z" fill="#8fe36a"/>
-<path d="M350 244 C380 250 396 230 396 214 C374 210 354 222 350 244 Z"/>
-<path d="M324 200 C340 178 332 156 318 148 C304 166 308 188 324 200 Z" fill="#8fe36a"/>
+<g fill="${hoof}">
+<rect x="172" y="500" width="30" height="74" rx="12"/><rect x="214" y="508" width="30" height="66" rx="12"/>
+<rect x="282" y="508" width="30" height="66" rx="12"/><rect x="324" y="500" width="30" height="74" rx="12"/>
 </g>
-<g fill="#7b5232">
-<rect x="176" y="500" width="30" height="70" rx="12"/><rect x="222" y="508" width="30" height="64" rx="12"/>
-<rect x="264" y="508" width="30" height="64" rx="12"/><rect x="306" y="500" width="30" height="70" rx="12"/>
+<g fill="${body}">
+<rect x="174" y="500" width="26" height="56" rx="10" stroke="none"/><rect x="216" y="508" width="26" height="48" rx="10" stroke="none"/>
+<rect x="284" y="508" width="26" height="48" rx="10" stroke="none"/><rect x="326" y="500" width="26" height="56" rx="10" stroke="none"/>
 </g>
-<g fill="#4a2f1e" stroke-width="4">
-<rect x="176" y="554" width="30" height="16" rx="6"/><rect x="222" y="556" width="30" height="16" rx="6"/>
-<rect x="264" y="556" width="30" height="16" rx="6"/><rect x="306" y="554" width="30" height="16" rx="6"/>
+<path d="M370 470 C396 470 404 448 400 432" fill="none" stroke-width="6"/>
+<path d="M394 428 C404 420 412 430 404 440 Z" fill="${hoof}" stroke-width="4"/>
+<ellipse cx="262" cy="480" rx="112" ry="58" fill="${body}"/>
+<path d="M226 460 C220 400 222 360 236 330 L300 330 C306 370 304 420 300 460 Z" fill="${body}"/>
+<g fill="${spot}" stroke="none">
+<ellipse cx="206" cy="470" rx="18" ry="13"/><ellipse cx="258" cy="500" rx="16" ry="12"/><ellipse cx="320" cy="468" rx="18" ry="13"/>
+<ellipse cx="250" cy="400" rx="12" ry="10"/><ellipse cx="280" cy="372" rx="10" ry="9"/><ellipse cx="282" cy="434" rx="11" ry="9"/>
 </g>
-<ellipse cx="256" cy="490" rx="104" ry="56" fill="${body}"/>
-<path d="M150 470 C130 450 136 430 152 428 C156 446 160 456 168 462 Z" fill="${cream}"/>
-<ellipse cx="200" cy="476" rx="12" ry="8" fill="${cream}" stroke="none"/><ellipse cx="316" cy="470" rx="10" ry="7" fill="${cream}" stroke="none"/><ellipse cx="270" cy="508" rx="12" ry="8" fill="${cream}" stroke="none"/>
-<path d="M156 340 C120 330 100 300 104 286 C130 286 156 306 168 326 Z" fill="${leaf}"/>
-<path d="M344 340 C380 330 400 300 396 286 C370 286 344 306 332 326 Z" fill="${leaf}"/>
-<ellipse cx="252" cy="368" rx="100" ry="86" fill="${body}"/>
-<ellipse cx="270" cy="408" rx="54" ry="40" fill="${cream}" stroke="none"/>
-${eyes([[214, 360, 27], [292, 360, 27]], '#3d9a3a', m, body)}
-${cheeks([[184, 400], [324, 400]], '#ff8a8a')}
-<ellipse cx="270" cy="394" rx="12" ry="8" fill="${OUT}"/>
-${mouth(270, 414, m)}`;
+<g transform="${head}">
+<path d="M228 224 L220 176 M318 224 L326 176" fill="none" stroke-width="8"/>
+<circle cx="219" cy="170" r="13" fill="${hoof}"/><circle cx="327" cy="170" r="13" fill="${hoof}"/>
+<path d="M190 232 C160 222 146 236 150 250 C168 254 184 248 196 242 Z" fill="${body}"/>
+<path d="M356 232 C386 222 400 236 396 250 C378 254 362 248 350 242 Z" fill="${body}"/>
+<ellipse cx="272" cy="270" rx="96" ry="78" fill="${body}"/>
+<ellipse cx="296" cy="318" rx="62" ry="38" fill="#ffe9a8"/>
+<ellipse cx="282" cy="314" rx="5" ry="7" fill="${OUT}" stroke="none"/><ellipse cx="312" cy="314" rx="5" ry="7" fill="${OUT}" stroke="none"/>
+${eyes([[232, 262, 26], [312, 258, 26]], '#7a4a2a', m, body)}
+${cheeks([[206, 300], [356, 296]], '#ff8a8a')}
+${mouth(298, 334, m)}
+</g>`;
+};
+
+// 10. 吱吱：大耳朵、抱著起司的小老鼠
+C.squeaky = (m) => {
+  const fur = '#c9c6d6', pink = '#ffb3c6';
+  return `
+<path d="M150 540 C90 548 70 500 96 470 C110 456 128 466 120 480" fill="none" stroke="${OUT}" stroke-width="14"/>
+<path d="M150 540 C90 548 70 500 96 470 C110 456 128 466 120 480" fill="none" stroke="${pink}" stroke-width="6"/>
+<circle cx="166" cy="276" r="70" fill="${fur}"/><circle cx="166" cy="276" r="44" fill="${pink}" stroke="none"/>
+<circle cx="352" cy="270" r="70" fill="${fur}"/><circle cx="352" cy="270" r="44" fill="${pink}" stroke="none"/>
+<ellipse cx="200" cy="564" rx="40" ry="16" fill="${pink}"/>
+<ellipse cx="316" cy="564" rx="40" ry="16" fill="${pink}"/>
+<path d="M258 320 C360 320 392 400 386 466 C380 534 332 566 258 566 C184 566 136 534 130 466 C124 400 156 320 258 320 Z" fill="${fur}"/>
+<ellipse cx="264" cy="486" rx="74" ry="62" fill="#efedf5" stroke="none"/>
+${eyes([[220, 404, 30], [302, 402, 30]], '#5a4a8a', m, fur)}
+${cheeks([[188, 446], [336, 444]], '#ff8ab0')}
+<circle cx="264" cy="436" r="11" fill="#ff6f9a" stroke-width="4"/>
+<path d="M226 440 L170 430 M226 450 L172 456 M302 440 L358 430 M302 450 L356 456" fill="none" stroke-width="3"/>
+${mouth(264, 456, m)}
+${m === 'attack'
+    ? `<ellipse cx="380" cy="456" rx="24" ry="20" fill="${fur}"/>`
+    : `<path d="M216 500 L310 476 L306 530 L220 536 Z" fill="#ffd23f"/><circle cx="246" cy="514" r="8" fill="#e8b42a" stroke="none"/><circle cx="284" cy="502" r="6" fill="#e8b42a" stroke="none"/>
+<ellipse cx="206" cy="510" rx="20" ry="24" fill="${fur}"/><ellipse cx="318" cy="500" rx="20" ry="24" fill="${fur}"/>`}`;
+};
+
+// 11. 金尾：大眼睛、彩色大尾巴的金魚
+C.fantail = (m) => {
+  const body = '#ff8a4a', fin1 = '#b48cff', fin2 = '#ff9ac8';
+  return `
+<path d="M150 410 C90 330 40 340 46 400 C30 420 40 470 90 470 C70 500 90 540 140 520 C150 490 160 450 170 430 Z" fill="${fin1}"/>
+<path d="M150 420 C110 380 80 384 76 410 C70 430 90 450 120 450 C110 474 124 494 150 486 Z" fill="${fin2}" stroke="none"/>
+<path d="M240 300 C230 260 260 230 300 240 C290 270 290 290 300 310 Z" fill="${fin1}"/>
+<path d="M250 520 C240 560 270 580 300 560 C290 540 290 528 296 516 Z" fill="${fin2}"/>
+<ellipse cx="270" cy="420" rx="130" ry="112" fill="${body}"/>
+<path d="M200 330 C240 360 250 420 230 500 M260 316 C300 350 310 430 290 520" fill="none" stroke="#ffb27a" stroke-width="10" opacity="0.9"/>
+<path d="M300 320 C320 340 340 340 360 330 M310 360 C330 376 352 376 370 366" fill="none" stroke="#ffd0a8" stroke-width="6"/>
+${eyes([[290, 396, 32], [366, 400, 30]], '#3a2a6a', m, body)}
+${cheeks([[262, 446], [386, 446]], '#ff5a7a')}
+${m === 'attack'
+    ? `<ellipse cx="350" cy="462" rx="16" ry="18" fill="#c2304a" stroke-width="5"/>`
+    : `<ellipse cx="350" cy="458" rx="10" ry="8" fill="#c2304a" stroke-width="4"/><circle cx="410" cy="330" r="14" fill="#bfe9ff"/><circle cx="436" cy="292" r="9" fill="#bfe9ff"/>`}
+${m === 'attack'
+    ? `<path d="M380 470 C410 470 430 452 432 432 C410 436 394 448 384 458 Z" fill="${fin1}"/>`
+    : `<path d="M310 500 C330 540 360 540 370 520 C350 510 336 500 324 486 Z" fill="${fin1}"/>`}`;
 };
 
 // 7. 雲雀：一團雲朵做成的小鳥
@@ -306,9 +398,10 @@ ${mouth(254, 408, m)}`;
 
 const ELEMENT = {
   torchbun: 'fire', frostmochi: 'ice', voltmoth: 'thunder', boltshell: 'steel',
-  bubblefin: 'water', sproutfawn: 'grass', puffwing: 'wind', lanternwisp: 'ghost',
+  bubblefin: 'water', guabao: 'grass', puffwing: 'wind', lanternwisp: 'ghost',
+  spotty: 'star', squeaky: 'cheese', fantail: 'water',
 };
-const FLOAT = { voltmoth: true, lanternwisp: true };
+const FLOAT = { voltmoth: true, lanternwisp: true, fantail: true };
 
 function svg(id, mode) {
   const inner = C[id](mode);
