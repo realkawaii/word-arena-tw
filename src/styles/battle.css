@@ -1,4 +1,4 @@
-/* 單詞擂台 · 對戰舞台 */
+/* 單字擂台 · 對戰舞台 */
 .bt-root { overflow: hidden; isolation: isolate; background: #070a1c; }
 .bt-background, .bt-vignette, .bt-arena, .bt-effects, .bt-overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 .bt-background { z-index: -3; background-position: center; background-size: cover; opacity: .86; }

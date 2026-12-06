@@ -382,7 +382,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
     const url = URL.createObjectURL(blob);
     const a = h('a', {
       href: url,
-      download: '單詞擂台詞表-' + ymd() + '.json',
+      download: '單字擂台詞表-' + ymd() + '.json',
       style: { display: 'none' },
     }) as HTMLAnchorElement;
     document.body.appendChild(a);

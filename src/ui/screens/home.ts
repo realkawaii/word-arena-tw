@@ -64,8 +64,8 @@ export const mountHome: MountFn = (root, ctx) => {
   root.appendChild(
     h('div', { class: 'sc-home-center' },
       h('div', { class: 'sc-logo-zh' },
-        h('span', { class: 'sc-logo-shadow' }, '單詞擂台'),
-        h('span', { class: 'sc-logo-fill' }, '單詞擂台'),
+        h('span', { class: 'sc-logo-shadow' }, '單字擂台'),
+        h('span', { class: 'sc-logo-fill' }, '單字擂台'),
       ),
       h('div', { class: 'sc-logo-en display' },
         h('span', { class: 'sc-slash' }, '/'),

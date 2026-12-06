@@ -1,4 +1,4 @@
-# 單詞擂台
+# 單字擂台
 
 規則正本在 `AGENTS.md`（grok、Codex 也讀它）。改規則只改 AGENTS.md。
 

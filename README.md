@@ -1,8 +1,8 @@
-# 單詞擂台 WORD ARENA（繁體中文版）
+# 單字擂台 WORD ARENA（繁體中文版）
 
 > 本專案改編自 [Finderchangchang/word-arena](https://github.com/Finderchangchang/word-arena)（MIT 授權），介面與文件全部改為繁體中文。
 
-教室觸控大屏上的雙人單詞對戰遊戲。兩個學生站在螢幕前各答各的題，看英文選中文（四選一）。答對一題，自己的角色就出一招打對方，先把對方血條打空的人贏。
+教室觸控大屏上的雙人單字對戰遊戲。兩個學生站在螢幕前各答各的題，看英文選中文（四選一）。答對一題，自己的角色就出一招打對方，先把對方血條打空的人贏。
 
 ![對戰畫面](docs/img/battle.jpg)
 
@@ -37,7 +37,7 @@
 npm install
 npm run dev     # 開發伺服器 http://localhost:5188
 npm test        # 引擎單元測試（Vitest）
-npm run build   # 產物 dist/index.html（單檔案），同時複製出 dist/單詞擂台.html 和 docs/index.html
+npm run build   # 產物 dist/index.html（單檔案），同時複製出 dist/單字擂台.html 和 docs/index.html
 ```
 
 技術棧：Vite 5 + TypeScript，沒用前端框架，直接寫原生 DOM。`vite-plugin-singlefile` 把指令碼、樣式、圖片全部打進一個 HTML。

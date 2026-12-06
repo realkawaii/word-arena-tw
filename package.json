@@ -2,7 +2,7 @@
   "name": "word-arena",
   "private": true,
   "version": "0.1.0",
-  "description": "單詞擂台：教室觸控大屏上的雙人單詞對戰遊戲",
+  "description": "單字擂台：教室觸控大屏上的雙人單字對戰遊戲",
   "type": "module",
   "scripts": {
     "dev": "vite",
