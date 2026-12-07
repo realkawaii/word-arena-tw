@@ -14,6 +14,19 @@ function gcd(a: number, b: number): number {
   return a;
 }
 
+/** 分數 n/d 化成最簡的數值寫法，例如 −3/2、4 */
+function fracValue(n: number, d: number): string {
+  if (d < 0) {
+    n = -n;
+    d = -d;
+  }
+  const g = gcd(n, d) || 1;
+  n /= g;
+  d /= g;
+  const sign = n < 0 ? MINUS : '';
+  return sign + (d === 1 ? String(Math.abs(n)) : Math.abs(n) + '/' + d);
+}
+
 /** 分數 n/d 化成最簡，回傳「x = …」的寫法 */
 function frac(n: number, d: number): string {
   if (d < 0) {
@@ -47,6 +60,42 @@ export function linearItem(a: number, b: number): WordEntry {
     wrong: [frac(b, a), frac(-a, b), frac(a, b)],
   };
 }
+
+// ---------- 數學：因式分解後的一元二次方程式 (ax + b)(cx + d) = 0 ----------
+
+/** 一個括號：ax + b（a 一定是正數，x 前面不會有負號） */
+function factor(a: number, b: number): string {
+  const ax = a === 1 ? 'x' : a + 'x';
+  return '(' + ax + (b < 0 ? ' ' + MINUS + ' ' + -b : ' + ' + b) + ')';
+}
+
+function twoRoots(n1: number, d1: number, n2: number, d2: number): string {
+  return 'x = ' + fracValue(n1, d1) + ' 或 ' + fracValue(n2, d2);
+}
+
+/**
+ * (ax + b)(cx + d) = 0 的答案是 x = −b/a 或 x = −d/c。三個錯誤選項是常見的錯：
+ * 1. 忘了變號：x = b/a 或 d/c
+ * 2. 分子分母顛倒：x = −a/b 或 −c/d
+ * 3. 忘了除以 x 的係數：x = −b 或 −d
+ */
+export function factorItem(a: number, b: number, c: number, d: number): WordEntry {
+  return {
+    en: factor(a, b) + factor(c, d) + ' = 0',
+    zh: twoRoots(-b, a, -d, c),
+    wrong: [twoRoots(b, a, d, c), twoRoots(-a, b, -c, d), twoRoots(-b, 1, -d, 1)],
+  };
+}
+
+// 前 2 題是照片上的題目，其餘是同類題；x 的係數都是正數
+const FACTOR_SETS: Array<[number, number, number, number]> = [
+  [2, -5, 3, 2], [7, 2, 4, -7],
+  [2, 3, 5, -4], [3, -4, 2, -7], [4, 3, 3, -5], [2, -7, 5, 3],
+  [3, 5, 4, -1], [6, -5, 2, 3], [5, -3, 3, 4], [2, 9, 7, -3],
+  [4, -5, 3, -2], [3, 7, 2, -9], [5, 6, 4, -3], [6, 1, 5, -2],
+  [2, -3, 9, 4], [8, -3, 3, 5], [3, -8, 5, 7], [4, 9, 2, -5],
+  [7, -3, 2, -1], [5, 2, 3, -1],
+];
 
 // 前 4 題是照片上的題目，其餘是同類題；|a| ≠ |b|，確保 4 個選項都不同
 const LINEAR_PAIRS: Array<[number, number]> = [
@@ -87,6 +136,18 @@ export const SAMPLE_LISTS: WordList[] = [
     updatedAt: 0,
     words: LINEAR_PAIRS.map(function (p) {
       return linearItem(p[0], p[1]);
+    }),
+  },
+  {
+    id: 'builtin-math-factor',
+    name: '因式分解解方程式',
+    grade: '國中',
+    unit: '數學 · 二次方程式',
+    builtin: true,
+    createdAt: 0,
+    updatedAt: 0,
+    words: FACTOR_SETS.map(function (q) {
+      return factorItem(q[0], q[1], q[2], q[3]);
     }),
   },
   list('builtin-animals', '動物', '國小', [
