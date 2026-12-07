@@ -1,4 +1,4 @@
-import type { WordEntry, WordList } from '../core/types';
+import type { TriangleFigure, WordEntry, WordList } from '../core/types';
 
 // ---------- 數學：一元一次方程式 ax + b = 0 ----------
 const MINUS = '\u2212';
@@ -97,6 +97,62 @@ const FACTOR_SETS: Array<[number, number, number, number]> = [
   [7, -3, 2, -1], [5, 2, 3, -1],
 ];
 
+// ---------- 數學：三角形三心 ----------
+const CENTERS = ['外心', '內心', '重心', '垂心'];
+const LINES = ['中垂線', '角平分線', '中線', '高'];
+
+function choice(q: string, answer: string, all: string[]): WordEntry {
+  return { en: q, zh: answer, wrong: all.filter((x) => x !== answer).slice(0, 3) };
+}
+
+// 三種三角形：銳角、鈍角（外心會跑到外面）、直角（外心在斜邊中點）
+const TRI_ACUTE: TriangleFigure['tri'] = [150, 20, 40, 210, 270, 190];
+const TRI_OBTUSE: TriangleFigure['tri'] = [110, 110, 20, 210, 300, 210];
+const TRI_RIGHT: TriangleFigure['tri'] = [60, 30, 60, 210, 290, 210];
+
+// 看圖題：題號打亂順序，不讓學生從題號猜答案
+const FIGURES: Array<[TriangleFigure, string]> = [
+  [{ tri: TRI_ACUTE, center: 'in', lines: [0, 1] }, '內心'],
+  [{ tri: TRI_OBTUSE, center: 'circum', lines: [1, 2] }, '外心'],
+  [{ tri: TRI_RIGHT, center: 'centroid', lines: [0, 2] }, '重心'],
+  [{ tri: TRI_ACUTE, center: 'circum', lines: [0, 1] }, '外心'],
+  [{ tri: TRI_OBTUSE, center: 'centroid', lines: [1, 2] }, '重心'],
+  [{ tri: TRI_RIGHT, center: 'in', lines: [0, 1] }, '內心'],
+  [{ tri: TRI_ACUTE, center: 'centroid', lines: [1, 2] }, '重心'],
+  [{ tri: TRI_RIGHT, center: 'circum', lines: [0, 2] }, '外心'],
+  [{ tri: TRI_OBTUSE, center: 'in', lines: [0, 1] }, '內心'],
+];
+
+const TRIANGLE_CENTER_WORDS: WordEntry[] = [
+  // 線 → 心
+  choice('三條中垂線的交點叫什麼？', '外心', CENTERS),
+  choice('三條角平分線的交點叫什麼？', '內心', CENTERS),
+  choice('三條中線的交點叫什麼？', '重心', CENTERS),
+  // 心 → 線（反過來問）
+  choice('外心是三角形三條什麼線的交點？', '中垂線', LINES),
+  choice('內心是三角形三條什麼線的交點？', '角平分線', LINES),
+  choice('重心是三角形三條什麼線的交點？', '中線', LINES),
+  // 性質
+  choice('到三角形三個頂點距離相等的點是？', '外心', CENTERS),
+  choice('到三角形三邊距離相等的點是？', '內心', CENTERS),
+  choice('外接圓（通過三個頂點的圓）的圓心是？', '外心', CENTERS),
+  choice('內切圓（和三邊都相切的圓）的圓心是？', '內心', CENTERS),
+  choice('用一根手指頂住三角形紙板剛好平衡，頂住的是？', '重心', CENTERS),
+  { en: '重心把中線分成（頂點到重心）：（重心到中點）＝？', zh: '2 : 1', wrong: ['1 : 1', '1 : 2', '3 : 1'] },
+  { en: '直角三角形的外心在哪裡？', zh: '斜邊中點', wrong: ['直角頂點', '三角形內部', '三角形外部'] },
+  { en: '鈍角三角形的外心在哪裡？', zh: '三角形外部', wrong: ['三角形內部', '最長邊中點', '鈍角頂點'] },
+  { en: '正三角形的外心、內心、重心？', zh: '是同一點', wrong: ['是三個不同的點', '只有兩個重合', '都在三角形外部'] },
+].concat(
+  FIGURES.map(function (item, i) {
+    return {
+      en: '看圖：兩條線交於 P，P 是哪一個心？（圖 ' + (i + 1) + '）',
+      zh: item[1],
+      wrong: ['外心', '內心', '重心'].filter((x) => x !== item[1]).concat('垂心'),
+      fig: item[0],
+    };
+  }),
+);
+
 // 前 4 題是照片上的題目，其餘是同類題；|a| ≠ |b|，確保 4 個選項都不同
 const LINEAR_PAIRS: Array<[number, number]> = [
   [2, -3], [-3, 7], [4, -5], [-9, -8],
@@ -149,6 +205,16 @@ export const SAMPLE_LISTS: WordList[] = [
     words: FACTOR_SETS.map(function (q) {
       return factorItem(q[0], q[1], q[2], q[3]);
     }),
+  },
+  {
+    id: 'builtin-math-triangle-centers',
+    name: '三角形三心',
+    grade: '國中',
+    unit: '數學 · 外心內心重心',
+    builtin: true,
+    createdAt: 0,
+    updatedAt: 0,
+    words: TRIANGLE_CENTER_WORDS,
   },
   list('builtin-animals', '動物', '國小', [
     ['cat', '貓'],

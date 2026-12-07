@@ -5,6 +5,7 @@ import { loadLists } from '../../core/storage';
 import { DEFAULT_CONFIG, isMathList, type BattleConfig, type BattleEvent, type BattleParams, type HitTier, type IBattleEngine, type PlayerId, type Question, type WordEntry } from '../../core/types';
 import { CHARACTERS, type CharacterDef } from '../../characters';
 import { h, onTap, setMathText } from '../common/dom';
+import { figureSvg } from '../../core/geometry';
 import arenaUrl from '../../assets/arena.svg';
 
 const PLAYERS: PlayerId[] = ['p1', 'p2'];
@@ -35,6 +36,8 @@ function getDemoParams(): BattleParams {
 function modeText(config: BattleConfig, words?: WordEntry[]): string { if (words && isMathList({ words })) return '數學'; return config.mode === 'zh2en' ? '中 → 英' : config.mode === 'mixed' ? '混合題型' : '英 → 中'; }
 function replay(el: HTMLElement, className: string): void { el.classList.remove(className); void el.offsetWidth; el.classList.add(className); }
 function questionSize(q: Question): string {
+  // 中文題目（數學的文字題）字數多，用可以換行的版面
+  if (q.mode === 'en2zh' && /[\u4e00-\u9fff]/.test(q.prompt)) return q.prompt.length > 15 ? 'bt-prompt-cjk bt-prompt-cjk-long' : 'bt-prompt-cjk';
   if (q.mode === 'en2zh') return q.prompt.length > 22 ? 'bt-prompt-xs' : q.prompt.length > 14 ? 'bt-prompt-sm' : 'bt-prompt-en';
   return q.prompt.length > 14 ? 'bt-prompt-xs' : q.prompt.length > 9 ? 'bt-prompt-sm' : 'bt-prompt-zh';
 }
@@ -158,7 +161,18 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
   const question = (player: PlayerId, q: Question): void => {
     const view = ui.players[player]; view.panel.classList.remove('bt-feedback-hold');
     view.asked += 1; if (params.config.questionLimit > 0) view.progress.textContent = `第 ${view.asked} / ${params.config.questionLimit} 題`;
-    setMathText(view.prompt, q.prompt); view.prompt.className = `bt-prompt ${questionSize(q)}`; replay(view.prompt, 'bt-question-in');
+    if (q.word.fig) {
+      // 看圖題：左邊畫圖，右邊放題目；選項排成一排
+      view.panel.classList.add('bt-has-fig');
+      view.prompt.innerHTML = '';
+      const pic = h('div', { class: 'bt-fig' }); pic.innerHTML = figureSvg(q.word.fig);
+      const txt = h('div', { class: 'bt-fig-text' }); setMathText(txt, q.prompt.replace(/（圖 \d+）$/, ''));
+      view.prompt.appendChild(pic); view.prompt.appendChild(txt); view.prompt.className = 'bt-prompt bt-prompt-fig';
+    } else {
+      view.panel.classList.remove('bt-has-fig');
+      setMathText(view.prompt, q.prompt); view.prompt.className = `bt-prompt ${questionSize(q)}`;
+    }
+    replay(view.prompt, 'bt-question-in');
     view.feedback.className = 'bt-feedback'; view.feedback.textContent = ''; view.lastTick = -1;
     view.options.forEach((b, i) => {
       b.className = `bt-option ${textSize(q.options[i])}`; setMathText(b.querySelector('.bt-option-copy') as HTMLElement, q.options[i]);
@@ -221,7 +235,7 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
     later(() => { cutin.remove(); if (!ui.overlay.querySelector('.bt-super-cutin')) ui.root.classList.remove('bt-super-active'); }, 1360);
   };
   const finished = (player: PlayerId): void => {
-    const view = ui.players[player]; lock(player, true); view.panel.classList.add('bt-done');
+    const view = ui.players[player]; lock(player, true); view.panel.classList.add('bt-done'); view.panel.classList.remove('bt-has-fig');
     view.prompt.textContent = '完成！等對手…'; view.prompt.className = 'bt-prompt bt-prompt-sm'; replay(view.prompt, 'bt-question-in');
     view.timer.classList.add('bt-hidden');
   };

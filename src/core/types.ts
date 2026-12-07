@@ -12,6 +12,20 @@ export interface WordEntry {
   zh: string;
   /** 數學題用：老師設計的 3 個錯誤選項。有這個欄位時，題目一律「看題目選答案」。 */
   wrong?: string[];
+  /** 看圖題用：題目旁邊要畫的三角形圖形 */
+  fig?: TriangleFigure;
+}
+
+/**
+ * 三角形三心的看圖題圖形。
+ * tri：三個頂點座標 [Ax, Ay, Bx, By, Cx, Cy]（y 向下）
+ * center：要畫的心（circum 外心／in 內心／centroid 重心）
+ * lines：畫哪兩條線。外心＝頂點 i 對邊的中垂線；內心＝頂點 i 的角平分線；重心＝頂點 i 的中線
+ */
+export interface TriangleFigure {
+  tri: [number, number, number, number, number, number];
+  center: 'circum' | 'in' | 'centroid';
+  lines: [number, number];
 }
 
 /** 有自訂錯誤選項的詞表就是數學（題目）詞表。 */

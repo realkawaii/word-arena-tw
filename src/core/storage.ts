@@ -1,5 +1,5 @@
 import { SAMPLE_LISTS } from '../data/samples';
-import { CHARACTER_ID_LIST, DEFAULT_CONFIG, type CharacterId, type Settings, type WordEntry, type WordList } from './types';
+import { CHARACTER_ID_LIST, DEFAULT_CONFIG, type CharacterId, type Settings, type TriangleFigure, type WordEntry, type WordList } from './types';
 
 const KEY_LISTS = 'wordarena.lists.v1';
 const KEY_SETTINGS = 'wordarena.settings.v1';
@@ -107,6 +107,14 @@ function copyWord(w: any): WordEntry {
       return typeof x === 'string' && x.trim() !== '';
     }).slice(0, 3);
     if (wrong.length) out.wrong = wrong;
+  }
+  const fg = w.fig;
+  if (
+    fg && Array.isArray(fg.tri) && fg.tri.length === 6 && fg.tri.every((n: unknown) => typeof n === 'number' && isFinite(n as number)) &&
+    (fg.center === 'circum' || fg.center === 'in' || fg.center === 'centroid') &&
+    Array.isArray(fg.lines) && fg.lines.length === 2 && fg.lines.every((n: unknown) => n === 0 || n === 1 || n === 2) && fg.lines[0] !== fg.lines[1]
+  ) {
+    out.fig = { tri: fg.tri.slice() as TriangleFigure['tri'], center: fg.center, lines: [fg.lines[0], fg.lines[1]] };
   }
   return out;
 }
