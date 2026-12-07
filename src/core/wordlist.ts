@@ -109,6 +109,42 @@ export function parseWordText(
     const trimmed = raw.trim();
     if (trimmed === '' || trimmed.charAt(0) === '#') continue;
 
+    // 數學題格式：題目 | 正確答案 | 錯誤選項1 | 錯誤選項2 | 錯誤選項3
+    if (raw.indexOf('|') >= 0 || raw.indexOf('｜') >= 0) {
+      const parts = raw.split(/[|｜]/).map(function (x) {
+        return x.trim();
+      });
+      const q = parts[0] || '';
+      const ans = parts[1] || '';
+      const wrong = parts.slice(2).filter(function (x) {
+        return x !== '';
+      });
+      if (q === '') {
+        errors.push({ line: i + 1, text: raw, reason: '缺題目' });
+        continue;
+      }
+      if (ans === '') {
+        errors.push({ line: i + 1, text: raw, reason: '缺正確答案' });
+        continue;
+      }
+      if (wrong.length !== 3) {
+        errors.push({ line: i + 1, text: raw, reason: '錯誤選項要剛好 3 個' });
+        continue;
+      }
+      if (wrong.indexOf(ans) >= 0 || wrong[0] === wrong[1] || wrong[0] === wrong[2] || wrong[1] === wrong[2]) {
+        errors.push({ line: i + 1, text: raw, reason: '4 個選項不能重複' });
+        continue;
+      }
+      const qKey = q.toLowerCase();
+      if (seen.has(qKey)) {
+        duplicates.push(q);
+        continue;
+      }
+      seen.add(qKey);
+      words.push({ en: q, zh: ans, wrong });
+      continue;
+    }
+
     const split = parseLine(raw);
     const en = cleanEn(split.en);
     const zh = cleanZh(split.zh);
@@ -141,7 +177,9 @@ export function parseWordText(
 export function serializeWords(words: WordEntry[]): string {
   const lines: string[] = [];
   for (let i = 0; i < words.length; i++) {
-    lines.push(words[i].en + '\t' + words[i].zh);
+    const w = words[i];
+    if (w.wrong && w.wrong.length) lines.push([w.en, w.zh].concat(w.wrong).join(' | '));
+    else lines.push(w.en + '\t' + w.zh);
   }
   return lines.join('\n');
 }
@@ -153,6 +191,10 @@ export function validateForBattle(words: WordEntry[]): string | null {
     ens.add(words[i].en.toLowerCase());
     zhs.add(words[i].zh);
   }
+  let designed = 0;
+  for (let i = 0; i < words.length; i++) if (words[i].wrong && words[i].wrong!.length >= 3) designed++;
+  // 每題都有自訂錯誤選項時，只要有題目就能出 4 選 1
+  if (designed > 0 && designed === words.length) return ens.size >= 1 ? null : '至少要 1 題';
   if (ens.size < 4 || zhs.size < 4) {
     return '至少要 4 個不同的詞才能出 4 選 1';
   }

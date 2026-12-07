@@ -1,4 +1,60 @@
-import type { WordList } from '../core/types';
+import type { WordEntry, WordList } from '../core/types';
+
+// ---------- 數學：一元一次方程式 ax + b = 0 ----------
+const MINUS = '\u2212';
+
+function gcd(a: number, b: number): number {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b) {
+    const t = a % b;
+    a = b;
+    b = t;
+  }
+  return a;
+}
+
+/** 分數 n/d 化成最簡，回傳「x = …」的寫法 */
+function frac(n: number, d: number): string {
+  if (d < 0) {
+    n = -n;
+    d = -d;
+  }
+  const g = gcd(n, d) || 1;
+  n /= g;
+  d /= g;
+  const sign = n < 0 ? MINUS : '';
+  const body = d === 1 ? String(Math.abs(n)) : Math.abs(n) + '/' + d;
+  return 'x = ' + sign + body;
+}
+
+function equation(a: number, b: number): string {
+  const ax = a === 1 ? 'x' : a === -1 ? MINUS + 'x' : (a < 0 ? MINUS + -a : String(a)) + 'x';
+  const bb = b < 0 ? ' ' + MINUS + ' ' + -b : ' + ' + b;
+  return ax + bb + ' = 0';
+}
+
+/**
+ * ax + b = 0 的答案是 x = -b/a。三個錯誤選項是學生最常犯的錯：
+ * 1. 移項忘了變號：x = b/a
+ * 2. 分子分母顛倒：x = -a/b
+ * 3. 顛倒又忘了變號：x = a/b
+ */
+export function linearItem(a: number, b: number): WordEntry {
+  return {
+    en: equation(a, b),
+    zh: frac(-b, a),
+    wrong: [frac(b, a), frac(-a, b), frac(a, b)],
+  };
+}
+
+// 前 4 題是照片上的題目，其餘是同類題；|a| ≠ |b|，確保 4 個選項都不同
+const LINEAR_PAIRS: Array<[number, number]> = [
+  [2, -3], [-3, 7], [4, -5], [-9, -8],
+  [3, -6], [5, 10], [-2, 8], [6, -4], [-4, -6], [7, -2],
+  [-5, 3], [8, 6], [3, 5], [-7, -4], [9, -3], [2, 9],
+  [-8, 2], [5, -7], [-3, -12], [6, 5], [4, -10], [-6, 9],
+];
 
 function list(
   id: string,
@@ -21,6 +77,18 @@ function list(
 }
 
 export const SAMPLE_LISTS: WordList[] = [
+  {
+    id: 'builtin-math-linear',
+    name: '一元一次方程式',
+    grade: '國中',
+    unit: '數學 · ax + b = 0',
+    builtin: true,
+    createdAt: 0,
+    updatedAt: 0,
+    words: LINEAR_PAIRS.map(function (p) {
+      return linearItem(p[0], p[1]);
+    }),
+  },
   list('builtin-animals', '動物', '國小', [
     ['cat', '貓'],
     ['dog', '狗'],

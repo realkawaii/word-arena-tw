@@ -1,5 +1,5 @@
 import type { MountFn } from '../../app';
-import type { Grade, WordEntry, WordList } from '../../core/types';
+import { isMathList, type Grade, type WordEntry, type WordList } from '../../core/types';
 import {
   deleteList,
   exportListsJson,
@@ -12,7 +12,7 @@ import { parseWordText, serializeWords, validateForBattle, type ParseError } fro
 import { h, onTap, uid } from '../common/dom';
 import { canUpload, getStatus, getToken, onRemoteData, onStatus, repoInfo, setToken, syncNow, type CloudStatus } from '../../core/cloud';
 
-type FilterKey = '全部' | '國小' | '國中' | '我的';
+type FilterKey = '全部' | '國小' | '國中' | '數學' | '我的';
 
 interface ParseResult {
   words: WordEntry[];
@@ -35,7 +35,7 @@ interface Editor {
   snapText: string;
 }
 
-const FILTERS: FilterKey[] = ['全部', '國小', '國中', '我的'];
+const FILTERS: FilterKey[] = ['全部', '國小', '國中', '數學', '我的'];
 const GRADES: Grade[] = ['國小', '國中', '高中', '其他'];
 const PLACEHOLDER =
   'hurt 傷害\n' + 'often,常常；時常\n' + 'hardly ever\t幾乎從不';
@@ -78,7 +78,8 @@ function findList(id: string): WordList | null {
 function matchesFilter(list: WordList, filter: FilterKey): boolean {
   if (filter === '全部') return true;
   if (filter === '我的') return !list.builtin;
-  return list.grade === filter;
+  if (filter === '數學') return isMathList(list);
+  return list.grade === filter && !isMathList(list);
 }
 
 export const mountLists: MountFn = (root, ctx, params) => {
@@ -542,7 +543,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
           h('span', { class: 'ls-tag' }, list.grade),
           list.unit ? h('span', { class: 'ls-unit' }, list.unit) : null,
         ),
-        h('div', { class: 'ls-count' }, String(list.words.length) + ' 詞'),
+        h('div', { class: 'ls-count' }, String(list.words.length) + (isMathList(list) ? ' 題' : ' 詞')),
       );
       tap(card, () => openExisting(list.id));
       return card;

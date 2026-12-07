@@ -7,6 +7,10 @@ function sameOption(a: string, b: string, english: boolean): boolean {
   return a === b;
 }
 
+function hasDesignedWrong(word: WordEntry): boolean {
+  return !!word.wrong && word.wrong.length >= 3;
+}
+
 export class QuestionDeck {
   private words: WordEntry[];
   private mode: QuestionMode;
@@ -25,8 +29,12 @@ export class QuestionDeck {
 
   next(avoidEn: string | undefined, id: number): Question {
     const word = this.takeNext(avoidEn);
-    const qMode: 'en2zh' | 'zh2en' =
-      this.mode === 'mixed' ? (this.rng() < 0.5 ? 'en2zh' : 'zh2en') : this.mode;
+    // 有自訂錯誤選項的題目（數學題）一律「看題目選答案」
+    const qMode: 'en2zh' | 'zh2en' = hasDesignedWrong(word)
+      ? 'en2zh'
+      : this.mode === 'mixed'
+        ? (this.rng() < 0.5 ? 'en2zh' : 'zh2en')
+        : this.mode;
     const picked = this.pickOptions(word, qMode);
     return {
       id,
@@ -92,6 +100,21 @@ export class QuestionDeck {
   ): { options: string[]; answerIndex: number } {
     const isEn = qMode === 'zh2en';
     const correct = qMode === 'en2zh' ? word.zh : word.en;
+    if (qMode === 'en2zh' && hasDesignedWrong(word)) {
+      const wrong: string[] = [];
+      for (let i = 0; i < word.wrong!.length && wrong.length < 3; i++) {
+        const t = word.wrong![i];
+        if (t !== correct && wrong.indexOf(t) < 0) wrong.push(t);
+      }
+      if (wrong.length === 3) {
+        const opts = shuffle(wrong, this.rng);
+        let ai = Math.floor(this.rng() * 4);
+        if (ai < 0) ai = 0;
+        if (ai > 3) ai = 3;
+        opts.splice(ai, 0, correct);
+        return { options: opts, answerIndex: ai };
+      }
+    }
     const selfKey = word.en.toLowerCase();
     const others: WordEntry[] = [];
     for (let i = 0; i < this.words.length; i++) {

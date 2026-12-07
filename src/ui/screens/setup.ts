@@ -8,10 +8,11 @@ import type {
   QuestionMode,
   WordList,
 } from '../../core/types';
+import { isMathList } from '../../core/types';
 import { validateForBattle } from '../../core/wordlist';
 import { h, onTap } from '../common/dom';
 
-type GradeFilter = 'all' | '國小' | '國中' | 'mine';
+type GradeFilter = 'all' | '國小' | '國中' | 'math' | 'mine';
 
 const MODE_ITEMS: { value: QuestionMode; label: string }[] = [
   { value: 'en2zh', label: '看英文選中文' },
@@ -37,13 +38,15 @@ const FILTER_ITEMS: { value: GradeFilter; label: string }[] = [
   { value: 'all', label: '全部' },
   { value: '國小', label: '國小' },
   { value: '國中', label: '國中' },
+  { value: 'math', label: '數學' },
   { value: 'mine', label: '我的' },
 ];
 
 function matchFilter(list: WordList, filter: GradeFilter): boolean {
   if (filter === 'all') return true;
   if (filter === 'mine') return !list.builtin;
-  return list.grade === filter;
+  if (filter === 'math') return isMathList(list);
+  return list.grade === filter && !isMathList(list);
 }
 
 export const mountSetup: MountFn = (root, ctx) => {
@@ -133,7 +136,7 @@ export const mountSetup: MountFn = (root, ctx) => {
           h('div', { class: 'sc-list-meta' },
             h('span', { class: 'sc-tag' }, list.grade),
             list.unit ? h('span', { class: 'sc-list-unit' }, list.unit) : null,
-            h('span', { class: 'sc-list-count' }, list.words.length + ' 詞'),
+            h('span', { class: 'sc-list-count' }, list.words.length + (isMathList(list) ? ' 題' : ' 詞')),
           ),
         );
         onTap(card, () => {

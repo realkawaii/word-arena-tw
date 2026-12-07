@@ -2,7 +2,7 @@ import type { MountFn } from '../../app';
 import { createBattle } from '../../core/engine';
 import { mulberry32 } from '../../core/rng';
 import { loadLists } from '../../core/storage';
-import { DEFAULT_CONFIG, type BattleConfig, type BattleEvent, type BattleParams, type HitTier, type IBattleEngine, type PlayerId, type Question, type WordEntry } from '../../core/types';
+import { DEFAULT_CONFIG, isMathList, type BattleConfig, type BattleEvent, type BattleParams, type HitTier, type IBattleEngine, type PlayerId, type Question, type WordEntry } from '../../core/types';
 import { CHARACTERS, type CharacterDef } from '../../characters';
 import { h, onTap } from '../common/dom';
 import arenaUrl from '../../assets/arena.svg';
@@ -31,7 +31,7 @@ function getDemoParams(): BattleParams {
     config: copyConfig(DEFAULT_CONFIG), chars: { p1: 'torchbun', p2: 'bubblefin' }, names: { p1: '', p2: '' },
   };
 }
-function modeText(config: BattleConfig): string { return config.mode === 'zh2en' ? '中 → 英' : config.mode === 'mixed' ? '混合題型' : '英 → 中'; }
+function modeText(config: BattleConfig, words?: WordEntry[]): string { if (words && isMathList({ words })) return '數學'; return config.mode === 'zh2en' ? '中 → 英' : config.mode === 'mixed' ? '混合題型' : '英 → 中'; }
 function replay(el: HTMLElement, className: string): void { el.classList.remove(className); void el.offsetWidth; el.classList.add(className); }
 function questionSize(q: Question): string {
   if (q.mode === 'en2zh') return q.prompt.length > 22 ? 'bt-prompt-xs' : q.prompt.length > 14 ? 'bt-prompt-sm' : 'bt-prompt-en';
@@ -97,7 +97,7 @@ function buildUi(root: HTMLElement, params: BattleParams) {
   arena.appendChild(a1.actor); arena.appendChild(a2.actor); arena.appendChild(effects);
   const h1 = healthHud('p1', chars.p1, params); const h2 = healthHud('p2', chars.p2, params);
   const pauseButton = h('button', { class: 'icon-btn bt-pause', type: 'button', title: '暫停' }, 'Ⅱ');
-  const center = h('div', { class: 'bt-center-hud' }, h('div', { class: 'bt-vs' }, h('span', { class: 'display' }, 'VS')), h('div', { class: 'bt-mode' }, modeText(params.config)), pauseButton);
+  const center = h('div', { class: 'bt-center-hud' }, h('div', { class: 'bt-vs' }, h('span', { class: 'display' }, 'VS')), h('div', { class: 'bt-mode' }, modeText(params.config, params.words)), pauseButton);
   const p1 = makePanel('p1', chars.p1, params); const p2 = makePanel('p2', chars.p2, params);
   const footer = h('div', { class: 'bt-rule' }, `連對傷害 ${params.config.damageLadder.join(' → ')} · 答錯給對方回血 ${params.config.wrongHeal} · 連對 ${params.config.superCharge} 題攢滿大招`);
   root.appendChild(background); root.appendChild(h('div', { class: 'bt-vignette' })); root.appendChild(arena);

@@ -255,6 +255,8 @@
   overflow-y: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-auto-rows: max-content;
+  align-content: start;
   grid-gap: 14px;
   gap: 14px;
   padding-right: 8px;

@@ -1,5 +1,5 @@
 import { SAMPLE_LISTS } from '../data/samples';
-import { CHARACTER_ID_LIST, DEFAULT_CONFIG, type CharacterId, type Settings, type WordList } from './types';
+import { CHARACTER_ID_LIST, DEFAULT_CONFIG, type CharacterId, type Settings, type WordEntry, type WordList } from './types';
 
 const KEY_LISTS = 'wordarena.lists.v1';
 const KEY_SETTINGS = 'wordarena.settings.v1';
@@ -99,6 +99,17 @@ function isBuiltinId(id: string): boolean {
   return id.indexOf('builtin-') === 0;
 }
 
+function copyWord(w: any): WordEntry {
+  const out: WordEntry = { en: w.en, zh: w.zh };
+  if (Array.isArray(w.wrong)) {
+    const wrong = w.wrong.filter(function (x: unknown) {
+      return typeof x === 'string' && x.trim() !== '';
+    }).slice(0, 3);
+    if (wrong.length) out.wrong = wrong;
+  }
+  return out;
+}
+
 function cloneList(list: WordList): WordList {
   return {
     id: list.id,
@@ -109,7 +120,7 @@ function cloneList(list: WordList): WordList {
     createdAt: list.createdAt,
     updatedAt: list.updatedAt,
     words: list.words.map(function (w) {
-      return { en: w.en, zh: w.zh };
+      return copyWord(w);
     }),
   };
 }
@@ -136,7 +147,7 @@ function loadUserLists(): WordList[] {
             return w && typeof w.en === 'string' && typeof w.zh === 'string';
           })
           .map(function (w: any) {
-            return { en: w.en, zh: w.zh };
+            return copyWord(w);
           }),
         builtin: false,
         createdAt: typeof item.createdAt === 'number' ? item.createdAt : 0,
@@ -181,7 +192,7 @@ function normalizeImported(item: any, existing: Set<string>, now: number): WordL
     const w = item.words[i];
     if (!w || typeof w.en !== 'string' || typeof w.zh !== 'string') return null;
     if (w.en.trim() === '' || w.zh.trim() === '') return null;
-    words.push({ en: w.en, zh: w.zh });
+    words.push(copyWord(w));
   }
   let id = typeof item.id === 'string' && item.id.trim() !== '' ? item.id : newListId(existing);
   if (existing.has(id)) id = newListId(existing);
@@ -388,7 +399,7 @@ export function normalizeSyncData(raw: any): SyncData {
               return w && typeof w.en === 'string' && typeof w.zh === 'string';
             })
             .map(function (w: any) {
-              return { en: w.en, zh: w.zh };
+              return copyWord(w);
             }),
           builtin: false,
           createdAt: typeof item.createdAt === 'number' ? item.createdAt : 0,

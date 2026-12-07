@@ -10,6 +10,17 @@ export const other = (p: PlayerId): PlayerId => (p === 'p1' ? 'p2' : 'p1');
 export interface WordEntry {
   en: string;
   zh: string;
+  /** 數學題用：老師設計的 3 個錯誤選項。有這個欄位時，題目一律「看題目選答案」。 */
+  wrong?: string[];
+}
+
+/** 有自訂錯誤選項的詞表就是數學（題目）詞表。 */
+export function isMathList(list: { words: WordEntry[] }): boolean {
+  for (let i = 0; i < list.words.length; i++) {
+    const w = list.words[i].wrong;
+    if (w && w.length) return true;
+  }
+  return false;
 }
 
 export type Grade = '國小' | '國中' | '高中' | '其他';

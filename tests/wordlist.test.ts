@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseWordText, serializeWords, validateForBattle } from '../src/core/wordlist';
 import { SAMPLE_LISTS } from '../src/data/samples';
+import { isMathList } from '../src/core/types';
 
 describe('parseWordText', () => {
   it('parses space / comma / colon / phrase / tab / chinese-first / T-shirt', () => {
@@ -97,9 +98,10 @@ describe('validateForBattle', () => {
 });
 
 describe('SAMPLE_LISTS', () => {
-  it('has 8 builtin lists with 14-20 unique words each', () => {
-    expect(SAMPLE_LISTS).toHaveLength(8);
-    for (const list of SAMPLE_LISTS) {
+  it('has 8 builtin English lists with 14-20 unique words each', () => {
+    const english = SAMPLE_LISTS.filter((l) => !isMathList(l));
+    expect(english).toHaveLength(8);
+    for (const list of english) {
       expect(list.id.slice(0, 8)).toBe('builtin-');
       expect(list.builtin).toBe(true);
       expect(list.unit).toBe('示例詞表');
@@ -108,7 +110,7 @@ describe('SAMPLE_LISTS', () => {
       expect(list.words.length).toBeLessThanOrEqual(20);
       expect(validateForBattle(list.words)).toBeNull();
     }
-    expect(SAMPLE_LISTS.map((l) => l.name)).toEqual([
+    expect(english.map((l) => l.name)).toEqual([
       '動物',
       '顏色和數字',
       '水果和食物',
