@@ -37,6 +37,8 @@ const TIME_ITEMS: { value: number; label: string }[] = [
 // 數學題的題數：每位玩家答幾題；0 = 不限（打到一方倒下）
 const LIMIT_ITEMS: { value: number; label: string }[] = [
   { value: 5, label: '5 題' },
+  { value: 6, label: '6 題' },
+  { value: 8, label: '8 題' },
   { value: 10, label: '10 題' },
   { value: 15, label: '15 題' },
   { value: 20, label: '20 題' },
