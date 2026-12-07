@@ -1,7 +1,7 @@
 {
  "app": "word-arena",
  "version": 1,
- "updatedAt": 1796683522557,
+ "updatedAt": 1796683542913,
  "lists": [
   {
    "id": "list-mx8u9ks6f8kx1",
@@ -462,6 +462,116 @@
    ],
    "createdAt": 1796683515408,
    "updatedAt": 1796683515413
+  },
+  {
+   "id": "list-mxduzbx717c5c",
+   "name": "501-525",
+   "grade": "國小",
+   "unit": "",
+   "words": [
+    {
+     "en": "both",
+     "zh": "兩方"
+    },
+    {
+     "en": "cold",
+     "zh": "寒冷的"
+    },
+    {
+     "en": "most",
+     "zh": "大部份的"
+    },
+    {
+     "en": "door",
+     "zh": "門"
+    },
+    {
+     "en": "ago",
+     "zh": "以前"
+    },
+    {
+     "en": "roll",
+     "zh": "滾動 打滾"
+    },
+    {
+     "en": "comb",
+     "zh": "梳"
+    },
+    {
+     "en": "pork",
+     "zh": "豬肉"
+    },
+    {
+     "en": "born",
+     "zh": "出生的 誕生的"
+    },
+    {
+     "en": "draw",
+     "zh": "繪製 描寫"
+    },
+    {
+     "en": "salt",
+     "zh": "鹽"
+    },
+    {
+     "en": "warm",
+     "zh": "溫暖的 暖和的"
+    },
+    {
+     "en": "off",
+     "zh": "關著的"
+    },
+    {
+     "en": "first",
+     "zh": "首先"
+    },
+    {
+     "en": "third",
+     "zh": "第三的"
+    },
+    {
+     "en": "thirty",
+     "zh": "三十"
+    },
+    {
+     "en": "hurry",
+     "zh": "急忙 倉促 忙亂"
+    },
+    {
+     "en": "T-shirt",
+     "zh": "T 恤杉"
+    },
+    {
+     "en": "hers",
+     "zh": "她的東西"
+    },
+    {
+     "en": "word",
+     "zh": "字"
+    },
+    {
+     "en": "work",
+     "zh": "工作"
+    },
+    {
+     "en": "idea",
+     "zh": "想法、主意"
+    },
+    {
+     "en": "hide",
+     "zh": "把...藏起來"
+    },
+    {
+     "en": "ride",
+     "zh": "騎馬 乘車"
+    },
+    {
+     "en": "side",
+     "zh": "旁邊"
+    }
+   ],
+   "createdAt": 1796683541651,
+   "updatedAt": 1796683541651
   }
  ],
  "deleted": {}
