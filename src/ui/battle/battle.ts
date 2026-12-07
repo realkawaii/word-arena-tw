@@ -4,7 +4,7 @@ import { mulberry32 } from '../../core/rng';
 import { loadLists } from '../../core/storage';
 import { DEFAULT_CONFIG, isMathList, type BattleConfig, type BattleEvent, type BattleParams, type HitTier, type IBattleEngine, type PlayerId, type Question, type WordEntry } from '../../core/types';
 import { CHARACTERS, type CharacterDef } from '../../characters';
-import { h, onTap } from '../common/dom';
+import { h, onTap, setMathText } from '../common/dom';
 import arenaUrl from '../../assets/arena.svg';
 
 const PLAYERS: PlayerId[] = ['p1', 'p2'];
@@ -155,10 +155,10 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
   };
   const question = (player: PlayerId, q: Question): void => {
     const view = ui.players[player]; view.panel.classList.remove('bt-feedback-hold');
-    view.prompt.textContent = q.prompt; view.prompt.className = `bt-prompt ${questionSize(q)}`; replay(view.prompt, 'bt-question-in');
+    setMathText(view.prompt, q.prompt); view.prompt.className = `bt-prompt ${questionSize(q)}`; replay(view.prompt, 'bt-question-in');
     view.feedback.className = 'bt-feedback'; view.feedback.textContent = ''; view.lastTick = -1;
     view.options.forEach((b, i) => {
-      b.className = `bt-option ${textSize(q.options[i])}`; (b.querySelector('.bt-option-copy') as HTMLElement).textContent = q.options[i];
+      b.className = `bt-option ${textSize(q.options[i])}`; setMathText(b.querySelector('.bt-option-copy') as HTMLElement, q.options[i]);
       (b.querySelector('.bt-mark') as HTMLElement).textContent = ''; b.style.animationDelay = `${i * 40}ms`; replay(b, 'bt-option-in');
     }); lock(player, false);
   };

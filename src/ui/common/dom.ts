@@ -53,3 +53,30 @@ export function onTap(el: HTMLElement, handler: (e: PointerEvent) => void): () =
 export function uid(prefix = ''): string {
   return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
+
+/**
+ * 把文字放進元素，其中「數字/數字」顯示成上下排的分數（分子在上、分母在下）。
+ * 例：「x = −3/2」→ x = −（3 在上、2 在下）。其他文字照原樣顯示。
+ */
+export function setMathText(el: HTMLElement, text: string): void {
+  while (el.firstChild) el.removeChild(el.firstChild);
+  const re = /(\d+)\/(\d+)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const frac = document.createElement('span');
+    frac.className = 'frac';
+    const num = document.createElement('span');
+    num.className = 'frac-num';
+    num.textContent = m[1];
+    const den = document.createElement('span');
+    den.className = 'frac-den';
+    den.textContent = m[2];
+    frac.appendChild(num);
+    frac.appendChild(den);
+    el.appendChild(frac);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+}

@@ -1,7 +1,7 @@
 import type { MountFn } from '../../app';
 import { CHARACTERS } from '../../characters';
 import { DEFAULT_CONFIG, type BattleParams, type PlayerId, type ResultParams } from '../../core/types';
-import { h, onTap } from '../common/dom';
+import { h, onTap, setMathText } from '../common/dom';
 
 const DEMO: ResultParams = {
   battle: {
@@ -97,7 +97,7 @@ function scoreCard(id: PlayerId, data: ResultParams, isWinner: boolean, isDraw: 
         h('div', { class: 'sc-miss-item' },
           h('span', { class: 'sc-miss-en' }, shown[i].en),
           h('span', { class: 'sc-miss-dash' }, ' — '),
-          h('span', { class: 'sc-miss-zh' }, shown[i].zh),
+          mathSpan('sc-miss-zh', shown[i].zh),
         ),
       );
     }
@@ -135,6 +135,12 @@ function scoreCard(id: PlayerId, data: ResultParams, isWinner: boolean, isDraw: 
     ? 'inset 0 0 0 3px ' + ch.color + ', 0 0 28px ' + ch.glow
     : 'inset 0 0 0 2px var(--line)';
   return card;
+}
+
+function mathSpan(cls: string, text: string): HTMLElement {
+  const el = h('span', { class: cls });
+  setMathText(el, text);
+  return el;
 }
 
 export const mountResult: MountFn = (root, ctx, params) => {
