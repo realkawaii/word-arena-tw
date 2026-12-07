@@ -86,6 +86,7 @@ function defaultSettings(): Settings {
       shields: DEFAULT_CONFIG.shields,
       feedbackMs: DEFAULT_CONFIG.feedbackMs,
       mode: DEFAULT_CONFIG.mode,
+      questionLimit: DEFAULT_CONFIG.questionLimit,
     },
     lastListId: null,
     chars: { p1: 'torchbun', p2: 'bubblefin' },
@@ -243,6 +244,7 @@ export function loadSettings(): Settings {
       if (typeof c.shields === 'number') d.config.shields = c.shields;
       if (typeof c.feedbackMs === 'number') d.config.feedbackMs = c.feedbackMs;
       if (c.mode === 'en2zh' || c.mode === 'zh2en' || c.mode === 'mixed') d.config.mode = c.mode;
+      if (typeof c.questionLimit === 'number' && c.questionLimit >= 0) d.config.questionLimit = Math.floor(c.questionLimit);
     }
     return d;
   } catch {

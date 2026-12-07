@@ -1,6 +1,6 @@
 import type { MountFn } from '../../app';
 import { CHARACTERS } from '../../characters';
-import { DEFAULT_CONFIG, type BattleParams, type PlayerId, type ResultParams } from '../../core/types';
+import { DEFAULT_CONFIG, isMathList, type BattleParams, type PlayerId, type ResultParams } from '../../core/types';
 import { h, onTap, setMathText } from '../common/dom';
 
 const DEMO: ResultParams = {
@@ -127,7 +127,7 @@ function scoreCard(id: PlayerId, data: ResultParams, isWinner: boolean, isDraw: 
       ),
     ),
     h('div', { class: 'sc-miss' },
-      h('div', { class: 'sc-miss-title' }, '要再練的詞'),
+      h('div', { class: 'sc-miss-title' }, isMathList({ words: data.battle.words }) ? '要再練的題' : '要再練的詞'),
       missBody,
     ),
   );

@@ -34,6 +34,15 @@ const TIME_ITEMS: { value: number; label: string }[] = [
   { value: 0, label: '不限時' },
 ];
 
+// 數學題的題數：每位玩家答幾題；0 = 不限（打到一方倒下）
+const LIMIT_ITEMS: { value: number; label: string }[] = [
+  { value: 5, label: '5 題' },
+  { value: 10, label: '10 題' },
+  { value: 15, label: '15 題' },
+  { value: 20, label: '20 題' },
+  { value: 0, label: '不限' },
+];
+
 const FILTER_ITEMS: { value: GradeFilter; label: string }[] = [
   { value: 'all', label: '全部' },
   { value: '國小', label: '國小' },
@@ -65,6 +74,9 @@ export const mountSetup: MountFn = (root, ctx) => {
   let maxHp = ctx.settings.config.maxHp;
   if (!HP_ITEMS.some((it) => it.value === maxHp)) maxHp = 2000; // 舊版存的血量檔位，落到「標準」
   let timePerQuestion = ctx.settings.config.timePerQuestion;
+  // 沒設定過時，數學題預設 10 題
+  let questionLimit = ctx.settings.config.questionLimit > 0 ? ctx.settings.config.questionLimit : 10;
+  let limitTouched = ctx.settings.config.questionLimit > 0;
   let p1Char: CharacterId = ctx.settings.chars.p1;
   let p2Char: CharacterId = ctx.settings.chars.p2;
   let nameP1 = ctx.settings.names.p1 || '';
@@ -82,8 +94,22 @@ export const mountSetup: MountFn = (root, ctx) => {
         mode: mode,
         maxHp: maxHp,
         timePerQuestion: timePerQuestion,
+        questionLimit: limitTouched ? questionLimit : ctx.settings.config.questionLimit,
       },
     });
+  };
+
+  const selectedIsMath = (): boolean => {
+    for (let i = 0; i < lists.length; i++) if (lists[i].id === selectedId) return isMathList(lists[i]);
+    return false;
+  };
+  let modeSec: HTMLElement | null = null;
+  let limitSec: HTMLElement | null = null;
+  const syncSections = () => {
+    if (!modeSec || !limitSec) return;
+    const math = selectedIsMath();
+    modeSec.style.display = math ? 'none' : '';
+    limitSec.style.display = math ? '' : 'none';
   };
   persist();
 
@@ -144,6 +170,7 @@ export const mountSetup: MountFn = (root, ctx) => {
           selectedId = list.id;
           persist();
           renderGrid();
+          syncSections();
         });
         grid.appendChild(card);
       })(shown[i]);
@@ -285,11 +312,19 @@ export const mountSetup: MountFn = (root, ctx) => {
     },
   }) as HTMLInputElement;
 
+  modeSec = h('div', { class: 'sc-sec' },
+    h('div', { class: 'sc-sec-title cn-strong' }, '題型'),
+    chipRow(MODE_ITEMS, () => mode, (v) => { mode = v; }),
+  );
+  limitSec = h('div', { class: 'sc-sec' },
+    h('div', { class: 'sc-sec-title cn-strong' }, '題數（每人答幾題，答完比血量）'),
+    chipRow(LIMIT_ITEMS, () => questionLimit, (v) => { questionLimit = v; limitTouched = true; }),
+  );
+  syncSections();
+
   const right = h('div', { class: 'panel sc-setup-right' },
-    h('div', { class: 'sc-sec' },
-      h('div', { class: 'sc-sec-title cn-strong' }, '題型'),
-      chipRow(MODE_ITEMS, () => mode, (v) => { mode = v; }),
-    ),
+    modeSec,
+    limitSec,
     h('div', { class: 'sc-sec' },
       h('div', { class: 'sc-sec-title cn-strong' }, '對局長度'),
       chipRow(HP_ITEMS, () => maxHp, (v) => { maxHp = v; }),
@@ -340,6 +375,7 @@ export const mountSetup: MountFn = (root, ctx) => {
       mode: mode,
       maxHp: maxHp,
       timePerQuestion: timePerQuestion,
+      questionLimit: isMathList(picked) ? questionLimit : 0,
     };
     persist();
     const params: BattleParams = {

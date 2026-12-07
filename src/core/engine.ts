@@ -19,6 +19,7 @@ function copyConfig(config: BattleConfig): BattleConfig {
   return {
     maxHp: config.maxHp,
     timePerQuestion: config.timePerQuestion,
+    questionLimit: config.questionLimit > 0 ? Math.floor(config.questionLimit) : 0,
     damageLadder: config.damageLadder.slice(),
     wrongHeal: config.wrongHeal,
     superCharge: config.superCharge,
@@ -156,6 +157,15 @@ class BattleEngine implements IBattleEngine {
         this.onTimeout(pid, now, events);
       }
       if (p.phase === 'feedback' && now >= p.feedbackUntil) {
+        const max = this.state.config.questionLimit;
+        if (max > 0 && p.correct + p.wrong + p.timeouts >= max) {
+          p.phase = 'done';
+          p.question = null;
+          events.push({ type: 'finished', player: pid, answered: p.correct + p.wrong + p.timeouts });
+          const foeP = this.state.players[other(pid)];
+          if (foeP.phase === 'done') this.endByLimit(now, events);
+          continue;
+        }
         const foe = this.state.players[other(pid)];
         const avoid = foe.question ? foe.question.word.en : undefined;
         events.push(this.dealQuestion(pid, now, avoid));
@@ -305,6 +315,19 @@ class BattleEngine implements IBattleEngine {
       foe.hp += amount;
       events.push({ type: 'heal', player: foe.id, amount, hpAfter: foe.hp });
     }
+  }
+
+  private endByLimit(now: number, events: BattleEvent[]): void {
+    if (this.state.status === 'ko') return;
+    const a = this.state.players.p1;
+    const b = this.state.players.p2;
+    let winner: PlayerId | null = null;
+    if (a.hp !== b.hp) winner = a.hp > b.hp ? 'p1' : 'p2';
+    else if (a.correct !== b.correct) winner = a.correct > b.correct ? 'p1' : 'p2';
+    this.state.status = 'ko';
+    this.state.endedAt = now;
+    this.state.winner = winner;
+    events.push({ type: 'end', winner });
   }
 
   private applyKo(winner: PlayerId, now: number, events: BattleEvent[]): void {

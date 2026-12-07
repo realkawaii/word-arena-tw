@@ -25,6 +25,7 @@ function cfg(patch: Partial<BattleConfig> = {}): BattleConfig {
     shields: DEFAULT_CONFIG.shields,
     feedbackMs: DEFAULT_CONFIG.feedbackMs,
     mode: DEFAULT_CONFIG.mode,
+    questionLimit: DEFAULT_CONFIG.questionLimit,
     ...patch,
   };
 }
@@ -255,5 +256,63 @@ describe('createBattle engine', () => {
     });
     e.start(0);
     expect(typesOf(correct(e, 'p1', 0))).toEqual(['correct', 'attack', 'charge', 'ko']);
+  });
+});
+
+describe('題數模式（questionLimit）', () => {
+  // 讓一位玩家答完一題並等回饋結束，回傳這段時間的事件
+  function step(e: ReturnType<typeof createBattle>, p: 'p1' | 'p2', ok: boolean, now: number) {
+    const ev = ok ? correct(e, p, now) : wrong(e, p, now);
+    return ev.concat(e.update(now + 1000));
+  }
+
+  it('答完規定題數就停下來等對手，雙方答完後血多的贏', () => {
+    const e = battle({ timePerQuestion: 0, questionLimit: 3, maxHp: 5000 });
+    e.start(0);
+    let t = 0;
+    let all: BattleEvent[] = [];
+    for (let i = 0; i < 3; i++) all = all.concat(step(e, 'p1', true, (t += 2000)));
+    expect(all.some((x) => x.type === 'finished' && x.player === 'p1')).toBe(true);
+    expect(e.state.players.p1.phase).toBe('done');
+    expect(e.state.players.p1.question).toBeNull();
+    expect(e.answer('p1', 0, (t += 10))).toEqual([]);
+    expect(e.state.status).toBe('fighting');
+    for (let i = 0; i < 3; i++) all = all.concat(step(e, 'p2', i === 0, (t += 2000)));
+    const end = all.find((x) => x.type === 'end');
+    expect(end).toEqual({ type: 'end', winner: 'p1' });
+    expect(e.state.status).toBe('ko');
+    expect(e.summary().players.p1.correct).toBe(3);
+  });
+
+  it('雙方血量和答對數都一樣就平手', () => {
+    const e = battle({ timePerQuestion: 0, questionLimit: 2, maxHp: 5000 });
+    e.start(0);
+    let t = 0;
+    let all: BattleEvent[] = [];
+    for (let i = 0; i < 2; i++) {
+      all = all.concat(step(e, 'p1', true, (t += 2000)));
+      all = all.concat(step(e, 'p2', true, (t += 2000)));
+    }
+    expect(all.find((x) => x.type === 'end')).toEqual({ type: 'end', winner: null });
+    expect(e.summary().winner).toBeNull();
+  });
+
+  it('題數還沒答完就把對方打倒，照樣 K.O. 結束', () => {
+    const e = battle({ timePerQuestion: 0, questionLimit: 20, maxHp: 300 });
+    e.start(0);
+    let t = 0;
+    let all: BattleEvent[] = [];
+    for (let i = 0; i < 8 && e.state.status === 'fighting'; i++) all = all.concat(step(e, 'p1', true, (t += 2000)));
+    expect(all.some((x) => x.type === 'ko')).toBe(true);
+    expect(all.some((x) => x.type === 'end')).toBe(false);
+  });
+
+  it('不限題數（0）時不會因為題數結束', () => {
+    const e = battle({ timePerQuestion: 0, questionLimit: 0, maxHp: 100000 });
+    e.start(0);
+    let t = 0;
+    for (let i = 0; i < 30; i++) step(e, 'p1', false, (t += 2000));
+    expect(e.state.players.p1.phase).not.toBe('done');
+    expect(e.state.status).toBe('fighting');
   });
 });

@@ -20,6 +20,7 @@ interface PlayerUi {
   combo: HTMLElement; hpFill: HTMLElement; hpTrail: HTMLElement; hpText: HTMLElement;
   shields: HTMLElement; charge: HTMLElement; actor: HTMLElement;
   superButton: HTMLButtonElement; feedback: HTMLElement; locked: boolean; lastTick: number;
+  progress: HTMLElement; asked: number;
 }
 
 function copyConfig(config: BattleConfig): BattleConfig { return { ...config, damageLadder: config.damageLadder.slice() }; }
@@ -69,7 +70,8 @@ function makePanel(player: PlayerId, char: CharacterDef, params: BattleParams) {
   const secs = h('strong', { class: 'bt-timer-seconds' }, String(params.config.timePerQuestion));
   const timerFill = h('i', { class: 'bt-timer-fill' });
   const timer = h('div', { class: `bt-timer${params.config.timePerQuestion === 0 ? ' bt-hidden' : ''}` }, secs, h('div', { class: 'bt-timer-track' }, timerFill));
-  const label = h('div', { class: 'bt-panel-player' }, h('span', { class: 'bt-panel-badge display' }, player.toUpperCase()), h('strong', null, params.names[player] || char.nameZh));
+  const progress = h('span', { class: `bt-progress${params.config.questionLimit > 0 ? '' : ' bt-hidden'}` }, `0 / ${params.config.questionLimit}`);
+  const label = h('div', { class: 'bt-panel-player' }, h('span', { class: 'bt-panel-badge display' }, player.toUpperCase()), h('strong', null, params.names[player] || char.nameZh), progress);
   const prompt = h('div', { class: 'bt-prompt bt-prompt-ready' }, '準備迎戰');
   const options: HTMLButtonElement[] = [];
   const grid = h('div', { class: 'bt-options' });
@@ -80,7 +82,7 @@ function makePanel(player: PlayerId, char: CharacterDef, params: BattleParams) {
   const feedback = h('div', { class: 'bt-feedback' });
   const panel = h('section', { class: `bt-question-panel panel bt-panel-${player}` }, h('div', { class: 'bt-panel-glow' }), h('div', { class: 'bt-panel-head' }, label, timer), prompt, grid, feedback);
   const superButton = h('button', { class: `bt-super-button bt-super-${player}`, type: 'button', disabled: true }, h('span', { class: 'bt-super-main' }, '大招'), h('small', null, char.superZh));
-  return { panel, prompt, options, timer, secs, timerFill, feedback, superButton };
+  return { panel, prompt, options, timer, secs, timerFill, feedback, superButton, progress };
 }
 
 function buildUi(root: HTMLElement, params: BattleParams) {
@@ -104,7 +106,7 @@ function buildUi(root: HTMLElement, params: BattleParams) {
   root.appendChild(h1.hud); root.appendChild(h2.hud); root.appendChild(center);
   root.appendChild(p1.panel); root.appendChild(p2.panel); root.appendChild(p1.superButton); root.appendChild(p2.superButton); root.appendChild(footer); root.appendChild(overlay);
   const makePlayer = (id: PlayerId, panel: ReturnType<typeof makePanel>, hud: ReturnType<typeof healthHud>, actor: ReturnType<typeof makeActor>): PlayerUi => ({
-    id, panel: panel.panel, prompt: panel.prompt, options: panel.options, timer: panel.timer, timerSeconds: panel.secs, timerFill: panel.timerFill,
+    id, panel: panel.panel, progress: panel.progress, asked: 0, prompt: panel.prompt, options: panel.options, timer: panel.timer, timerSeconds: panel.secs, timerFill: panel.timerFill,
     combo: hud.combo, hpFill: hud.fill, hpTrail: hud.trail, hpText: hud.hpText, shields: hud.shields, charge: hud.charge, actor: actor.actor,
     superButton: panel.superButton, feedback: panel.feedback, locked: true, lastTick: -1,
   });
@@ -155,6 +157,7 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
   };
   const question = (player: PlayerId, q: Question): void => {
     const view = ui.players[player]; view.panel.classList.remove('bt-feedback-hold');
+    view.asked += 1; if (params.config.questionLimit > 0) view.progress.textContent = `第 ${view.asked} / ${params.config.questionLimit} 題`;
     setMathText(view.prompt, q.prompt); view.prompt.className = `bt-prompt ${questionSize(q)}`; replay(view.prompt, 'bt-question-in');
     view.feedback.className = 'bt-feedback'; view.feedback.textContent = ''; view.lastTick = -1;
     view.options.forEach((b, i) => {
@@ -217,8 +220,22 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
     later(() => { impact(to, amount, 3, hpAfter, true); const flash = h('div', { class: 'bt-white-flash' }); ui.overlay.appendChild(flash); later(() => flash.remove(), 100); }, 1300);
     later(() => { cutin.remove(); if (!ui.overlay.querySelector('.bt-super-cutin')) ui.root.classList.remove('bt-super-active'); }, 1360);
   };
-  const ko = (winner: PlayerId, loser: PlayerId): void => {
-    if (koStarted) return; koStarted = true; ctx.audio.stopBgm(); ctx.audio.play('ko'); lock('p1', true); lock('p2', true);
+  const finished = (player: PlayerId): void => {
+    const view = ui.players[player]; lock(player, true); view.panel.classList.add('bt-done');
+    view.prompt.textContent = '完成！等對手…'; view.prompt.className = 'bt-prompt bt-prompt-sm'; replay(view.prompt, 'bt-question-in');
+    view.timer.classList.add('bt-hidden');
+  };
+  const endByLimit = (winner: PlayerId | null): void => {
+    if (winner) { ko(winner, winner === 'p1' ? 'p2' : 'p1', '完賽！'); return; }
+    if (koStarted) return; koStarted = true; hideSupers(); ctx.audio.stopBgm(); ctx.audio.play('ko'); lock('p1', true); lock('p2', true);
+    ui.overlay.appendChild(h('div', { class: 'bt-ko bt-ko-text' }, '平手！'));
+    later(() => ctx.go('result', { battle: params, summary: engine.summary() }), 2400);
+  };
+  const hideSupers = (): void => {
+    for (const pid of ['p1', 'p2'] as PlayerId[]) { const sb = ui.players[pid].superButton; sb.disabled = true; sb.classList.remove('bt-ready'); sb.style.visibility = 'hidden'; }
+  };
+  const ko = (winner: PlayerId, loser: PlayerId, label = 'K.O.'): void => {
+    if (koStarted) return; koStarted = true; hideSupers(); ctx.audio.stopBgm(); ctx.audio.play('ko'); lock('p1', true); lock('p2', true);
     ui.players[winner].actor.classList.remove('bt-attacking', 'bt-hit', 'bt-super-hit');
     ui.players[loser].actor.classList.remove('bt-attacking', 'bt-hit', 'bt-super-hit');
     ui.players[winner].actor.classList.add('bt-winner'); ui.players[loser].actor.classList.add('bt-loser');
@@ -231,7 +248,7 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
       loserInner.style.transition = 'transform .6s cubic-bezier(.45,.05,.8,.45), filter .6s ease, opacity .6s ease';
       loserInner.style.animation = 'none'; loserInner.style.transform = 'translateY(92px) rotate(-70deg)'; loserInner.style.filter = 'brightness(.45)'; loserInner.style.opacity = '.48';
     }, 20);
-    ui.overlay.appendChild(h('div', { class: 'bt-ko display' }, 'K.O.'));
+    ui.overlay.appendChild(h('div', { class: label === 'K.O.' ? 'bt-ko display' : 'bt-ko bt-ko-text' }, label));
     later(() => ctx.go('result', { battle: params, summary: engine.summary() }), 2400);
   };
   const event = (e: BattleEvent): void => {
@@ -248,6 +265,8 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
       case 'super': charge(e.from, 0, false); superMove(e.from, e.to, e.damage, e.hpAfter); break;
       case 'pause': paused = true; ctx.audio.stopBgm(); break;
       case 'resume': paused = false; ctx.audio.startBgm(); break;
+      case 'finished': finished(e.player); break;
+      case 'end': { const wait = koDelay; koDelay = 0; if (wait) later(() => endByLimit(e.winner), wait); else endByLimit(e.winner); break; }
       case 'ko': { const wait = koDelay; koDelay = 0; if (wait) later(() => ko(e.winner, e.loser), wait); else ko(e.winner, e.loser); break; }
     }
   };

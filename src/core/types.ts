@@ -49,6 +49,8 @@ export interface BattleConfig {
   shields: number; // 開局護盾數，預設 1：擋下一次會致死的普通攻擊，保留 1 HP
   feedbackMs: number; // 作答後到下一題的間隔，預設 650
   mode: QuestionMode;
+  /** 每位玩家要答幾題，答完比剩餘血量；0 = 不限題數，打到一方倒下為止 */
+  questionLimit: number;
 }
 
 export const DEFAULT_CONFIG: BattleConfig = {
@@ -61,6 +63,7 @@ export const DEFAULT_CONFIG: BattleConfig = {
   shields: 1,
   feedbackMs: 650,
   mode: 'en2zh',
+  questionLimit: 0,
 };
 
 export interface Question {
@@ -72,7 +75,7 @@ export interface Question {
   word: WordEntry;
 }
 
-export type PlayerPhase = 'answering' | 'feedback';
+export type PlayerPhase = 'answering' | 'feedback' | 'done';
 
 export interface PlayerState {
   id: PlayerId;
@@ -130,7 +133,11 @@ export type BattleEvent =
   | { type: 'super'; from: PlayerId; to: PlayerId; damage: number; hpAfter: number }
   | { type: 'pause' }
   | { type: 'resume' }
-  | { type: 'ko'; winner: PlayerId; loser: PlayerId };
+  | { type: 'ko'; winner: PlayerId; loser: PlayerId }
+  /** 這位玩家已經答完規定題數，等對手 */
+  | { type: 'finished'; player: PlayerId; answered: number }
+  /** 雙方都答完規定題數：血多的贏；血一樣比答對題數；再一樣就平手（winner 為 null） */
+  | { type: 'end'; winner: PlayerId | null };
 
 export interface PlayerSummary {
   correct: number;

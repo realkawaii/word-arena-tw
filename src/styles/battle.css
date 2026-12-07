@@ -265,3 +265,8 @@
 @keyframes bt-fall { to { transform: translateY(92px) rotate(70deg); opacity: .48; filter: brightness(.45); } }
 @keyframes bt-winner-pose { to { transform: translateY(-8px) scale(1.035); filter: brightness(1.35); } }
 @keyframes bt-ko-slam { 0% { opacity: 0; transform: translate(-50%,-50%) scale(3.4) rotate(12deg); } 65% { opacity: 1; transform: translate(-50%,-50%) scale(.88) rotate(-5deg); } 100% { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(-5deg); } }
+
+/* 題數模式 */
+.bt-progress { margin-left: 18px; padding: 2px 14px; border-radius: 999px; background: rgba(255,255,255,.1); color: #f5f6ff; font: 800 24px/1.3 var(--font-cn); white-space: nowrap; }
+.bt-done .bt-options { opacity: .25; }
+.bt-ko-text { font-family: var(--font-cn); font-style: normal; letter-spacing: .06em; }
