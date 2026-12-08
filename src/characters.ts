@@ -14,18 +14,18 @@ import squeakyIdle from './assets/chars/squeaky-idle.svg';
 import squeakyAttack from './assets/chars/squeaky-attack.svg';
 import fantailIdle from './assets/chars/fantail-idle.svg';
 import fantailAttack from './assets/chars/fantail-attack.svg';
-import voltmothIdle from './assets/chars/voltmoth-idle.svg';
-import voltmothAttack from './assets/chars/voltmoth-attack.svg';
-import frostmochiIdle from './assets/chars/frostmochi-idle.svg';
-import frostmochiAttack from './assets/chars/frostmochi-attack.svg';
+import kuromameIdle from './assets/chars/kuromame-idle.svg';
+import kuromameAttack from './assets/chars/kuromame-attack.svg';
+import sethIdle from './assets/chars/seth-idle.svg';
+import sethAttack from './assets/chars/seth-attack.svg';
 import boltshellIdle from './assets/chars/boltshell-idle.svg';
 import boltshellAttack from './assets/chars/boltshell-attack.svg';
-import puffwingIdle from './assets/chars/puffwing-idle.svg';
-import puffwingAttack from './assets/chars/puffwing-attack.svg';
+import yaoyaoIdle from './assets/chars/yaoyao-idle.svg';
+import yaoyaoAttack from './assets/chars/yaoyao-attack.svg';
 import lanternwispIdle from './assets/chars/lanternwisp-idle.svg';
 import lanternwispAttack from './assets/chars/lanternwisp-attack.svg';
 
-export type Element = 'fire' | 'plunger' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -85,33 +85,33 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     idle: guabaoIdle,
     attack: guabaoAttack,
   },
-  voltmoth: {
-    id: 'voltmoth',
-    nameZh: '電蛾',
-    nameEn: 'VOLTMOTH',
-    title: 'THUNDER WING',
-    color: '#ffd23f',
-    glow: '#fff3a8',
-    element: 'thunder',
-    superZh: '雷粉漫天',
-    superEn: 'STATIC STORM',
-    superLine: '翅膀一拍 · 滿場都是電',
-    idle: voltmothIdle,
-    attack: voltmothAttack,
+  kuromame: {
+    id: 'kuromame',
+    nameZh: '黑豆',
+    nameEn: 'KUROMAME',
+    title: 'SHIBA BUDDY',
+    color: '#e8a04a',
+    glow: '#ffe0a8',
+    element: 'bone',
+    superZh: '柴犬暴衝',
+    superEn: 'SHIBA RUSH',
+    superLine: '豆豆眉一挑 · 骨頭滿天飛',
+    idle: kuromameIdle,
+    attack: kuromameAttack,
   },
-  frostmochi: {
-    id: 'frostmochi',
-    nameZh: '霜糰',
-    nameEn: 'FROSTMOCHI',
-    title: 'SNOW BLOB',
-    color: '#2fc8ff',
-    glow: '#b8f1ff',
-    element: 'ice',
-    superZh: '冰晶彈雨',
-    superEn: 'CRYSTAL RAIN',
-    superLine: '冰冠發光 · 冰晶落不停',
-    idle: frostmochiIdle,
-    attack: frostmochiAttack,
+  seth: {
+    id: 'seth',
+    nameZh: '賽特',
+    nameEn: 'SETH',
+    title: 'DESERT LORD',
+    color: '#e8b030',
+    glow: '#7fd0ff',
+    element: 'sand',
+    superZh: '沙暴權杖',
+    superEn: 'SANDSTORM STAFF',
+    superLine: '權杖一舉 · 沙漠風暴來了',
+    idle: sethIdle,
+    attack: sethAttack,
   },
   boltshell: {
     id: 'boltshell',
@@ -127,19 +127,19 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     idle: boltshellIdle,
     attack: boltshellAttack,
   },
-  puffwing: {
-    id: 'puffwing',
-    nameZh: '雲雀',
-    nameEn: 'PUFFWING',
-    title: 'CLOUD GLIDER',
-    color: '#36d1a8',
-    glow: '#c9fff0',
-    element: 'wind',
-    superZh: '旋風雲爆',
-    superEn: 'CLOUD BURST',
-    superLine: '翅膀一搧 · 颳起大旋風',
-    idle: puffwingIdle,
-    attack: puffwingAttack,
+  yaoyao: {
+    id: 'yaoyao',
+    nameZh: '咬咬',
+    nameEn: 'YAOYAO',
+    title: 'ANGRY CHOMPER',
+    color: '#b8b8e0',
+    glow: '#ffffff',
+    element: 'chomp',
+    superZh: '大嘴咬咬',
+    superEn: 'MEGA CHOMP',
+    superLine: '牙齒一咬 · 氣到冒煙',
+    idle: yaoyaoIdle,
+    attack: yaoyaoAttack,
   },
   lanternwisp: {
     id: 'lanternwisp',

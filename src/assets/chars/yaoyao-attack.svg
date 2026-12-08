@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+<ellipse cx="250" cy="582" rx="140" ry="14" fill="#0a0f28" opacity="0.28"/>
+<g stroke="#0a0f28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(14 4) rotate(-6 250 570)">
+<!-- 身體 -->
+<path d="M250 318 C340 318 384 380 380 450 C376 530 320 576 250 576 C180 576 124 530 120 450 C116 380 160 318 250 318 Z" fill="#f6f6fc"/>
+<path d="M196 470 C204 444 316 444 324 470 C330 500 322 540 310 566 C276 576 226 576 202 566 C190 540 188 500 196 470 Z" fill="#f6f6fc"/>
+<g fill="none" stroke-width="3.5">
+<path d="M200 478 C230 470 290 470 320 478"/><path d="M196 496 C230 488 290 488 324 496"/><path d="M196 514 C230 506 292 506 324 514"/>
+<path d="M198 532 C232 524 290 524 322 532"/><path d="M202 550 C234 542 288 542 318 550"/>
+</g>
+<path d="M140 520 C150 540 160 556 176 566 M360 520 C350 540 340 556 324 566" fill="none" stroke-width="4"/>
+<!-- 小手 -->
+<path d="M332 394 C356 380 384 380 400 392 C390 410 362 416 336 414" fill="#f6f6fc"/>
+<path d="M196 404 C186 420 190 436 202 440 C210 442 212 432 206 428 C200 422 202 412 206 408" fill="#f6f6fc" stroke-width="5"/>
+<!-- 頭 -->
+<path d="M156 186 C142 240 144 300 164 332 C210 352 300 352 344 330 C366 290 368 230 352 176 Z" fill="#f6f6fc"/>
+<!-- 往前伸的鼻子 -->
+<path d="M350 210 C380 204 404 200 420 200 C446 200 450 246 422 248 C404 250 380 254 354 260 Z" fill="#f6f6fc"/>
+<!-- 嘴巴 -->
+<path d="M172 236 Q262 222 352 234 C358 280 350 314 334 334 Q254 346 180 334 C166 304 164 268 172 236 Z" fill="#7a1a2a"/>
+<path d="M172 236 Q262 222 352 234 L350 260 L330 248 L312 264 L292 248 L272 264 L252 248 L232 264 L212 248 L192 264 L172 250 Z" fill="#fff" stroke-width="4"/>
+<path d="M182 334 L190 310 L208 326 L226 308 L246 326 L266 308 L286 326 L306 308 L324 326 L334 334 Q254 346 182 334 Z" fill="#fff" stroke-width="4"/>
+<path d="M124 236 L102 222 M120 262 L96 262 M124 288 L102 300" fill="none" stroke-width="6"/>
+<!-- 生氣的大眼睛 -->
+<circle cx="196" cy="134" r="64" fill="#f6f6fc"/>
+<circle cx="312" cy="124" r="60" fill="#f6f6fc"/>
+<path d="M162 140 L238 170 C238 192 214 204 196 200 C176 196 160 174 162 140 Z" fill="#0a0f28" stroke="none"/>
+<path d="M346 128 L272 160 C272 182 294 194 314 190 C334 186 348 162 346 128 Z" fill="#0a0f28" stroke="none"/>
+<path d="M140 92 L250 150" fill="none" stroke-width="5"/>
+<path d="M370 80 L262 140" fill="none" stroke-width="5"/>
+<circle cx="210" cy="176" r="5" fill="#fff" stroke="none"/>
+<circle cx="296" cy="166" r="5" fill="#fff" stroke="none"/></g>
+
+<g stroke="#0a0f28" stroke-width="5" stroke-linejoin="round" transform="translate(-16 0)">
+<path d="M410 330 L500 330 L500 350 L488 368 L476 350 L464 368 L452 350 L440 368 L428 350 L416 368 L410 350 Z" fill="#fff"/>
+<path d="M410 440 L500 440 L500 420 L488 402 L476 420 L464 402 L452 420 L440 402 L428 420 L416 402 L410 420 Z" fill="#fff"/>
+</g>
+</g>
+</svg>

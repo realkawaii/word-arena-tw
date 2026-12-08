@@ -50,7 +50,7 @@ describe('storage', () => {
   it('merges missing settings fields with defaults', () => {
     ls().setItem(
       'wordarena.settings.v1',
-      JSON.stringify({ muted: true, config: { maxHp: 1000 }, chars: { p1: 'nope', p2: 'voltmoth' } }),
+      JSON.stringify({ muted: true, config: { maxHp: 1000 }, chars: { p1: 'nope', p2: 'kuromame' } }),
     );
     const s = loadSettings();
     expect(s.muted).toBe(true);
@@ -61,7 +61,7 @@ describe('storage', () => {
     expect(s.config.timePerQuestion).toBe(DEFAULT_CONFIG.timePerQuestion);
     expect(s.config.damageLadder).toEqual(DEFAULT_CONFIG.damageLadder);
     expect(s.config.mode).toBe('en2zh');
-    expect(s.chars).toEqual({ p1: 'pupig', p2: 'voltmoth' });
+    expect(s.chars).toEqual({ p1: 'pupig', p2: 'kuromame' });
   });
 
   it('round-trips export then import, and remaps conflicting ids', () => {

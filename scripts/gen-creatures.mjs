@@ -51,6 +51,22 @@ function blobUnion(circles, fill) {
 
 // ---------- 出招特效（畫在右側，角色面向右） ----------
 const FX = {
+  bone: () => `
+<g stroke="${OUT}" stroke-width="5" stroke-linejoin="round" transform="translate(-30 0) rotate(-20 450 380)">
+<path d="M404 372 L496 372 C512 360 520 372 510 382 C520 392 512 404 496 392 L404 392 C388 404 380 392 390 382 C380 372 388 360 404 372 Z" fill="#fffaf0"/>
+</g>
+<path d="M420 440 L440 448 M430 470 L456 470" stroke="${OUT}" stroke-width="5" stroke-linecap="round"/>`,
+  sand: () => `
+<g stroke="${OUT}" stroke-width="5" stroke-linecap="round" fill="none">
+<path d="M410 400 C410 360 470 350 484 384 C494 410 462 428 446 410 C434 396 450 380 462 390" stroke="#e8b860" stroke-width="12"/>
+<path d="M410 400 C410 360 470 350 484 384 C494 410 462 428 446 410 C434 396 450 380 462 390" stroke-width="3"/>
+</g>
+<g fill="#ffe39a" stroke="${OUT}" stroke-width="3"><circle cx="420" cy="320" r="7"/><circle cx="490" cy="450" r="8"/><circle cx="440" cy="460" r="5"/><circle cx="476" cy="330" r="5"/></g>`,
+  chomp: () => `
+<g stroke="${OUT}" stroke-width="5" stroke-linejoin="round" transform="translate(-16 0)">
+<path d="M410 330 L500 330 L500 350 L488 368 L476 350 L464 368 L452 350 L440 368 L428 350 L416 368 L410 350 Z" fill="#fff"/>
+<path d="M410 440 L500 440 L500 420 L488 402 L476 420 L464 402 L452 420 L440 402 L428 420 L416 402 L410 420 Z" fill="#fff"/>
+</g>`,
   plunger: () => `
 <g stroke="${OUT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M420 300 L456 290 M424 270 L452 256" fill="none" stroke="#fff" stroke-width="6"/>
@@ -184,52 +200,96 @@ ${m === 'attack' ? mouth(256, 304, m) : `<path d="M236 306 C248 316 266 314 280 
 <path d="M168 300 C180 316 196 322 210 324 M332 300 C320 316 306 322 292 324" fill="none" stroke="#c96a1a" stroke-width="4" opacity="0.6"/>`;
 };
 
-// 2. 霜糰：頭頂長冰晶的麻糬
-C.frostmochi = (m) => {
-  const body = '#e6f6ff';
+// 3. 賽特：Q 版的古埃及神賽特（依手繪作品）：長嘴黑頭、方頂耳朵、條紋領圈、黃色短裙、拿權杖
+C.seth = (m) => {
+  const skin = '#9a6438', head = '#1e1f2e', wig = '#22306a', atk = m === 'attack';
+  const staff = atk
+    ? `<g transform="rotate(28 392 400)">`
+    : `<g>`;
   return `
-<g fill="#9ce9ff">
-<path d="M196 360 L178 288 L218 340 Z"/>
-<path d="M232 340 L250 248 L270 340 Z" fill="#d8f7ff"/>
-<path d="M282 340 L326 280 L306 360 Z"/>
+<!-- 權杖（握在前手） -->
+${staff}
+<path d="M392 132 L392 572" stroke="${OUT}" stroke-width="16"/>
+<path d="M392 132 L392 572" stroke="#2a3a7a" stroke-width="8"/>
+<path d="M392 140 L374 122 L382 112" fill="none" stroke="${OUT}" stroke-width="14"/>
+<path d="M392 140 L374 122 L382 112" fill="none" stroke="#2a3a7a" stroke-width="6"/>
+<path d="M392 568 L380 586 M392 568 L404 586" fill="none" stroke-width="8"/>
 </g>
-<ellipse cx="190" cy="566" rx="36" ry="14" fill="#bfe3f7"/>
-<ellipse cx="310" cy="566" rx="36" ry="14" fill="#bfe3f7"/>
-<path d="M104 556 C84 470 140 336 250 336 C360 336 416 470 396 556 C392 570 108 570 104 556 Z" fill="${body}"/>
-<path d="M140 520 C150 540 350 540 360 520" fill="none" stroke="#bfe3f7" stroke-width="8"/>
-<g stroke="#7fd3ff" stroke-width="4" fill="none" stroke-linecap="round">
-<path d="M250 372 L250 404 M236 380 L264 396 M264 380 L236 396"/>
-</g>
-${m === 'attack'
-    ? `<ellipse cx="398" cy="448" rx="28" ry="20" fill="${body}"/><ellipse cx="112" cy="470" rx="20" ry="26" fill="${body}"/>`
-    : `<ellipse cx="384" cy="478" rx="20" ry="26" fill="${body}"/><ellipse cx="116" cy="478" rx="20" ry="26" fill="${body}"/>`}
-${eyes([[212, 448, 26], [296, 448, 26]], '#2fa8ff', m, body)}
-${cheeks([[178, 486], [330, 486]], '#7fc8ff')}
-${mouth(256, 486, m)}`;
+<!-- 腳 -->
+<rect x="206" y="486" width="34" height="74" rx="10" fill="${skin}"/>
+<rect x="264" y="486" width="34" height="74" rx="10" fill="${skin}"/>
+<rect x="206" y="530" width="34" height="12" fill="#4aa8e8" stroke-width="4"/>
+<rect x="264" y="530" width="34" height="12" fill="#4aa8e8" stroke-width="4"/>
+<ellipse cx="226" cy="564" rx="30" ry="14" fill="${skin}"/>
+<ellipse cx="286" cy="564" rx="30" ry="14" fill="${skin}"/>
+<!-- 後手 -->
+<path d="M196 330 C176 360 170 400 176 436 L198 436 C198 404 204 372 214 348 Z" fill="${skin}"/>
+<rect x="176" y="380" width="26" height="12" fill="#4aa8e8" stroke-width="4" transform="rotate(4 189 386)"/>
+<circle cx="186" cy="444" r="16" fill="${skin}"/>
+<!-- 身體 -->
+<path d="M200 318 L304 318 L296 426 L208 426 Z" fill="${skin}"/>
+<path d="M206 420 L298 420 L300 432 L204 432 Z" fill="#3a2a1a" stroke-width="4"/>
+<!-- 短裙 -->
+<path d="M200 430 L304 430 L322 500 L184 500 Z" fill="#ffffff"/>
+<path d="M244 430 L304 430 L322 500 C290 506 266 494 256 470 Z" fill="#ffd23f"/>
+<!-- 假髮（垂在後面） -->
+<path d="M180 196 C168 240 168 290 186 318 L230 318 L230 220 Z" fill="${wig}"/>
+<!-- 領圈 -->
+<path d="M184 314 Q252 362 320 314 L312 300 Q252 340 192 300 Z" fill="#ffd23f"/>
+<path d="M192 300 Q252 340 312 300 L304 288 Q252 322 200 288 Z" fill="#4aa8e8"/>
+<path d="M200 288 Q252 322 304 288 L296 278 Q252 306 208 278 Z" fill="#ffffff"/>
+<!-- 前手（握權杖） -->
+${atk
+    ? `<path d="M298 330 C330 330 360 340 380 356 L370 376 C348 364 322 358 296 358 Z" fill="${skin}"/><circle cx="384" cy="366" r="18" fill="${skin}"/>`
+    : `<path d="M300 330 C328 350 352 372 372 392 L358 408 C338 390 314 372 292 356 Z" fill="${skin}"/><rect x="318" y="352" width="26" height="12" fill="#4aa8e8" stroke-width="4" transform="rotate(40 331 358)"/><circle cx="380" cy="400" r="18" fill="${skin}"/>`}
+<!-- 耳朵：方頂直立 -->
+<path d="M212 150 L204 56 L232 52 L238 146 Z" fill="${head}"/>
+<path d="M256 140 L268 48 L296 54 L282 146 Z" fill="${head}"/>
+<!-- 頭與彎彎的長嘴 -->
+<path d="M180 214 C176 158 214 132 256 136 C290 140 304 160 312 176 C348 184 392 196 420 222 C426 230 420 238 410 236 C380 230 340 226 312 234 C300 262 268 280 236 280 C200 280 182 252 180 214 Z" fill="${head}"/>
+${atk ? `<path d="M318 234 C350 240 384 246 404 252 C380 262 340 260 316 250 Z" fill="#c2304a"/>` : ''}
+<!-- 眼睛（埃及眼線） -->
+<path d="M240 196 C254 182 280 182 294 196 C280 208 254 208 240 196 Z" fill="#fff" stroke="#fff" stroke-width="2"/>
+<circle cx="${atk ? 272 : 268}" cy="196" r="${atk ? 6 : 8}" fill="${OUT}" stroke="none"/>
+<path d="M232 196 L298 192" fill="none" stroke="#ffd23f" stroke-width="3"/>
+${atk ? `<path d="M236 176 L296 184" fill="none" stroke="#ffd23f" stroke-width="5"/>` : ''}
+<!-- 額頭的條紋頭巾 -->
+<path d="M196 168 C220 150 260 146 292 158" fill="none" stroke="#4aa8e8" stroke-width="7"/>`;
 };
 
-// 3. 電蛾：翅膀有閃電花紋的毛茸茸飛蛾
-C.voltmoth = (m) => {
-  const fur = '#fff1a8', wing = '#6b4cff';
-  const flap = m === 'attack' ? 'rotate(-10 250 380)' : '';
+// 2. 黑豆：照使用者提供的壁畫做的黑柴犬，奶油色豆豆眉
+C.kuromame = (m) => {
+  const fur = '#3a3f46', cream = '#f6e3b8', atk = m === 'attack';
   return `
-<g transform="${flap}">
-<path d="M200 370 C120 260 40 250 40 330 C40 400 110 440 196 420 Z" fill="${wing}"/>
-<path d="M300 370 C380 260 460 250 460 330 C460 400 390 440 304 420 Z" fill="${wing}"/>
-<path d="M200 430 C130 440 90 500 130 530 C160 550 200 500 214 460 Z" fill="#8f73ff"/>
-<path d="M300 430 C370 440 410 500 370 530 C340 550 300 500 286 460 Z" fill="#8f73ff"/>
-<path d="M80 300 L120 330 L100 340 L150 380" fill="none" stroke="#ffe14a" stroke-width="8"/>
-<path d="M420 300 L380 330 L400 340 L350 380" fill="none" stroke="#ffe14a" stroke-width="8"/>
-</g>
-<path d="M226 300 C214 250 190 220 160 214" fill="none"/>
-<path d="M274 300 C286 250 310 220 340 214" fill="none"/>
-<path d="M160 214 C170 230 184 236 196 236 M176 240 C186 250 196 252 206 252 M340 214 C330 230 316 236 304 236 M324 240 C314 250 304 252 294 252" fill="none" stroke-width="4"/>
-<path d="M222 520 L214 560 M278 520 L286 560" fill="none" stroke-width="7"/>
-${blobUnion([[250, 410, 100], [180, 380, 32], [320, 380, 32], [210, 320, 34], [290, 320, 34], [250, 310, 36], [200, 480, 34], [300, 480, 34]], fur)}
-<path d="M168 450 C200 476 300 476 332 450" fill="none" stroke="#f2d264" stroke-width="7"/>
-${eyes([[214, 392, 30], [292, 392, 30]], '#7a5cff', m, fur)}
-${cheeks([[184, 432], [324, 432]], '#ff9a6a')}
-${mouth(254, 432, m)}`;
+<!-- 尾巴 -->
+<path d="M150 470 C96 470 84 410 118 390 C150 372 178 398 166 424 C156 444 132 436 138 420" fill="none" stroke="${OUT}" stroke-width="30"/>
+<path d="M150 470 C96 470 84 410 118 390 C150 372 178 398 166 424 C156 444 132 436 138 420" fill="none" stroke="${cream}" stroke-width="18"/>
+<!-- 身體 -->
+<ellipse cx="250" cy="472" rx="112" ry="96" fill="${fur}"/>
+<ellipse cx="256" cy="492" rx="66" ry="70" fill="${cream}" stroke="none"/>
+<ellipse cx="204" cy="560" rx="36" ry="20" fill="${cream}"/>
+<ellipse cx="300" cy="560" rx="36" ry="20" fill="${cream}"/>
+${atk ? `<ellipse cx="372" cy="450" rx="30" ry="22" fill="${cream}"/>` : ''}
+<!-- 頭 -->
+<path d="M118 300 C108 226 118 156 146 84 L216 146 C238 140 262 140 286 146 L338 76 C372 148 388 226 380 300 C372 370 314 404 250 404 C184 404 126 370 118 300 Z" fill="${fur}"/>
+<path d="M150 112 L196 152 L156 176 Z" fill="${cream}" stroke="none"/>
+<path d="M334 104 L306 152 L346 172 Z" fill="${cream}" stroke="none"/>
+<path d="M122 304 C150 292 190 300 216 322 C236 304 266 304 286 322 C312 300 352 292 378 304 C370 370 312 402 250 402 C186 402 130 370 122 304 Z" fill="${cream}"/>
+<!-- 豆豆眉 -->
+<ellipse cx="196" cy="${atk ? 232 : 228}" rx="14" ry="9" fill="${cream}" stroke="none" transform="rotate(${atk ? 20 : 0} 196 230)"/>
+<ellipse cx="302" cy="${atk ? 232 : 228}" rx="14" ry="9" fill="${cream}" stroke="none" transform="rotate(${atk ? -20 : 0} 302 230)"/>
+<!-- 眼睛 -->
+<ellipse cx="198" cy="272" rx="24" ry="${atk ? 16 : 22}" fill="#0a0f28" stroke="#5a6068" stroke-width="3"/>
+<ellipse cx="302" cy="272" rx="24" ry="${atk ? 16 : 22}" fill="#0a0f28" stroke="#5a6068" stroke-width="3"/>
+<circle cx="206" cy="264" r="6" fill="#fff" stroke="none"/>
+<circle cx="310" cy="264" r="6" fill="#fff" stroke="none"/>
+<!-- 鼻子嘴巴 -->
+<path d="M232 322 C232 310 268 310 268 322 C268 336 256 344 250 344 C244 344 232 336 232 322 Z" fill="${OUT}"/>
+<circle cx="244" cy="318" r="4" fill="#fff" stroke="none"/>
+${atk
+    ? `<path d="M222 356 Q250 400 278 356 Q250 368 222 356 Z" fill="#c2304a" stroke-width="5"/><path d="M238 372 Q250 392 262 372 Z" fill="#ff8aa0" stroke="none"/>`
+    : `<path d="M222 352 Q236 368 250 352 Q264 368 278 352" fill="none" stroke="#8a5a2a" stroke-width="6"/>`}
+${cheeks([[160, 336], [340, 336]], '#ff9a8a')}`;
 };
 
 // 4. 螺甲：背著鋼板殼的犰狳
@@ -437,22 +497,45 @@ ${m === 'attack'
     : `<path d="M310 500 C330 540 360 540 370 520 C350 510 336 500 324 486 Z" fill="${fin1}"/>`}`;
 };
 
-// 7. 雲雀：一團雲朵做成的小鳥
-C.puffwing = (m) => {
-  const cloud = '#f4f7ff', mint = '#7de3c3';
+// 7. 咬咬：照使用者提供的手繪作品做的白色生氣怪：大圓眼、咬緊的大牙、條紋肚子
+C.yaoyao = (m) => {
+  const body = '#f6f6fc', shade = '#dcdcf0', atk = m === 'attack';
   return `
-<path d="M136 470 C90 470 70 440 74 416 C96 428 112 430 124 424 C104 410 100 390 108 376 C130 390 148 406 156 430 Z" fill="${mint}"/>
-<path d="M226 300 C214 262 238 236 266 244 C252 250 248 262 254 272 C268 256 294 262 296 282 C282 278 272 284 270 298 Z" fill="${mint}"/>
-<path d="M214 560 L206 578 M226 560 L226 578 M290 560 L290 578 M302 560 L310 578" fill="none" stroke="#ffaa3a" stroke-width="8"/>
-${blobUnion([[250, 430, 112], [160, 440, 60], [340, 440, 60], [190, 360, 56], [310, 360, 56], [250, 330, 60], [196, 510, 50], [304, 510, 50]], cloud)}
-${m === 'attack'
-    ? `<path d="M330 450 C380 400 430 400 444 420 C420 440 386 460 346 470 Z" fill="${mint}"/>`
-    : `<path d="M330 470 C370 470 396 450 400 430 C376 430 352 440 334 452 Z" fill="${mint}"/>`}
-<path d="M170 470 C130 470 104 450 100 430 C124 430 148 440 166 452 Z" fill="${mint}"/>
-${eyes([[218, 392, 26], [298, 392, 26]], '#1f9c86', m, cloud)}
-${cheeks([[186, 432], [330, 432]], '#ffa3b8')}
-<path d="M246 418 L282 426 L252 440 Z" fill="#ffaa3a" stroke-width="5" stroke-linejoin="round"/>
-${m === 'attack' ? `<path d="M254 440 Q266 460 280 436" fill="#c2304a" stroke-width="4"/>` : ''}`;
+<!-- 身體 -->
+<path d="M250 318 C340 318 384 380 380 450 C376 530 320 576 250 576 C180 576 124 530 120 450 C116 380 160 318 250 318 Z" fill="${body}"/>
+<path d="M196 470 C204 444 316 444 324 470 C330 500 322 540 310 566 C276 576 226 576 202 566 C190 540 188 500 196 470 Z" fill="${body}"/>
+<g fill="none" stroke-width="3.5">
+<path d="M200 478 C230 470 290 470 320 478"/><path d="M196 496 C230 488 290 488 324 496"/><path d="M196 514 C230 506 292 506 324 514"/>
+<path d="M198 532 C232 524 290 524 322 532"/><path d="M202 550 C234 542 288 542 318 550"/>
+</g>
+<path d="M140 520 C150 540 160 556 176 566 M360 520 C350 540 340 556 324 566" fill="none" stroke-width="4"/>
+<!-- 小手 -->
+${atk
+    ? `<path d="M332 394 C356 380 384 380 400 392 C390 410 362 416 336 414" fill="${body}"/>`
+    : `<path d="M318 392 C312 412 314 428 322 438 C330 444 336 436 330 428 C326 418 328 404 334 396" fill="${body}" stroke-width="5"/>`}
+<path d="M196 404 C186 420 190 436 202 440 C210 442 212 432 206 428 C200 422 202 412 206 408" fill="${body}" stroke-width="5"/>
+<!-- 頭 -->
+<path d="M156 186 C142 240 144 300 164 332 C210 352 300 352 344 330 C366 290 368 230 352 176 Z" fill="${body}"/>
+<!-- 往前伸的鼻子 -->
+<path d="M350 210 C380 204 404 200 420 200 C446 200 450 246 422 248 C404 250 380 254 354 260 Z" fill="${body}"/>
+<!-- 嘴巴 -->
+${atk
+    ? `<path d="M172 236 Q262 222 352 234 C358 280 350 314 334 334 Q254 346 180 334 C166 304 164 268 172 236 Z" fill="#7a1a2a"/>
+<path d="M172 236 Q262 222 352 234 L350 260 L330 248 L312 264 L292 248 L272 264 L252 248 L232 264 L212 248 L192 264 L172 250 Z" fill="#fff" stroke-width="4"/>
+<path d="M182 334 L190 310 L208 326 L226 308 L246 326 L266 308 L286 326 L306 308 L324 326 L334 334 Q254 346 182 334 Z" fill="#fff" stroke-width="4"/>`
+    : `<path d="M172 236 Q262 222 352 234 C358 280 350 314 334 334 Q254 346 180 334 C166 304 164 268 172 236 Z" fill="#fff"/>
+<g fill="none" stroke-width="4"><path d="M206 232 L214 336"/><path d="M244 228 L262 340"/><path d="M286 228 L294 340"/><path d="M322 230 L320 336"/>
+<path d="M174 284 Q260 292 350 280"/></g>`}
+${atk ? `<path d="M124 236 L102 222 M120 262 L96 262 M124 288 L102 300" fill="none" stroke-width="6"/>` : ''}
+<!-- 生氣的大眼睛 -->
+<circle cx="196" cy="134" r="64" fill="${body}"/>
+<circle cx="312" cy="124" r="60" fill="${body}"/>
+<path d="M162 140 L238 ${atk ? 170 : 162} C238 192 214 204 196 200 C176 196 160 174 162 140 Z" fill="${OUT}" stroke="none"/>
+<path d="M346 128 L272 ${atk ? 160 : 152} C272 182 294 194 314 190 C334 186 348 162 346 128 Z" fill="${OUT}" stroke="none"/>
+<path d="M140 ${atk ? 92 : 100} L250 ${atk ? 150 : 140}" fill="none" stroke-width="5"/>
+<path d="M370 ${atk ? 80 : 88} L262 ${atk ? 140 : 130}" fill="none" stroke-width="5"/>
+<circle cx="210" cy="176" r="5" fill="#fff" stroke="none"/>
+<circle cx="296" cy="166" r="5" fill="#fff" stroke="none"/>`;
 };
 
 // 8. 燈魂：頭戴小燈籠、會飄的幽靈
@@ -475,11 +558,11 @@ ${mouth(254, 408, m)}`;
 };
 
 const ELEMENT = {
-  pupig: 'plunger', frostmochi: 'ice', voltmoth: 'thunder', boltshell: 'steel',
-  yuanzai: 'star', guabao: 'grass', puffwing: 'wind', lanternwisp: 'ghost',
+  pupig: 'plunger', seth: 'sand', kuromame: 'bone', boltshell: 'steel',
+  yuanzai: 'star', guabao: 'grass', yaoyao: 'chomp', lanternwisp: 'ghost',
   spotty: 'star', squeaky: 'cheese', fantail: 'water',
 };
-const FLOAT = { voltmoth: true, lanternwisp: true, fantail: true };
+const FLOAT = { lanternwisp: true, fantail: true };
 
 function svg(id, mode) {
   const inner = C[id](mode);

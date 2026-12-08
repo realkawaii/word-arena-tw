@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+<ellipse cx="250" cy="582" rx="140" ry="14" fill="#0a0f28" opacity="0.28"/>
+<g stroke="#0a0f28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g >
+<!-- 身體 -->
+<path d="M250 318 C340 318 384 380 380 450 C376 530 320 576 250 576 C180 576 124 530 120 450 C116 380 160 318 250 318 Z" fill="#f6f6fc"/>
+<path d="M196 470 C204 444 316 444 324 470 C330 500 322 540 310 566 C276 576 226 576 202 566 C190 540 188 500 196 470 Z" fill="#f6f6fc"/>
+<g fill="none" stroke-width="3.5">
+<path d="M200 478 C230 470 290 470 320 478"/><path d="M196 496 C230 488 290 488 324 496"/><path d="M196 514 C230 506 292 506 324 514"/>
+<path d="M198 532 C232 524 290 524 322 532"/><path d="M202 550 C234 542 288 542 318 550"/>
+</g>
+<path d="M140 520 C150 540 160 556 176 566 M360 520 C350 540 340 556 324 566" fill="none" stroke-width="4"/>
+<!-- 小手 -->
+<path d="M318 392 C312 412 314 428 322 438 C330 444 336 436 330 428 C326 418 328 404 334 396" fill="#f6f6fc" stroke-width="5"/>
+<path d="M196 404 C186 420 190 436 202 440 C210 442 212 432 206 428 C200 422 202 412 206 408" fill="#f6f6fc" stroke-width="5"/>
+<!-- 頭 -->
+<path d="M156 186 C142 240 144 300 164 332 C210 352 300 352 344 330 C366 290 368 230 352 176 Z" fill="#f6f6fc"/>
+<!-- 往前伸的鼻子 -->
+<path d="M350 210 C380 204 404 200 420 200 C446 200 450 246 422 248 C404 250 380 254 354 260 Z" fill="#f6f6fc"/>
+<!-- 嘴巴 -->
+<path d="M172 236 Q262 222 352 234 C358 280 350 314 334 334 Q254 346 180 334 C166 304 164 268 172 236 Z" fill="#fff"/>
+<g fill="none" stroke-width="4"><path d="M206 232 L214 336"/><path d="M244 228 L262 340"/><path d="M286 228 L294 340"/><path d="M322 230 L320 336"/>
+<path d="M174 284 Q260 292 350 280"/></g>
+
+<!-- 生氣的大眼睛 -->
+<circle cx="196" cy="134" r="64" fill="#f6f6fc"/>
+<circle cx="312" cy="124" r="60" fill="#f6f6fc"/>
+<path d="M162 140 L238 162 C238 192 214 204 196 200 C176 196 160 174 162 140 Z" fill="#0a0f28" stroke="none"/>
+<path d="M346 128 L272 152 C272 182 294 194 314 190 C334 186 348 162 346 128 Z" fill="#0a0f28" stroke="none"/>
+<path d="M140 100 L250 140" fill="none" stroke-width="5"/>
+<path d="M370 88 L262 130" fill="none" stroke-width="5"/>
+<circle cx="210" cy="176" r="5" fill="#fff" stroke="none"/>
+<circle cx="296" cy="166" r="5" fill="#fff" stroke="none"/></g>
+
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+<ellipse cx="250" cy="582" rx="140" ry="14" fill="#0a0f28" opacity="0.28"/>
+<g stroke="#0a0f28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g >
+<!-- 權杖（握在前手） -->
+<g>
+<path d="M392 132 L392 572" stroke="#0a0f28" stroke-width="16"/>
+<path d="M392 132 L392 572" stroke="#2a3a7a" stroke-width="8"/>
+<path d="M392 140 L374 122 L382 112" fill="none" stroke="#0a0f28" stroke-width="14"/>
+<path d="M392 140 L374 122 L382 112" fill="none" stroke="#2a3a7a" stroke-width="6"/>
+<path d="M392 568 L380 586 M392 568 L404 586" fill="none" stroke-width="8"/>
+</g>
+<!-- 腳 -->
+<rect x="206" y="486" width="34" height="74" rx="10" fill="#9a6438"/>
+<rect x="264" y="486" width="34" height="74" rx="10" fill="#9a6438"/>
+<rect x="206" y="530" width="34" height="12" fill="#4aa8e8" stroke-width="4"/>
+<rect x="264" y="530" width="34" height="12" fill="#4aa8e8" stroke-width="4"/>
+<ellipse cx="226" cy="564" rx="30" ry="14" fill="#9a6438"/>
+<ellipse cx="286" cy="564" rx="30" ry="14" fill="#9a6438"/>
+<!-- 後手 -->
+<path d="M196 330 C176 360 170 400 176 436 L198 436 C198 404 204 372 214 348 Z" fill="#9a6438"/>
+<rect x="176" y="380" width="26" height="12" fill="#4aa8e8" stroke-width="4" transform="rotate(4 189 386)"/>
+<circle cx="186" cy="444" r="16" fill="#9a6438"/>
+<!-- 身體 -->
+<path d="M200 318 L304 318 L296 426 L208 426 Z" fill="#9a6438"/>
+<path d="M206 420 L298 420 L300 432 L204 432 Z" fill="#3a2a1a" stroke-width="4"/>
+<!-- 短裙 -->
+<path d="M200 430 L304 430 L322 500 L184 500 Z" fill="#ffffff"/>
+<path d="M244 430 L304 430 L322 500 C290 506 266 494 256 470 Z" fill="#ffd23f"/>
+<!-- 假髮（垂在後面） -->
+<path d="M180 196 C168 240 168 290 186 318 L230 318 L230 220 Z" fill="#22306a"/>
+<!-- 領圈 -->
+<path d="M184 314 Q252 362 320 314 L312 300 Q252 340 192 300 Z" fill="#ffd23f"/>
+<path d="M192 300 Q252 340 312 300 L304 288 Q252 322 200 288 Z" fill="#4aa8e8"/>
+<path d="M200 288 Q252 322 304 288 L296 278 Q252 306 208 278 Z" fill="#ffffff"/>
+<!-- 前手（握權杖） -->
+<path d="M300 330 C328 350 352 372 372 392 L358 408 C338 390 314 372 292 356 Z" fill="#9a6438"/><rect x="318" y="352" width="26" height="12" fill="#4aa8e8" stroke-width="4" transform="rotate(40 331 358)"/><circle cx="380" cy="400" r="18" fill="#9a6438"/>
+<!-- 耳朵：方頂直立 -->
+<path d="M212 150 L204 56 L232 52 L238 146 Z" fill="#1e1f2e"/>
+<path d="M256 140 L268 48 L296 54 L282 146 Z" fill="#1e1f2e"/>
+<!-- 頭與彎彎的長嘴 -->
+<path d="M180 214 C176 158 214 132 256 136 C290 140 304 160 312 176 C348 184 392 196 420 222 C426 230 420 238 410 236 C380 230 340 226 312 234 C300 262 268 280 236 280 C200 280 182 252 180 214 Z" fill="#1e1f2e"/>
+
+<!-- 眼睛（埃及眼線） -->
+<path d="M240 196 C254 182 280 182 294 196 C280 208 254 208 240 196 Z" fill="#fff" stroke="#fff" stroke-width="2"/>
+<circle cx="268" cy="196" r="8" fill="#0a0f28" stroke="none"/>
+<path d="M232 196 L298 192" fill="none" stroke="#ffd23f" stroke-width="3"/>
+
+<!-- 額頭的條紋頭巾 -->
+<path d="M196 168 C220 150 260 146 292 158" fill="none" stroke="#4aa8e8" stroke-width="7"/></g>
+
+</g>
+</svg>
