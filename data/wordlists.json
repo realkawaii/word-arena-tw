@@ -1,7 +1,7 @@
 {
  "app": "word-arena",
  "version": 1,
- "updatedAt": 1796764996937,
+ "updatedAt": 1796765006185,
  "lists": [
   {
    "id": "list-mx8u9ks6f8kx1",
@@ -128,132 +128,6 @@
    ],
    "createdAt": 1796380081415,
    "updatedAt": 1796380081415
-  },
-  {
-   "id": "list-mx8ubhx44r6i6",
-   "name": "123",
-   "grade": "其他",
-   "unit": "",
-   "words": [
-    {
-     "en": "handsome",
-     "zh": "英俊的"
-    },
-    {
-     "en": "new",
-     "zh": "新的"
-    },
-    {
-     "en": "classmate",
-     "zh": "同學"
-    },
-    {
-     "en": "young",
-     "zh": "年輕的"
-    },
-    {
-     "en": "woman",
-     "zh": "女人（複數為women）"
-    },
-    {
-     "en": "very",
-     "zh": "非常"
-    },
-    {
-     "en": "beautiful",
-     "zh": "美麗的"
-    },
-    {
-     "en": "too",
-     "zh": "也"
-    },
-    {
-     "en": "Nice to meet you.",
-     "zh": "很高興認識你。"
-    },
-    {
-     "en": "cousin",
-     "zh": "堂表兄弟姐妹"
-    },
-    {
-     "en": "really",
-     "zh": "真地"
-    },
-    {
-     "en": "year(s) old",
-     "zh": "…歲"
-    },
-    {
-     "en": "I see.",
-     "zh": "我知道了。"
-    },
-    {
-     "en": "singer",
-     "zh": "歌手"
-    },
-    {
-     "en": "office worker",
-     "zh": "上班族"
-    },
-    {
-     "en": "housewife",
-     "zh": "家庭主婦"
-    },
-    {
-     "en": "police officer",
-     "zh": "警察"
-    },
-    {
-     "en": "writer",
-     "zh": "作家"
-    },
-    {
-     "en": "uncle",
-     "zh": "叔伯；舅舅"
-    },
-    {
-     "en": "aunt",
-     "zh": "阿姨；姑姑"
-    },
-    {
-     "en": "wife",
-     "zh": "妻子"
-    },
-    {
-     "en": "daughter",
-     "zh": "女兒"
-    },
-    {
-     "en": "husband",
-     "zh": "丈夫"
-    },
-    {
-     "en": "son",
-     "zh": "兒子"
-    },
-    {
-     "en": "dear",
-     "zh": "親愛的"
-    },
-    {
-     "en": "family",
-     "zh": "家庭；家人"
-    },
-    {
-     "en": "elementary school",
-     "zh": "國小"
-    },
-    {
-     "en": "junior high school",
-     "zh": "國中"
-    },
-    {
-     "en": "baby",
-     "zh": "嬰兒；年幼的"
-    }
-   ],
-   "createdAt": 1796380100651,
-   "updatedAt": 1796380100651
   },
   {
    "id": "list-mxadshzx645m4",
@@ -576,6 +450,7 @@
  ],
  "deleted": {
   "list-mxduy3i47fjgt": 1796683551457,
-  "list-mxduzbx717c5c": 1796764995671
+  "list-mxduzbx717c5c": 1796764995671,
+  "list-mx8ubhx44r6i6": 1796765004937
  }
 }
