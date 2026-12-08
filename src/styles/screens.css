@@ -392,13 +392,13 @@
   overflow: hidden;
   margin: 0 auto;
 }
-/* 角色畫在 500×600 的畫布下半部，只取中間那一塊 */
+/* 角色畫在 500×600 的畫布上：整隻縮小放進框裡，不截掉任何部分（只略過畫布最左邊和最上面的空白） */
 .sc-char-bust img {
   position: absolute;
-  left: -14px;
-  top: -44px;
-  width: 92px;
-  height: 110px;
+  left: -3px;
+  top: 3px;
+  width: 64px;
+  height: 77px;
 }
 .sc-char-label {
   margin-top: 2px;
