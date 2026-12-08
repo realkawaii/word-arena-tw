@@ -1,7 +1,7 @@
 {
  "app": "word-arena",
  "version": 1,
- "updatedAt": 1796683566069,
+ "updatedAt": 1796764985988,
  "lists": [
   {
    "id": "list-mx8u9ks6f8kx1",
@@ -572,6 +572,116 @@
    ],
    "createdAt": 1796683564825,
    "updatedAt": 1796683564826
+  },
+  {
+   "id": "list-mxf7gzeageuk3",
+   "name": "526-550",
+   "grade": "其他",
+   "unit": "",
+   "words": [
+    {
+     "en": "life",
+     "zh": "生活"
+    },
+    {
+     "en": "wife",
+     "zh": "妻子"
+    },
+    {
+     "en": "bike",
+     "zh": "腳踏車"
+    },
+    {
+     "en": "hike",
+     "zh": "遠足 健行"
+    },
+    {
+     "en": "like",
+     "zh": "和...一樣"
+    },
+    {
+     "en": "kite",
+     "zh": "風箏"
+    },
+    {
+     "en": "bite",
+     "zh": "咬 叮"
+    },
+    {
+     "en": "pipe",
+     "zh": "管子"
+    },
+    {
+     "en": "fire",
+     "zh": "火"
+    },
+    {
+     "en": "five",
+     "zh": "五"
+    },
+    {
+     "en": "wise",
+     "zh": "有智慧的"
+    },
+    {
+     "en": "rise",
+     "zh": "(太陽)升起"
+    },
+    {
+     "en": "size",
+     "zh": "尺寸 大小"
+    },
+    {
+     "en": "fine",
+     "zh": "健康的 良好的"
+    },
+    {
+     "en": "time",
+     "zh": "時間"
+    },
+    {
+     "en": "line",
+     "zh": "線"
+    },
+    {
+     "en": "nine",
+     "zh": "九"
+    },
+    {
+     "en": "mine",
+     "zh": "我的東西"
+    },
+    {
+     "en": "mile",
+     "zh": "英哩"
+    },
+    {
+     "en": "kind",
+     "zh": "親切的 友善的"
+    },
+    {
+     "en": "sign",
+     "zh": "簽名"
+    },
+    {
+     "en": "lion",
+     "zh": "獅子"
+    },
+    {
+     "en": "live",
+     "zh": "現場的 直播的"
+    },
+    {
+     "en": "tidy",
+     "zh": "整齊的"
+    },
+    {
+     "en": "buy",
+     "zh": "購買"
+    }
+   ],
+   "createdAt": 1796764984604,
+   "updatedAt": 1796764984604
   }
  ],
  "deleted": {
