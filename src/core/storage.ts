@@ -89,7 +89,7 @@ function defaultSettings(): Settings {
       questionLimit: DEFAULT_CONFIG.questionLimit,
     },
     lastListId: null,
-    chars: { p1: 'pupig', p2: 'bubblefin' },
+    chars: { p1: 'pupig', p2: 'yuanzai' },
     names: { p1: '', p2: '' },
     muted: false,
     bgm: true,
@@ -233,7 +233,7 @@ export function loadSettings(): Settings {
     }
     if (p.chars && typeof p.chars === 'object') {
       d.chars.p1 = isCharId(p.chars.p1) ? p.chars.p1 : 'pupig';
-      d.chars.p2 = isCharId(p.chars.p2) ? p.chars.p2 : 'bubblefin';
+      d.chars.p2 = isCharId(p.chars.p2) ? p.chars.p2 : 'yuanzai';
     }
     if (p.config && typeof p.config === 'object') {
       const c = p.config;

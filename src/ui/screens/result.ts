@@ -14,7 +14,7 @@ const DEMO: ResultParams = {
       { en: 'sometimes', zh: '有時' },
     ],
     config: { ...DEFAULT_CONFIG },
-    chars: { p1: 'pupig', p2: 'bubblefin' },
+    chars: { p1: 'pupig', p2: 'yuanzai' },
     names: { p1: '小明', p2: '小紅' },
   },
   summary: {

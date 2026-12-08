@@ -193,7 +193,7 @@ export interface IBattleEngine {
 
 export const CHARACTER_ID_LIST = [
   'pupig',
-  'bubblefin',
+  'yuanzai',
   'guabao',
   'voltmoth',
   'frostmochi',

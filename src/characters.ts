@@ -4,8 +4,8 @@ import { CHARACTER_ID_LIST, type CharacterId } from './core/types';
 
 import pupigIdle from './assets/chars/pupig-idle.svg';
 import pupigAttack from './assets/chars/pupig-attack.svg';
-import bubblefinIdle from './assets/chars/bubblefin-idle.svg';
-import bubblefinAttack from './assets/chars/bubblefin-attack.svg';
+import yuanzaiIdle from './assets/chars/yuanzai-idle.svg';
+import yuanzaiAttack from './assets/chars/yuanzai-attack.svg';
 import guabaoIdle from './assets/chars/guabao-idle.svg';
 import guabaoAttack from './assets/chars/guabao-attack.svg';
 import spottyIdle from './assets/chars/spotty-idle.svg';
@@ -57,19 +57,19 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     idle: pupigIdle,
     attack: pupigAttack,
   },
-  bubblefin: {
-    id: 'bubblefin',
-    nameZh: '泡鰭',
-    nameEn: 'BUBBLEFIN',
-    title: 'TIDE SPLASHER',
-    color: '#2f8fff',
-    glow: '#9fd8ff',
-    element: 'water',
-    superZh: '巨浪泡泡',
-    superEn: 'TIDAL BUBBLE',
-    superLine: '鼻尖一頂 · 大浪捲全場',
-    idle: bubblefinIdle,
-    attack: bubblefinAttack,
+  yuanzai: {
+    id: 'yuanzai',
+    nameZh: '圓仔',
+    nameEn: 'YUANZAI',
+    title: 'STAR BUMPER',
+    color: '#3b82f6',
+    glow: '#ffe39a',
+    element: 'star',
+    superZh: '星之頭槌',
+    superEn: 'STAR HEADBUTT',
+    superLine: '頭一低 · 帶著星星衝過去',
+    idle: yuanzaiIdle,
+    attack: yuanzaiAttack,
   },
   guabao: {
     id: 'guabao',
@@ -163,8 +163,8 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#ffb020',
     glow: '#ffe39a',
     element: 'star',
-    superZh: '星星頭錘',
-    superEn: 'STAR HEADBUTT',
+    superZh: '星光甩脖',
+    superEn: 'STAR SWING',
     superLine: '脖子一甩 · 星星滿天飛',
     idle: spottyIdle,
     attack: spottyAttack,

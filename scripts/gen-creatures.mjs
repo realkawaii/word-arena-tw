@@ -258,24 +258,70 @@ ${mouth(384, 486, m)}
 </g></g>`;
 };
 
-// 5. 泡鰭：鼻尖頂著泡泡的海豹小怪
-C.bubblefin = (m) => {
-  const body = '#3aa0ff', belly = '#bfe9ff';
+// 5. 圓仔：圓滾滾的平頭男孩，穿藍色星星 T 恤、橘色球鞋（原創造型）
+C.yuanzai = (m) => {
+  const skin = '#f7c6a0', skinDark = '#e8a47c', hair = '#2b1d18', shirt = '#3b82f6';
+  const cx = 250, cy = 345, R = 168;
+  // 刺刺的平頭：上緣沿著圓弧做鋸齒，瀏海也是一排小尖角
+  const top = [];
+  for (let i = 0; i <= 64; i++) {
+    const a = (198 + (144 * i) / 64) * Math.PI / 180;
+    const r = i % 2 ? 180 : 172;
+    top.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  const [rx, ry] = top[top.length - 1];
+  const [lx, ly] = top[0];
+  const fringe = [];
+  for (let i = 1; i < 44; i++) {
+    const t = i / 44;
+    const x = (1 - t) * (1 - t) * rx + 2 * t * (1 - t) * cx + t * t * lx;
+    const y = (1 - t) * (1 - t) * ry + 2 * t * (1 - t) * 196 + t * t * ly;
+    fringe.push([x, y + (i % 2 ? 6 : 0)]);
+  }
+  const hairPath = 'M' + top.concat(fringe).map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ' Z';
+  const atk = m === 'attack';
+  const clip = 'yz-clip-' + m;
   return `
-<path d="M150 540 C110 560 80 540 70 510 C100 520 120 510 130 490 Z" fill="${body}"/>
-<path d="M250 250 C210 270 214 300 230 304 C236 286 250 276 268 280 C262 264 258 256 250 250 Z" fill="#7fc8ff"/>
-<path d="M250 290 C352 290 396 380 392 460 C388 530 340 566 250 566 C164 566 112 530 108 460 C104 380 150 290 250 290 Z" fill="${body}"/>
-<ellipse cx="262" cy="476" rx="84" ry="76" fill="${belly}" stroke="none"/>
-<path d="M200 520 C220 530 300 530 320 520 M210 490 C240 498 290 498 316 490" fill="none" stroke="#8fd0f7" stroke-width="5"/>
-${m === 'attack'
-    ? `<path d="M360 440 C400 420 440 430 446 450 C420 462 390 466 366 466 Z" fill="${body}"/>`
-    : `<path d="M370 460 C400 480 410 510 396 520 C376 512 362 494 356 474 Z" fill="${body}"/>`}
-<path d="M130 460 C100 480 90 510 104 520 C124 512 138 494 144 474 Z" fill="${body}"/>
-${m === 'attack' ? '' : `<circle cx="330" cy="268" r="26" fill="${belly}" opacity="0.85"/><circle cx="322" cy="260" r="7" fill="#fff" stroke="none"/>`}
-${eyes([[222, 398, 28], [304, 398, 28]], '#1b5fd6', m, body)}
-${cheeks([[192, 438], [338, 438]], '#ff8ab0')}
-<ellipse cx="266" cy="426" rx="10" ry="7" fill="${OUT}"/>
-${mouth(266, 444, m)}`;
+<defs><clipPath id="${clip}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>
+<!-- 球鞋 -->
+<ellipse cx="176" cy="548" rx="66" ry="30" fill="#ff8a3a"/>
+<ellipse cx="324" cy="548" rx="66" ry="30" fill="#ff8a3a"/>
+<path d="M118 556 C150 574 204 574 236 560 M266 560 C298 574 352 574 384 556" fill="none" stroke="#fff" stroke-width="7"/>
+<!-- 手 -->
+${atk
+    ? `<ellipse cx="88" cy="430" rx="28" ry="24" fill="${skin}"/><ellipse cx="420" cy="372" rx="30" ry="26" fill="${skin}"/>`
+    : `<ellipse cx="86" cy="420" rx="28" ry="24" fill="${skin}"/><ellipse cx="414" cy="420" rx="28" ry="24" fill="${skin}"/>`}
+<!-- 圓圓的身體＝頭 -->
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="${skin}"/>
+<g clip-path="url(#${clip})" stroke="none">
+<ellipse cx="250" cy="300" rx="150" ry="150" fill="#ffd9bb" opacity="0.55"/>
+<path d="M60 444 Q250 486 440 444 L440 540 L60 540 Z" fill="${shirt}"/>
+<path d="M60 444 Q250 486 440 444" fill="none" stroke="#1e4fa8" stroke-width="8"/>
+<path d="M250 466 L258 484 L278 486 L263 498 L268 518 L250 507 L232 518 L237 498 L222 486 L242 484 Z" fill="#ffd23f" stroke="${OUT}" stroke-width="3"/>
+</g>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="none"/>
+<!-- 頭髮 -->
+<path d="${hairPath}" fill="${hair}" stroke-width="5"/>
+<path d="M190 214 L200 196 M240 206 L246 188 M292 210 L300 194" fill="none" stroke="#5a4038" stroke-width="4"/>
+<!-- 眉毛 -->
+${atk
+    ? `<path d="M168 272 C190 270 214 278 230 290" fill="none" stroke="${hair}" stroke-width="11"/><path d="M332 272 C310 270 286 278 270 290" fill="none" stroke="${hair}" stroke-width="11"/>`
+    : `<path d="M168 280 C186 268 212 268 230 276" fill="none" stroke="${hair}" stroke-width="10"/><path d="M332 280 C314 268 288 268 270 276" fill="none" stroke="${hair}" stroke-width="10"/>`}
+<!-- 眼睛 -->
+<path d="M176 ${atk ? 314 : 312} C188 ${atk ? 302 : 296} 214 ${atk ? 302 : 296} 228 ${atk ? 312 : 310} C214 ${atk ? 320 : 322} 188 ${atk ? 322 : 324} 176 ${atk ? 314 : 312} Z" fill="#fff" stroke-width="4"/>
+<path d="M324 ${atk ? 314 : 312} C312 ${atk ? 302 : 296} 286 ${atk ? 302 : 296} 272 ${atk ? 312 : 310} C286 ${atk ? 320 : 322} 312 ${atk ? 322 : 324} 324 ${atk ? 314 : 312} Z" fill="#fff" stroke-width="4"/>
+<circle cx="${atk ? 208 : 204}" cy="310" r="${atk ? 8 : 10}" fill="#3a2418" stroke="none"/>
+<circle cx="${atk ? 300 : 296}" cy="310" r="${atk ? 8 : 10}" fill="#3a2418" stroke="none"/>
+<circle cx="${atk ? 211 : 207}" cy="306" r="3" fill="#fff" stroke="none"/>
+<circle cx="${atk ? 303 : 299}" cy="306" r="3" fill="#fff" stroke="none"/>
+<!-- 鼻子 -->
+<path d="M234 366 C226 356 236 342 250 342 C264 342 274 356 266 366 C260 372 240 372 234 366 Z" fill="${skinDark}" stroke-width="4"/>
+<circle cx="245" cy="350" r="4" fill="#fff" opacity="0.8" stroke="none"/>
+${cheeks([[164, 360], [336, 360]], '#ff9a8a')}
+<!-- 嘴巴 -->
+${atk
+    ? `<path d="M192 394 Q250 452 308 394 Q250 410 192 394 Z" fill="#c2304a" stroke-width="5"/><path d="M204 400 Q250 412 296 400 L292 410 Q250 420 208 410 Z" fill="#fff" stroke="none"/>`
+    : `<path d="M186 392 Q250 440 314 392" fill="none" stroke-width="6"/><path d="M180 384 Q186 392 190 400 M320 384 Q314 392 310 400" fill="none" stroke-width="4"/><path d="M224 418 Q250 426 276 418" fill="none" stroke="#d98a7a" stroke-width="4"/>`}`;
 };
 
 // 6. 呱寶：圓滾滾的青蛙，眼睛長在頭頂，深綠色粗框（手繪壁畫風）
@@ -430,7 +476,7 @@ ${mouth(254, 408, m)}`;
 
 const ELEMENT = {
   pupig: 'plunger', frostmochi: 'ice', voltmoth: 'thunder', boltshell: 'steel',
-  bubblefin: 'water', guabao: 'grass', puffwing: 'wind', lanternwisp: 'ghost',
+  yuanzai: 'star', guabao: 'grass', puffwing: 'wind', lanternwisp: 'ghost',
   spotty: 'star', squeaky: 'cheese', fantail: 'water',
 };
 const FLOAT = { voltmoth: true, lanternwisp: true, fantail: true };
