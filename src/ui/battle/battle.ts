@@ -30,7 +30,7 @@ function getDemoParams(): BattleParams {
   return {
     listId: list ? list.id : 'demo', listName: list ? list.name : '課堂熱身',
     words: list && list.words.length >= 4 ? list.words : DEMO_WORDS,
-    config: copyConfig(DEFAULT_CONFIG), chars: { p1: 'torchbun', p2: 'bubblefin' }, names: { p1: '', p2: '' },
+    config: copyConfig(DEFAULT_CONFIG), chars: { p1: 'pupig', p2: 'bubblefin' }, names: { p1: '', p2: '' },
   };
 }
 function modeText(config: BattleConfig, words?: WordEntry[]): string { if (words && isMathList({ words })) return '數學'; return config.mode === 'zh2en' ? '中 → 英' : config.mode === 'mixed' ? '混合題型' : '英 → 中'; }

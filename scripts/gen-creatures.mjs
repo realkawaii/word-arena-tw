@@ -51,6 +51,11 @@ function blobUnion(circles, fill) {
 
 // ---------- 出招特效（畫在右側，角色面向右） ----------
 const FX = {
+  plunger: () => `
+<g stroke="${OUT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M420 300 L456 290 M424 270 L452 256" fill="none" stroke="#fff" stroke-width="6"/>
+<circle cx="470" cy="430" r="10" fill="#e8f6ff"/><circle cx="444" cy="456" r="7" fill="#e8f6ff"/><circle cx="488" cy="470" r="6" fill="#e8f6ff"/>
+</g>`,
   star: () => `
 <g stroke="${OUT}" stroke-width="5" stroke-linejoin="round">
 <path d="M452 330 L466 366 L504 368 L474 392 L486 430 L452 408 L418 430 L430 392 L400 368 L438 366 Z" fill="#ffd23f"/>
@@ -123,33 +128,60 @@ const FX = {
 // ---------- 八隻角色 ----------
 const C = {};
 
-// 1. 燭兔：耳朵尖端是火苗的圓滾滾兔子
-C.torchbun = (m) => {
-  const body = '#ff7a45', cream = '#ffe2b8';
+// 1. 噗噗豬：照使用者提供的手繪作品做的角色——坐在馬桶上、拿著馬桶吸把的豬
+//    橘色大頭、粉紅耳朵、一眼瞇著一眼瞪大、粉紅睡衣
+C.pupig = (m) => {
+  const head = '#f28a26', snout = '#e0701a', pj = '#de4f8e', pjDark = '#b8336e', ear = '#f07ab0', earIn = '#ffc0dc';
+  const plunger = m === 'attack'
+    ? `<g transform="rotate(-38 372 430)"><rect x="372" y="424" width="96" height="12" rx="5" fill="#c98a4a"/>
+<path d="M466 404 C500 404 512 418 512 430 C512 442 500 456 466 456 Z" fill="#d9364a"/><path d="M466 404 L466 456" stroke-width="7"/></g>`
+    : `<rect x="356" y="456" width="88" height="12" rx="5" fill="#c98a4a"/>
+<path d="M440 432 C474 432 486 448 486 462 C486 476 474 492 440 492 Z" fill="#d9364a"/><path d="M440 432 L440 492" stroke-width="7"/>`;
   return `
-<g id="ears">
-<path d="M200 330 C170 260 168 190 196 160 C222 176 236 250 236 320 Z" fill="${body}"/>
-<path d="M206 300 C192 250 192 208 204 186 C218 210 222 260 222 300 Z" fill="#ffc2a6" stroke="none"/>
-<path d="M280 318 C286 250 306 180 342 164 C358 200 336 270 312 330 Z" fill="${body}"/>
-<path d="M292 300 C300 250 314 210 332 192 C338 222 322 268 306 304 Z" fill="#ffc2a6" stroke="none"/>
-<path d="M196 160 C184 136 194 112 186 92 C208 104 222 124 214 150 C226 140 226 128 224 120 C238 140 230 164 212 172 Z" fill="#ffb03a"/>
-<path d="M342 164 C346 138 364 122 362 100 C380 118 388 140 374 162 C388 156 390 146 392 138 C402 160 386 180 360 182 Z" fill="#ffb03a"/>
-<path d="M202 160 C198 144 204 132 202 120 C214 132 216 146 208 160 Z" fill="#fff3a8" stroke="none"/>
-<path d="M352 166 C356 150 366 140 366 128 C376 142 376 156 362 168 Z" fill="#fff3a8" stroke="none"/>
-</g>
-<path d="M120 500 C88 486 82 450 100 428 C104 450 116 456 124 452 C116 430 128 410 146 402 C142 428 156 444 168 452 Z" fill="#ffb03a"/>
-<ellipse cx="200" cy="562" rx="44" ry="20" fill="${cream}"/>
-<ellipse cx="310" cy="562" rx="44" ry="20" fill="${cream}"/>
-<path d="M250 300 C350 300 392 380 388 450 C384 520 330 560 250 560 C170 560 116 520 112 450 C108 380 150 300 250 300 Z" fill="${body}"/>
-<ellipse cx="262" cy="478" rx="78" ry="66" fill="${cream}" stroke="none"/>
-<path d="M240 304 C246 322 262 322 268 304" fill="#ffb03a" stroke-width="4"/>
+<!-- 馬桶 -->
+<path d="M116 468 C118 520 160 548 196 552 L182 584 L318 584 L304 552 C340 548 382 520 384 468 Z" fill="#f4f6ff"/>
+<path d="M150 500 C176 528 324 528 350 500" fill="none" stroke="#c9d0ea" stroke-width="5"/>
+<ellipse cx="250" cy="468" rx="140" ry="26" fill="#ffffff"/>
+<!-- 身體（粉紅睡衣） -->
+<path d="M250 300 C336 300 362 372 358 418 C354 458 318 478 250 478 C182 478 146 458 142 418 C138 372 164 300 250 300 Z" fill="${pj}"/>
+<path d="M190 330 C182 370 184 420 198 452 M300 324 C312 360 314 404 306 440" fill="none" stroke="#f487b6" stroke-width="7" opacity="0.7"/>
+<circle cx="258" cy="372" r="7" fill="${pjDark}" stroke-width="4"/>
+<circle cx="262" cy="420" r="7" fill="${pjDark}" stroke-width="4"/>
+<!-- 腳：豬蹄 -->
+<path d="M196 460 L232 460 L234 538 L194 538 Z" fill="${pj}"/>
+<path d="M194 538 L234 538 L230 560 L216 548 L212 562 L196 560 Z" fill="#ffe0ec"/>
+<path d="M266 460 L304 460 L306 538 L266 538 Z" fill="${pj}"/>
+<path d="M266 538 L306 538 L302 560 L288 548 L284 562 L268 560 Z" fill="#ffe0ec"/>
+<!-- 左手 -->
+<path d="M156 360 C126 392 122 432 146 450 C160 460 176 452 178 438 C164 424 168 398 182 378 Z" fill="${pj}"/>
+<path d="M146 450 L136 466 L152 460 L158 470 L168 452 Z" fill="#ffe0ec"/>
+<!-- 右手 + 馬桶吸把 -->
+${plunger}
 ${m === 'attack'
-    ? `<ellipse cx="372" cy="452" rx="30" ry="24" fill="${body}"/><ellipse cx="128" cy="462" rx="22" ry="30" fill="${body}"/>`
-    : `<ellipse cx="350" cy="478" rx="20" ry="28" fill="${body}"/><ellipse cx="152" cy="478" rx="20" ry="28" fill="${body}"/>`}
-${eyes([[226, 400, 28], [306, 400, 28]], '#ff8a1c', m, body)}
-${cheeks([[196, 440], [340, 440]], '#ff3d5a')}
-<path d="M262 424 L272 424 L267 431 Z" fill="${OUT}" stroke-width="3"/>
-${mouth(267, 440, m)}`;
+    ? `<path d="M332 352 C362 360 380 388 382 420 L360 432 C350 408 334 392 318 384 Z" fill="${pj}"/><ellipse cx="374" cy="428" rx="18" ry="16" fill="#ffe0ec"/>`
+    : `<path d="M330 362 C356 392 362 430 360 456 L340 466 C334 440 326 412 312 392 Z" fill="${pj}"/><ellipse cx="354" cy="462" rx="18" ry="16" fill="#ffe0ec"/>`}
+<!-- 耳朵 -->
+<path d="M150 186 C128 150 118 112 122 86 C156 94 196 118 214 148 Z" fill="${ear}"/>
+<path d="M156 168 C144 146 138 124 140 108 C160 116 182 132 194 150 Z" fill="${earIn}" stroke="none"/>
+<path d="M350 186 C372 150 382 112 378 86 C344 94 304 118 286 148 Z" fill="${ear}"/>
+<path d="M344 168 C356 146 362 124 360 108 C340 116 318 132 306 150 Z" fill="${earIn}" stroke="none"/>
+<!-- 頭 -->
+<path d="M250 112 C344 112 372 176 368 236 C364 300 318 336 250 336 C182 336 136 300 132 236 C128 176 156 112 250 112 Z" fill="${head}"/>
+<path d="M166 160 C176 140 196 128 214 124" fill="none" stroke="#ffb46a" stroke-width="8" opacity="0.8"/>
+<!-- 瞇瞇眼（左） -->
+<path d="M172 ${m === 'attack' ? 172 : 180} L230 ${m === 'attack' ? 196 : 194}" fill="none" stroke-width="7"/>
+<path d="M176 214 C190 200 220 200 234 212 C220 224 190 226 176 214 Z" fill="#fff" stroke-width="5"/>
+<circle cx="212" cy="213" r="6" fill="${OUT}" stroke="none"/>
+<!-- 瞪大的眼（右） -->
+<path d="M248 176 L256 196 M262 172 L266 192" fill="none" stroke-width="4"/>
+<circle cx="306" cy="208" r="${m === 'attack' ? 34 : 32}" fill="#fff" stroke-width="5"/>
+<circle cx="${m === 'attack' ? 302 : 300}" cy="210" r="${m === 'attack' ? 5 : 6}" fill="${OUT}" stroke="none"/>
+<!-- 鼻子 -->
+<ellipse cx="256" cy="262" rx="42" ry="27" fill="${snout}"/>
+<ellipse cx="240" cy="262" rx="8" ry="11" fill="${OUT}" stroke="none"/>
+<ellipse cx="272" cy="262" rx="8" ry="11" fill="${OUT}" stroke="none"/>
+${m === 'attack' ? mouth(256, 304, m) : `<path d="M236 306 C248 316 266 314 280 300" fill="none" stroke-width="5"/>`}
+<path d="M168 300 C180 316 196 322 210 324 M332 300 C320 316 306 322 292 324" fill="none" stroke="#c96a1a" stroke-width="4" opacity="0.6"/>`;
 };
 
 // 2. 霜糰：頭頂長冰晶的麻糬
@@ -397,7 +429,7 @@ ${mouth(254, 408, m)}`;
 };
 
 const ELEMENT = {
-  torchbun: 'fire', frostmochi: 'ice', voltmoth: 'thunder', boltshell: 'steel',
+  pupig: 'plunger', frostmochi: 'ice', voltmoth: 'thunder', boltshell: 'steel',
   bubblefin: 'water', guabao: 'grass', puffwing: 'wind', lanternwisp: 'ghost',
   spotty: 'star', squeaky: 'cheese', fantail: 'water',
 };

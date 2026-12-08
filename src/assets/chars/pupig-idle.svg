@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+<ellipse cx="250" cy="582" rx="140" ry="14" fill="#0a0f28" opacity="0.28"/>
+<g stroke="#0a0f28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g >
+<!-- 馬桶 -->
+<path d="M116 468 C118 520 160 548 196 552 L182 584 L318 584 L304 552 C340 548 382 520 384 468 Z" fill="#f4f6ff"/>
+<path d="M150 500 C176 528 324 528 350 500" fill="none" stroke="#c9d0ea" stroke-width="5"/>
+<ellipse cx="250" cy="468" rx="140" ry="26" fill="#ffffff"/>
+<!-- 身體（粉紅睡衣） -->
+<path d="M250 300 C336 300 362 372 358 418 C354 458 318 478 250 478 C182 478 146 458 142 418 C138 372 164 300 250 300 Z" fill="#de4f8e"/>
+<path d="M190 330 C182 370 184 420 198 452 M300 324 C312 360 314 404 306 440" fill="none" stroke="#f487b6" stroke-width="7" opacity="0.7"/>
+<circle cx="258" cy="372" r="7" fill="#b8336e" stroke-width="4"/>
+<circle cx="262" cy="420" r="7" fill="#b8336e" stroke-width="4"/>
+<!-- 腳：豬蹄 -->
+<path d="M196 460 L232 460 L234 538 L194 538 Z" fill="#de4f8e"/>
+<path d="M194 538 L234 538 L230 560 L216 548 L212 562 L196 560 Z" fill="#ffe0ec"/>
+<path d="M266 460 L304 460 L306 538 L266 538 Z" fill="#de4f8e"/>
+<path d="M266 538 L306 538 L302 560 L288 548 L284 562 L268 560 Z" fill="#ffe0ec"/>
+<!-- 左手 -->
+<path d="M156 360 C126 392 122 432 146 450 C160 460 176 452 178 438 C164 424 168 398 182 378 Z" fill="#de4f8e"/>
+<path d="M146 450 L136 466 L152 460 L158 470 L168 452 Z" fill="#ffe0ec"/>
+<!-- 右手 + 馬桶吸把 -->
+<rect x="356" y="456" width="88" height="12" rx="5" fill="#c98a4a"/>
+<path d="M440 432 C474 432 486 448 486 462 C486 476 474 492 440 492 Z" fill="#d9364a"/><path d="M440 432 L440 492" stroke-width="7"/>
+<path d="M330 362 C356 392 362 430 360 456 L340 466 C334 440 326 412 312 392 Z" fill="#de4f8e"/><ellipse cx="354" cy="462" rx="18" ry="16" fill="#ffe0ec"/>
+<!-- 耳朵 -->
+<path d="M150 186 C128 150 118 112 122 86 C156 94 196 118 214 148 Z" fill="#f07ab0"/>
+<path d="M156 168 C144 146 138 124 140 108 C160 116 182 132 194 150 Z" fill="#ffc0dc" stroke="none"/>
+<path d="M350 186 C372 150 382 112 378 86 C344 94 304 118 286 148 Z" fill="#f07ab0"/>
+<path d="M344 168 C356 146 362 124 360 108 C340 116 318 132 306 150 Z" fill="#ffc0dc" stroke="none"/>
+<!-- 頭 -->
+<path d="M250 112 C344 112 372 176 368 236 C364 300 318 336 250 336 C182 336 136 300 132 236 C128 176 156 112 250 112 Z" fill="#f28a26"/>
+<path d="M166 160 C176 140 196 128 214 124" fill="none" stroke="#ffb46a" stroke-width="8" opacity="0.8"/>
+<!-- 瞇瞇眼（左） -->
+<path d="M172 180 L230 194" fill="none" stroke-width="7"/>
+<path d="M176 214 C190 200 220 200 234 212 C220 224 190 226 176 214 Z" fill="#fff" stroke-width="5"/>
+<circle cx="212" cy="213" r="6" fill="#0a0f28" stroke="none"/>
+<!-- 瞪大的眼（右） -->
+<path d="M248 176 L256 196 M262 172 L266 192" fill="none" stroke-width="4"/>
+<circle cx="306" cy="208" r="32" fill="#fff" stroke-width="5"/>
+<circle cx="300" cy="210" r="6" fill="#0a0f28" stroke="none"/>
+<!-- 鼻子 -->
+<ellipse cx="256" cy="262" rx="42" ry="27" fill="#e0701a"/>
+<ellipse cx="240" cy="262" rx="8" ry="11" fill="#0a0f28" stroke="none"/>
+<ellipse cx="272" cy="262" rx="8" ry="11" fill="#0a0f28" stroke="none"/>
+<path d="M236 306 C248 316 266 314 280 300" fill="none" stroke-width="5"/>
+<path d="M168 300 C180 316 196 322 210 324 M332 300 C320 316 306 322 292 324" fill="none" stroke="#c96a1a" stroke-width="4" opacity="0.6"/></g>
+
+</g>
+</svg>

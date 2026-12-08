@@ -61,7 +61,7 @@ describe('storage', () => {
     expect(s.config.timePerQuestion).toBe(DEFAULT_CONFIG.timePerQuestion);
     expect(s.config.damageLadder).toEqual(DEFAULT_CONFIG.damageLadder);
     expect(s.config.mode).toBe('en2zh');
-    expect(s.chars).toEqual({ p1: 'torchbun', p2: 'voltmoth' });
+    expect(s.chars).toEqual({ p1: 'pupig', p2: 'voltmoth' });
   });
 
   it('round-trips export then import, and remaps conflicting ids', () => {

@@ -2,8 +2,8 @@
 // 立繪由 scripts/gen-creatures.mjs 產生：src/assets/chars/<id>-idle.svg（站姿）和 <id>-attack.svg（出招）。
 import { CHARACTER_ID_LIST, type CharacterId } from './core/types';
 
-import torchbunIdle from './assets/chars/torchbun-idle.svg';
-import torchbunAttack from './assets/chars/torchbun-attack.svg';
+import pupigIdle from './assets/chars/pupig-idle.svg';
+import pupigAttack from './assets/chars/pupig-attack.svg';
 import bubblefinIdle from './assets/chars/bubblefin-idle.svg';
 import bubblefinAttack from './assets/chars/bubblefin-attack.svg';
 import guabaoIdle from './assets/chars/guabao-idle.svg';
@@ -25,7 +25,7 @@ import puffwingAttack from './assets/chars/puffwing-attack.svg';
 import lanternwispIdle from './assets/chars/lanternwisp-idle.svg';
 import lanternwispAttack from './assets/chars/lanternwisp-attack.svg';
 
-export type Element = 'fire' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -43,19 +43,19 @@ export interface CharacterDef {
 }
 
 export const CHARACTERS: Record<CharacterId, CharacterDef> = {
-  torchbun: {
-    id: 'torchbun',
-    nameZh: '燭兔',
-    nameEn: 'TORCHBUN',
-    title: 'EMBER HOPPER',
-    color: '#ff5a36',
-    glow: '#ffb03a',
-    element: 'fire',
-    superZh: '燭火飛撲',
-    superEn: 'CANDLE POUNCE',
-    superLine: '耳尖點火 · 一跳燒過去',
-    idle: torchbunIdle,
-    attack: torchbunAttack,
+  pupig: {
+    id: 'pupig',
+    nameZh: '噗噗豬',
+    nameEn: 'PUPU PIG',
+    title: 'PLUNGER BOSS',
+    color: '#f28a26',
+    glow: '#ffc27a',
+    element: 'plunger',
+    superZh: '馬桶大吸力',
+    superEn: 'MEGA PLUNGE',
+    superLine: '吸把一揮 · 通通吸過來',
+    idle: pupigIdle,
+    attack: pupigAttack,
   },
   bubblefin: {
     id: 'bubblefin',
