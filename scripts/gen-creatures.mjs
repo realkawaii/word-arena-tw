@@ -484,99 +484,156 @@ ${m === 'attack'
 <ellipse cx="206" cy="510" rx="20" ry="24" fill="${fur}"/><ellipse cx="318" cy="500" rx="20" ry="24" fill="${fur}"/>`}`;
 };
 
-// 11. 帶我飛：照使用者提供的圖做的 Q 版角色——彩繪面具、金色頭冠、長髮、藍色袍子、白色大翅膀
+// 11. 帶我飛：照使用者提供的全身圖重繪的 Q 版角色——
+//     珍珠金冠、彩繪鳥面具、長髮、藍金肩甲、白色翅膀、藍白層疊長袍、藍腰帶、紅飄帶、金錦囊、法器、符紙與羽毛
 C.daiwofei = (m) => {
   const atk = m === 'attack';
-  const robe = '#3a6fd8', gold = '#ffcf3a', hair = '#5a3424', skin = '#ffd9bb';
-  // 一片翅膀：由幾根羽毛疊成，s = 1 往右、-1 往左
+  const blue = '#2f5fc8', gold = '#ffcf3a', goldD = '#d99a18', red = '#e23b30', hair = '#4a2c1e', skin = '#ffdcc0', white = '#f7f9ff';
+  // 白色翅膀（s=1 右、-1 左）
   const wing = (s) => {
-    const x = (v) => 250 + s * (v - 250);
-    const lift = atk ? -30 : 0;
-    let w = `<path d="M${x(300)} 380 C${x(360)} ${330 + lift} ${x(430)} ${280 + lift} ${x(486)} ${262 + lift} C${x(480)} ${320 + lift} ${x(468)} ${400 + lift} ${x(430)} 470 C${x(400)} 520 ${x(340)} 520 ${x(300)} 470 Z" fill="#eef4ff"/>`;
+    const x = (v) => (250 + s * (v - 250)).toFixed(1);
+    const lift = atk ? -24 : 0;
+    let w = `<path d="M${x(300)} 330 C${x(370)} ${300 + lift} ${x(440)} ${292 + lift} ${x(462)} ${306 + lift} C${x(454)} ${338 + lift} ${x(446)} ${374 + lift} ${x(426)} ${420 + lift / 2} C${x(410)} 460 ${x(350)} 470 ${x(304)} 440 Z" fill="${white}"/>`;
     for (let i = 0; i < 4; i++) {
-      const y = 300 + i * 46 + lift * (1 - i / 4);
-      w += `<path d="M${x(320)} ${y + 70} C${x(380)} ${y + 40} ${x(430)} ${y + 10} ${x(470 - i * 14)} ${y}" fill="none" stroke="#9cc4ff" stroke-width="5"/>`;
+      const y = 318 + i * 34 + lift * (1 - i / 4);
+      w += `<path d="M${x(316)} ${y + 50} C${x(380)} ${y + 28} ${x(430)} ${y + 8} ${x(452 - i * 12)} ${y}" fill="none" stroke="#a8c8f0" stroke-width="4"/>`;
     }
     return w;
   };
+  // 黃色符紙
+  const talisman = (cx, cy, rot, sc) => `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><rect x="-14" y="-30" width="28" height="60" rx="2" fill="#ffe08a" stroke-width="3"/><path d="M-6 -20 L6 -20 M0 -24 L0 20 M-7 -6 C-2 0 2 0 7 -6 M-7 8 L7 8 M-5 16 L5 22" fill="none" stroke="${red}" stroke-width="3"/></g>`;
+  const feather = (cx, cy, rot) => `<g transform="translate(${cx} ${cy}) rotate(${rot})"><path d="M0 -20 C10 -10 10 10 0 20 C-10 10 -10 -10 0 -20 Z" fill="#fff" stroke-width="3"/><path d="M0 -18 L0 24" fill="none" stroke="#a8c8f0" stroke-width="2"/></g>`;
+  // 法器：金色的令旗杖，前端有火焰
+  const staff = `<g transform="${atk ? 'rotate(-48 372 456) ' : ''}translate(362 452) scale(0.82) translate(-362 -452)">
+<path d="M362 450 L462 530" stroke="${OUT}" stroke-width="16"/><path d="M362 450 L462 530" stroke="#8a4a24" stroke-width="8"/>
+<path d="M420 486 C430 470 452 470 458 486 C470 488 476 504 466 512 C470 526 456 536 444 528 C432 534 418 524 422 510 C410 502 414 488 420 486 Z" fill="${gold}"/>
+<circle cx="440" cy="502" r="9" fill="#3a8ae8" stroke-width="3"/>
+<path d="M432 520 L404 560 L418 562 L440 528 Z" fill="#ffe08a" stroke-width="3"/><path d="M414 548 L426 532" fill="none" stroke="${red}" stroke-width="3"/>
+<path d="M462 530 L482 552" stroke-width="7"/>
+<path d="M470 520 C484 496 478 476 470 462 C492 474 500 500 490 524 C500 520 504 512 504 504 C512 522 504 544 484 552 Z" fill="#ffb03a" stroke-width="4"/>
+<path d="M478 528 C488 512 486 498 482 488 C494 500 496 516 488 530 Z" fill="#fff3a8" stroke="none"/>
+</g>`;
   return `
 <!-- 翅膀 -->
 ${wing(1)}${wing(-1)}
-<!-- 長髮（後面） -->
-<path d="M168 240 C150 300 146 400 160 480 L214 470 L210 300 Z" fill="${hair}"/>
-<path d="M332 240 C350 300 354 400 340 480 L286 470 L290 300 Z" fill="${hair}"/>
-<path d="M170 330 C166 380 168 420 174 456 M330 330 C334 380 332 420 326 456" fill="none" stroke="#5fae4a" stroke-width="5"/>
-<path d="M184 340 C182 390 184 430 188 462 M316 340 C318 390 316 430 312 462" fill="none" stroke="#e8483a" stroke-width="4"/>
-<!-- 袍子 -->
-<path d="M190 362 L310 362 L346 560 L154 560 Z" fill="${robe}"/>
-<path d="M214 362 L250 430 L286 362" fill="#fff" stroke-width="5"/>
-<path d="M206 362 L250 446 L294 362" fill="none" stroke="${gold}" stroke-width="8"/>
-<path d="M290 366 L210 556" fill="none" stroke="#e8483a" stroke-width="16"/>
-<path d="M166 500 L334 500" fill="none" stroke="${gold}" stroke-width="7"/>
-<ellipse cx="214" cy="566" rx="30" ry="13" fill="#1e2a5a"/>
-<ellipse cx="286" cy="566" rx="30" ry="13" fill="#1e2a5a"/>
-<!-- 肩甲 -->
-<path d="M196 360 L136 352 L150 404 L204 396 Z" fill="${robe}"/>
-<path d="M146 366 L196 372" fill="none" stroke="${gold}" stroke-width="5"/>
-<path d="M304 360 L364 352 L350 404 L296 396 Z" fill="${robe}"/>
-<path d="M354 366 L304 372" fill="none" stroke="${gold}" stroke-width="5"/>
-<!-- 手 -->
-${atk
-    ? `<path d="M318 392 C350 386 380 380 404 376 L408 398 C382 404 352 412 322 418 Z" fill="${robe}"/>
-<path d="M404 372 C418 362 438 360 452 366 L466 354 L470 366 L480 360 L478 374 L486 376 L470 390 C456 398 428 400 410 398 Z" fill="${skin}"/>`
-    : `<path d="M318 396 C330 430 334 456 330 476 L310 478 C310 456 304 432 296 410 Z" fill="${robe}"/><circle cx="320" cy="486" r="15" fill="${skin}"/>`}
-<path d="M182 396 C170 430 166 456 170 476 L190 478 C190 456 196 432 204 410 Z" fill="${robe}"/><circle cx="180" cy="486" r="15" fill="${skin}"/>
-<!-- 頭冠兩側的藍金飾片 -->
-<path d="M176 236 C150 200 130 160 124 116 C150 140 176 176 196 216 Z" fill="${robe}"/>
-<path d="M170 216 C154 190 142 164 138 140 C154 160 170 184 182 206 Z" fill="${gold}" stroke="none"/>
-<path d="M324 236 C350 200 370 160 376 116 C350 140 324 176 304 216 Z" fill="${robe}"/>
-<path d="M330 216 C346 190 358 164 362 140 C346 160 330 184 318 206 Z" fill="${gold}" stroke="none"/>
-<!-- 綠色羽毛 -->
-<path d="M170 250 C140 240 122 222 116 200 C140 206 164 222 178 240 Z" fill="#5fae4a"/>
-<path d="M330 250 C360 240 378 222 384 200 C360 206 336 222 322 240 Z" fill="#5fae4a"/>
-<!-- 臉（彩繪面具） -->
-<path d="M176 244 L324 244 C330 300 316 346 290 366 C272 380 228 380 210 366 C184 346 170 300 176 244 Z" fill="#fff"/>
-<path d="M250 256 C242 268 240 284 250 296 C260 284 258 268 250 256 Z" fill="#3ab05a" stroke="none"/>
-<path d="M250 296 L250 316" fill="none" stroke="#3ab05a" stroke-width="4"/>
-<g fill="none" stroke="#e8483a" stroke-width="3">
-<path d="M228 256 C222 266 214 270 204 270 M272 256 C278 266 286 270 296 270"/>
-<path d="M232 318 C226 336 228 350 240 362 M268 318 C274 336 272 350 260 362"/>
+<!-- 背景的藍色靈火、符紙、羽毛 -->
+<path d="M96 372 C66 350 64 310 92 292 C84 318 98 330 112 330 C102 312 112 290 134 284 C124 306 134 330 152 344 Z" fill="#bfe6ff" stroke="#7fb8e8" stroke-width="4" opacity="0.85"/>
+${talisman(62, 330, -18, 0.9)}${talisman(440, 270, 14, 0.8)}${feather(54, 470, -30)}${feather(460, 400, 24)}
+<!-- 長髮 -->
+<path d="M180 250 C162 300 160 380 172 432 L212 424 L212 290 Z" fill="${hair}"/>
+<path d="M320 250 C338 300 340 380 328 432 L288 424 L288 290 Z" fill="${hair}"/>
+<path d="M178 300 C174 350 176 392 182 420 M322 300 C326 350 324 392 318 420" fill="none" stroke="#5fae4a" stroke-width="5"/>
+<path d="M192 306 C190 354 192 394 196 420 M308 306 C310 354 308 394 304 420" fill="none" stroke="${red}" stroke-width="4"/>
+<!-- 腳：白褲＋深棕金紋靴 -->
+<path d="M214 520 L192 552 L222 560 L242 524 Z" fill="${white}"/>
+<path d="M286 520 L304 552 L276 560 L258 524 Z" fill="${white}"/>
+<path d="M186 548 L226 554 L224 582 C204 590 174 590 164 582 C162 572 176 566 186 566 Z" fill="#4a3424"/>
+<path d="M276 554 L314 548 L314 566 C326 566 338 572 336 582 C326 590 296 590 276 582 Z" fill="#4a3424"/>
+<path d="M188 560 L224 564 M278 564 L312 558" fill="none" stroke="${gold}" stroke-width="5"/>
+<circle cx="204" cy="574" r="5" fill="${gold}" stroke="none"/><circle cx="296" cy="574" r="5" fill="${gold}" stroke="none"/>
+<!-- 長袍下擺（藍白層疊、金邊） -->
+<path d="M196 430 L304 430 L360 530 C320 546 290 540 270 530 L250 544 L230 530 C210 540 180 546 140 530 Z" fill="${white}"/>
+<path d="M140 530 C180 546 210 540 230 530" fill="none" stroke="${gold}" stroke-width="5"/>
+<path d="M270 530 C290 540 320 546 360 530" fill="none" stroke="${gold}" stroke-width="5"/>
+<path d="M214 434 L286 434 L296 520 L250 538 L204 520 Z" fill="${blue}"/>
+<path d="M204 520 L250 538 L296 520" fill="none" stroke="${gold}" stroke-width="6"/>
+<path d="M232 470 C240 486 260 486 268 470 M236 496 C244 506 256 506 264 496" fill="none" stroke="${gold}" stroke-width="4"/>
+<path d="M242 434 L258 434 L258 524 L242 524 Z" fill="${red}" stroke-width="4"/>
+<path d="M170 470 C176 490 182 506 188 518 M330 470 C324 490 318 506 312 518" fill="none" stroke="#7fa8e0" stroke-width="4"/>
+<!-- 上身 -->
+<path d="M200 326 L300 326 L306 436 L194 436 Z" fill="${white}"/>
+<path d="M216 326 L250 380 L284 326" fill="#6aa8e8" stroke-width="5"/>
+<path d="M224 326 L250 368 L276 326" fill="none" stroke="${gold}" stroke-width="5"/>
+<path d="M236 356 L264 356 L262 420 L238 420 Z" fill="${gold}" stroke-width="4"/>
+<path d="M240 370 L260 370 M240 386 L260 386 M240 402 L260 402" fill="none" stroke="${goldD}" stroke-width="3"/>
+<!-- 紅色飄帶 -->
+<path d="M282 330 C296 380 300 430 318 500 L304 504 C288 440 280 390 270 336 Z" fill="${red}" stroke-width="4"/>
+<path d="M214 336 C204 386 190 440 162 492 L150 484 C176 436 190 386 202 334 Z" fill="${red}" stroke-width="4"/>
+<!-- 藍色腰帶與蝴蝶結 -->
+<path d="M192 426 L308 426 L310 446 L190 446 Z" fill="${blue}"/>
+<path d="M226 436 C206 420 196 432 204 446 C212 456 226 446 226 436 Z" fill="${blue}" stroke-width="4"/>
+<path d="M226 436 L214 476 L226 472 L232 442 Z" fill="${blue}" stroke-width="4"/>
+<circle cx="250" cy="448" r="16" fill="${gold}" stroke-width="4"/><circle cx="250" cy="448" r="6" fill="#3ab05a" stroke="none"/>
+<!-- 念珠 -->
+${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${196 + i * 9}" cy="${458 + i * 3}" r="5" fill="#8a4a24" stroke-width="2"/>`).join('')}
+<!-- 金色錦囊 -->
+<path d="M324 450 C306 470 310 506 336 510 C362 510 366 470 344 450 Z" fill="${gold}"/>
+<path d="M326 450 L342 450 L338 440 L330 440 Z" fill="${red}" stroke-width="3"/>
+<path d="M330 472 L340 472 M335 466 L335 494 M328 484 L342 484" fill="none" stroke="${red}" stroke-width="3"/>
+<!-- 右手（拿法器） -->
+<path d="M300 336 C326 360 344 396 356 436 L336 446 C326 410 310 382 290 360 Z" fill="${blue}"/>
+<path d="M332 430 L356 424 L360 440 L336 446 Z" fill="${gold}" stroke-width="3"/>
+${staff}
+<circle cx="362" cy="452" r="15" fill="${skin}"/>
+<!-- 左手（張開手掌往前伸） -->
+<path d="M200 336 C176 344 152 352 132 360 L138 382 C160 376 184 370 206 364 Z" fill="${blue}"/>
+<path d="M134 352 L148 352 L150 386 L136 388 Z" fill="${gold}" stroke-width="3"/>
+<path d="M132 360 C118 354 106 350 96 352 L84 340 L86 352 L74 348 L80 360 L70 362 L82 372 C92 382 112 386 134 384 Z" fill="${skin}"/>
+<path d="M60 340 C74 344 84 352 88 362" fill="none" stroke="#ffe39a" stroke-width="4"/>
+<!-- 大肩甲（藍金、珍珠） -->
+<path d="M206 330 L116 300 L128 360 L210 360 Z" fill="${blue}"/>
+<path d="M200 316 L136 300 L140 330 L204 342 Z" fill="${gold}" stroke-width="4"/>
+<path d="M294 330 L384 300 L372 360 L290 360 Z" fill="${blue}"/>
+<path d="M300 316 L364 300 L360 330 L296 342 Z" fill="${gold}" stroke-width="4"/>
+${[136, 154, 172, 190, 310, 328, 346, 364].map((x) => `<circle cx="${x}" cy="${x < 250 ? 352 - (x - 136) * 0.0 : 352}" r="4.5" fill="#fff" stroke-width="2"/>`).join('')}
+<path d="M128 360 L124 384 M372 360 L376 384" fill="none" stroke="${red}" stroke-width="6"/>
+<circle cx="124" cy="388" r="6" fill="#3ab05a" stroke-width="3"/><circle cx="376" cy="388" r="6" fill="#3ab05a" stroke-width="3"/>
+<!-- 頭冠兩側的藍金翼形飾片＋綠羽 -->
+<path d="M178 200 C150 170 136 120 140 70 C160 100 176 140 194 180 Z" fill="${blue}"/>
+<path d="M172 178 C156 150 148 120 150 96 C162 120 172 148 184 172 Z" fill="${gold}" stroke="none"/>
+<path d="M322 200 C350 170 364 120 360 70 C340 100 324 140 306 180 Z" fill="${blue}"/>
+<path d="M328 178 C344 150 352 120 350 96 C338 120 328 148 316 172 Z" fill="${gold}" stroke="none"/>
+<path d="M186 250 C150 244 128 224 120 196 C150 202 176 222 192 240 Z" fill="#4f9e3c"/>
+<path d="M184 238 C160 232 146 220 140 206" fill="none" stroke="#8fd06a" stroke-width="3"/>
+<path d="M314 250 C350 244 372 224 380 196 C350 202 324 222 308 240 Z" fill="#4f9e3c"/>
+<path d="M316 238 C340 232 354 220 360 206" fill="none" stroke="#8fd06a" stroke-width="3"/>
+<!-- 彩繪鳥面具 -->
+<path d="M184 212 L316 212 C324 260 318 296 296 318 C284 330 268 338 250 342 C232 338 216 330 204 318 C182 296 176 260 184 212 Z" fill="#fff"/>
+<path d="M250 216 C240 230 238 246 250 260 C262 246 260 230 250 216 Z" fill="#3ab05a" stroke="none"/>
+<circle cx="250" cy="244" r="5" fill="#fff" stroke="none"/>
+<path d="M250 260 L250 278" fill="none" stroke="#3ab05a" stroke-width="4"/>
+<g fill="none" stroke="${red}" stroke-width="3">
+<path d="M232 218 C226 230 214 236 200 236 M268 218 C274 230 286 236 300 236"/>
+<path d="M226 222 C218 232 206 240 192 242 M274 222 C282 232 294 240 308 242"/>
+<path d="M226 300 C222 316 230 328 242 336 M274 300 C278 316 270 328 258 336"/>
 </g>
 <g fill="none" stroke="#3a8ae8" stroke-width="4">
-<path d="M196 334 C186 330 186 318 196 316 C204 316 206 326 198 328"/>
-<path d="M304 334 C314 330 314 318 304 316 C296 316 294 326 302 328"/>
+<path d="M200 300 C188 296 188 282 200 280 C208 280 210 290 202 292"/>
+<path d="M300 300 C312 296 312 282 300 280 C292 280 290 290 298 292"/>
+<path d="M196 312 C206 318 214 318 220 312 M304 312 C294 318 286 318 280 312"/>
 </g>
 <!-- 濃眉 -->
-<path d="M186 ${atk ? 266 : 270} C204 ${atk ? 268 : 266} 222 ${atk ? 276 : 270} 236 ${atk ? 286 : 280}" fill="none" stroke="${hair}" stroke-width="10"/>
-<path d="M314 ${atk ? 266 : 270} C296 ${atk ? 268 : 266} 278 ${atk ? 276 : 270} 264 ${atk ? 286 : 280}" fill="none" stroke="${hair}" stroke-width="10"/>
+<path d="M190 ${atk ? 238 : 244} C206 ${atk ? 236 : 236} 224 ${atk ? 244 : 240} 238 ${atk ? 256 : 252}" fill="none" stroke="${hair}" stroke-width="12"/>
+<path d="M310 ${atk ? 238 : 244} C294 ${atk ? 236 : 236} 276 ${atk ? 244 : 240} 262 ${atk ? 256 : 252}" fill="none" stroke="${hair}" stroke-width="12"/>
 <!-- 大眼睛 -->
-<ellipse cx="214" cy="302" rx="20" ry="${atk ? 14 : 18}" fill="#fff" stroke-width="4"/>
-<ellipse cx="286" cy="302" rx="20" ry="${atk ? 14 : 18}" fill="#fff" stroke-width="4"/>
-<circle cx="${atk ? 218 : 216}" cy="303" r="${atk ? 11 : 13}" fill="#7a4a24" stroke="none"/>
-<circle cx="${atk ? 290 : 288}" cy="303" r="${atk ? 11 : 13}" fill="#7a4a24" stroke="none"/>
-<circle cx="${atk ? 218 : 216}" cy="304" r="6" fill="${OUT}" stroke="none"/>
-<circle cx="${atk ? 290 : 288}" cy="304" r="6" fill="${OUT}" stroke="none"/>
-<circle cx="${atk ? 214 : 212}" cy="298" r="4" fill="#fff" stroke="none"/>
-<circle cx="${atk ? 286 : 284}" cy="298" r="4" fill="#fff" stroke="none"/>
-<!-- 鳥嘴形的鼻子 -->
-<path d="M240 326 L260 326 L250 350 Z" fill="${OUT}" stroke-width="3"/>
-<path d="M250 326 L260 326 L250 350 Z" fill="${gold}" stroke="none"/>
-${atk ? `<path d="M238 358 Q250 370 262 358 Z" fill="#c2304a" stroke-width="3"/>` : `<path d="M240 360 Q250 366 260 360" fill="none" stroke-width="4"/>`}
-<!-- 金色頭冠 -->
-<path d="M170 248 C170 190 200 140 250 132 C300 140 330 190 330 248 Z" fill="${gold}"/>
-<path d="M180 224 C200 210 300 210 320 224" fill="none" stroke="#e0a020" stroke-width="5"/>
-${[186, 206, 228, 250, 272, 294, 314].map((x) => `<circle cx="${x}" cy="${x === 250 ? 240 : 238}" r="9" fill="#fff" stroke-width="3"/>`).join('')}
-<circle cx="250" cy="186" r="26" fill="#fff" stroke="${OUT}" stroke-width="5"/>
-<circle cx="250" cy="186" r="26" fill="none" stroke="${gold}" stroke-width="4"/>
-<path d="M234 192 C240 176 256 172 266 182 M238 198 C246 188 258 188 264 196" fill="none" stroke="#3a6fd8" stroke-width="5"/>
-<circle cx="208" cy="204" r="7" fill="#e8483a" stroke-width="3"/>
-<circle cx="292" cy="204" r="7" fill="#e8483a" stroke-width="3"/>
-<path d="M250 132 L240 148 L250 156 L260 148 Z" fill="#5fd0e8" stroke-width="3"/>
-<!-- 紅花和紅絨球 -->
-<circle cx="186" cy="170" r="17" fill="#e8483a"/>
-<circle cx="314" cy="170" r="17" fill="#e8483a"/>
-<circle cx="250" cy="108" r="22" fill="#e8483a"/>
-<circle cx="244" cy="102" r="6" fill="#ff8a7a" stroke="none"/>`;
+<ellipse cx="216" cy="272" rx="21" ry="${atk ? 15 : 19}" fill="#fff" stroke-width="5"/>
+<ellipse cx="284" cy="272" rx="21" ry="${atk ? 15 : 19}" fill="#fff" stroke-width="5"/>
+<circle cx="${atk ? 220 : 218}" cy="273" r="${atk ? 12 : 14}" fill="#7a4a24" stroke="none"/>
+<circle cx="${atk ? 288 : 286}" cy="273" r="${atk ? 12 : 14}" fill="#7a4a24" stroke="none"/>
+<circle cx="${atk ? 220 : 218}" cy="274" r="7" fill="${OUT}" stroke="none"/>
+<circle cx="${atk ? 288 : 286}" cy="274" r="7" fill="${OUT}" stroke="none"/>
+<circle cx="${atk ? 215 : 213}" cy="267" r="4.5" fill="#fff" stroke="none"/>
+<circle cx="${atk ? 283 : 281}" cy="267" r="4.5" fill="#fff" stroke="none"/>
+<!-- 黑黃鳥嘴 -->
+<path d="M236 294 L264 294 C262 310 256 324 250 330 C244 324 238 310 236 294 Z" fill="${OUT}" stroke-width="3"/>
+<path d="M250 294 L264 294 C262 310 256 324 250 330 Z" fill="${gold}" stroke="none"/>
+<!-- 珍珠金冠 -->
+<path d="M172 222 C168 150 200 82 250 70 C300 82 332 150 328 222 Z" fill="${gold}"/>
+<path d="M190 140 C210 120 230 112 250 110 C270 112 290 120 310 140" fill="none" stroke="${goldD}" stroke-width="5"/>
+<path d="M182 176 C200 168 220 164 236 164 M318 176 C300 168 280 164 264 164" fill="none" stroke="${goldD}" stroke-width="4"/>
+${[180, 196, 212, 228, 244, 260, 276, 292, 308, 320].map((x, i) => `<circle cx="${x}" cy="${i === 0 || i === 9 ? 206 : 212}" r="8" fill="#fff" stroke-width="3"/>`).join('')}
+${[196, 216, 236, 264, 284, 304].map((x) => `<circle cx="${x}" cy="194" r="6.5" fill="#fff" stroke-width="2.5"/>`).join('')}
+<circle cx="250" cy="146" r="28" fill="#fff" stroke="${OUT}" stroke-width="5"/>
+<circle cx="250" cy="146" r="28" fill="none" stroke="${gold}" stroke-width="4"/>
+<text x="250" y="160" text-anchor="middle" font-size="38" font-weight="900" fill="#1e2a5a" stroke="none" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">請</text>
+<circle cx="204" cy="164" r="8" fill="${red}" stroke-width="3"/><circle cx="296" cy="164" r="8" fill="${red}" stroke-width="3"/>
+<circle cx="214" cy="120" r="7" fill="#5fd0c8" stroke-width="3"/><circle cx="286" cy="120" r="7" fill="#5fd0c8" stroke-width="3"/>
+<path d="M250 70 L238 88 L250 98 L262 88 Z" fill="#5fd0e8" stroke-width="3"/>
+<!-- 紅花與紅絨球 -->
+<path d="M186 118 C176 98 196 84 208 96 C222 86 236 104 222 114 C228 130 206 138 198 126 C184 132 174 122 186 118 Z" fill="${red}"/>
+<path d="M314 118 C324 98 304 84 292 96 C278 86 264 104 278 114 C272 130 294 138 302 126 C316 132 326 122 314 118 Z" fill="${red}"/>
+<circle cx="250" cy="44" r="24" fill="${red}"/>
+<path d="M234 36 L240 42 M246 28 L250 36 M260 30 L258 40 M266 44 L258 46" fill="none" stroke="#ff8a7a" stroke-width="3"/>`;
 };
 
 // 7. 咬咬：照使用者提供的手繪作品做的白色生氣怪：大圓眼、咬緊的大牙、條紋肚子
