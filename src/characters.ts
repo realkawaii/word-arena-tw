@@ -22,10 +22,10 @@ import boltshellIdle from './assets/chars/boltshell-idle.svg';
 import boltshellAttack from './assets/chars/boltshell-attack.svg';
 import yaoyaoIdle from './assets/chars/yaoyao-idle.svg';
 import yaoyaoAttack from './assets/chars/yaoyao-attack.svg';
-import lanternwispIdle from './assets/chars/lanternwisp-idle.svg';
-import lanternwispAttack from './assets/chars/lanternwisp-attack.svg';
+import applebearIdle from './assets/chars/applebear-idle.svg';
+import applebearAttack from './assets/chars/applebear-attack.svg';
 
-export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -141,19 +141,19 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     idle: yaoyaoIdle,
     attack: yaoyaoAttack,
   },
-  lanternwisp: {
-    id: 'lanternwisp',
-    nameZh: '燈魂',
-    nameEn: 'LANTERNWISP',
-    title: 'LANTERN SPOOK',
-    color: '#b36bff',
-    glow: '#ffd77a',
-    element: 'ghost',
-    superZh: '幽燈百鬼',
-    superEn: 'LANTERN PARADE',
-    superLine: '燈火一晃 · 嚇你一大跳',
-    idle: lanternwispIdle,
-    attack: lanternwispAttack,
+  applebear: {
+    id: 'applebear',
+    nameZh: '蘋果熊',
+    nameEn: 'APPLE BEAR',
+    title: 'FRUIT HUGGER',
+    color: '#e8443a',
+    glow: '#ffd27a',
+    element: 'apple',
+    superZh: '蘋果爆擊',
+    superEn: 'APPLE BURST',
+    superLine: '蘋果一抱 · 碰！爆開來',
+    idle: applebearIdle,
+    attack: applebearAttack,
   },
   spotty: {
     id: 'spotty',

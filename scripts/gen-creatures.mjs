@@ -51,6 +51,14 @@ function blobUnion(circles, fill) {
 
 // ---------- 出招特效（畫在右側，角色面向右） ----------
 const FX = {
+  apple: () => `
+<g stroke="${OUT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M394 342 L420 338 M390 372 L418 372 M396 402 L420 406" fill="none" stroke="#fff" stroke-width="6"/>
+<path d="M462 340 C450 328 424 330 424 360 C424 392 446 410 462 404 C478 410 500 392 500 360 C500 330 474 328 462 340 Z" fill="#e8443a"/>
+<path d="M462 340 L466 318" fill="none" stroke-width="6"/>
+<path d="M466 326 C474 316 488 316 492 320 C486 330 476 334 466 330 Z" fill="#6cc04a" stroke-width="4"/>
+<path d="M480 352 C486 358 488 366 486 374" fill="none" stroke="#fff" stroke-width="4"/>
+</g>`,
   feather: () => `
 <g stroke="${OUT}" stroke-width="4" stroke-linejoin="round">
 <path d="M410 330 C440 300 480 296 498 302 C484 324 450 346 410 330 Z" fill="#eef4ff"/>
@@ -677,31 +685,54 @@ ${atk ? `<path d="M124 236 L102 222 M120 262 L96 262 M124 288 L102 300" fill="no
 <circle cx="296" cy="166" r="5" fill="#fff" stroke="none"/>`;
 };
 
-// 8. 燈魂：頭戴小燈籠、會飄的幽靈
-C.lanternwisp = (m) => {
-  const body = '#b48cff';
+// 8. 蘋果熊：照使用者提供的手繪作品做的角色——戴著紅蘋果頭套、瞇瞇眼、粉紅臉頰的小熊
+C.applebear = (m) => {
+  const atk = m === 'attack';
+  const fur = '#d9a443', furD = '#b8862e', red = '#e8443a', T = 10; // T：手繪風的粗外框
   return `
-<path d="M226 230 C226 206 274 206 274 230" fill="none" stroke-width="7"/>
-<path d="M204 270 L222 230 L278 230 L296 270 Z" fill="#5a3a9a"/>
-<path d="M250 280 C362 280 400 370 396 440 C394 480 392 510 380 520 C366 500 352 500 340 524 C326 500 306 500 292 528 C278 500 258 500 246 528 C232 500 212 500 198 524 C186 500 168 500 156 520 C142 510 104 480 104 440 C100 370 138 280 250 280 Z" fill="${body}"/>
-<path d="M190 264 L310 264 L318 292 L182 292 Z" fill="#7a52c7"/>
-<g transform="translate(0 44)"><path d="M232 460 C232 438 250 430 250 414 C262 430 272 440 268 462 C266 478 236 480 232 460 Z" fill="#ffd77a"/>
-<path d="M244 462 C244 452 250 448 252 440 C258 450 260 456 258 464 C256 470 246 470 244 462 Z" fill="#fff6d0" stroke="none"/></g>
-${m === 'attack'
-    ? `<path d="M370 420 C400 400 430 400 440 414 C418 430 396 440 372 446 Z" fill="${body}"/>`
-    : `<path d="M378 430 C404 440 414 460 404 470 C386 466 374 452 370 440 Z" fill="${body}"/>`}
-<path d="M124 430 C98 440 88 460 98 470 C116 466 128 452 132 440 Z" fill="${body}"/>
-${eyes([[212, 372, 28], [292, 372, 28]], '#ffb83a', m, body)}
-${cheeks([[180, 410], [324, 410]], '#ff8ad0')}
-${mouth(254, 408, m)}`;
+<g stroke-width="${T}" transform="translate(0 52)">
+<!-- 小尾巴（跟身體分開，像原圖一樣翹在旁邊） -->
+<path d="M352 420 C372 408 390 416 388 436 C386 458 372 474 358 470 C346 466 340 440 352 420 Z" fill="${fur}" stroke="none"/>
+<!-- 蘋果頭套 -->
+<path d="M250 156 C214 122 110 118 104 246 C100 336 170 384 250 372 C330 384 400 336 396 246 C390 118 286 122 250 156 Z" fill="${red}"/>
+<path d="M334 168 C352 178 364 196 368 218" fill="none" stroke="${OUT}" stroke-width="9"/>
+<circle cx="372" cy="244" r="5" fill="${OUT}" stroke="none"/>
+<path d="M150 200 C140 230 140 270 152 300" fill="none" stroke="#c22e26" stroke-width="10" opacity="0.6"/>
+<!-- 蒂頭和葉子 -->
+<path d="M240 82 L262 82 L258 150 L246 150 Z" fill="#9a5a3a"/>
+<path d="M232 150 L270 150" fill="none" stroke-width="8"/>
+<path d="M262 108 C276 92 300 92 306 98 C298 116 280 122 262 116 Z" fill="#6cc04a" stroke-width="6"/>
+<!-- 身體 -->
+<path d="M182 330 L318 330 L322 474 C322 486 314 492 304 492 L282 492 L278 472 L222 472 L218 492 L196 492 C186 492 178 486 178 474 Z" fill="${fur}"/>
+<path d="M196 384 L304 384 M194 424 L306 424 M196 456 L304 456" fill="none" stroke="${furD}" stroke-width="5" opacity="0.5"/>
+<!-- 耳朵 -->
+<circle cx="182" cy="232" r="32" fill="${fur}"/>
+<circle cx="318" cy="232" r="32" fill="${fur}"/>
+<circle cx="184" cy="234" r="14" fill="${furD}" stroke="none" opacity="0.6"/>
+<circle cx="316" cy="234" r="14" fill="${furD}" stroke="none" opacity="0.6"/>
+<!-- 頭 -->
+<path d="M178 236 C200 224 300 224 322 236 C344 250 348 300 334 334 C320 352 180 352 166 334 C152 300 156 250 178 236 Z" fill="${fur}"/>
+<!-- 瞇瞇眼、小鼻子、粉紅臉頰 -->
+<path d="M206 ${atk ? 272 : 280} L238 ${atk ? 282 : 280}" fill="none" stroke-width="9"/>
+<path d="M294 ${atk ? 272 : 280} L262 ${atk ? 282 : 280}" fill="none" stroke-width="9"/>
+<ellipse cx="251" cy="300" rx="7" ry="5" fill="${OUT}" stroke="none"/>
+<ellipse cx="200" cy="314" rx="17" ry="11" fill="#ff8fa0" stroke="none" opacity="0.85"/>
+<ellipse cx="302" cy="314" rx="17" ry="11" fill="#ff8fa0" stroke="none" opacity="0.85"/>
+${atk ? `<path d="M238 318 Q251 334 264 318 Z" fill="#c2304a" stroke-width="4"/>` : ''}
+<!-- 手：舉在胸前 -->
+<path d="M196 344 C176 344 170 368 184 380 C194 388 212 384 218 372" fill="${fur}"/>
+${atk
+    ? `<path d="M300 344 C326 336 354 330 376 330 C392 332 392 356 376 360 C354 362 330 368 308 372" fill="${fur}"/>`
+    : `<path d="M304 344 C324 344 330 368 316 380 C306 388 288 384 282 372" fill="${fur}"/>`}
+</g>`;
 };
 
 const ELEMENT = {
   pupig: 'plunger', seth: 'sand', kuromame: 'bone', boltshell: 'steel',
-  yuanzai: 'star', guabao: 'grass', yaoyao: 'chomp', lanternwisp: 'ghost',
+  yuanzai: 'star', guabao: 'grass', yaoyao: 'chomp', applebear: 'apple',
   spotty: 'star', squeaky: 'cheese', daiwofei: 'feather',
 };
-const FLOAT = { lanternwisp: true, daiwofei: true };
+const FLOAT = { daiwofei: true };
 
 function svg(id, mode) {
   const inner = C[id](mode);

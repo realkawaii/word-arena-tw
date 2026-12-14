@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+<ellipse cx="250" cy="582" rx="140" ry="14" fill="#0a0f28" opacity="0.28"/>
+<g stroke="#0a0f28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g >
+<g stroke-width="10" transform="translate(0 52)">
+<!-- 小尾巴（跟身體分開，像原圖一樣翹在旁邊） -->
+<path d="M352 420 C372 408 390 416 388 436 C386 458 372 474 358 470 C346 466 340 440 352 420 Z" fill="#d9a443" stroke="none"/>
+<!-- 蘋果頭套 -->
+<path d="M250 156 C214 122 110 118 104 246 C100 336 170 384 250 372 C330 384 400 336 396 246 C390 118 286 122 250 156 Z" fill="#e8443a"/>
+<path d="M334 168 C352 178 364 196 368 218" fill="none" stroke="#0a0f28" stroke-width="9"/>
+<circle cx="372" cy="244" r="5" fill="#0a0f28" stroke="none"/>
+<path d="M150 200 C140 230 140 270 152 300" fill="none" stroke="#c22e26" stroke-width="10" opacity="0.6"/>
+<!-- 蒂頭和葉子 -->
+<path d="M240 82 L262 82 L258 150 L246 150 Z" fill="#9a5a3a"/>
+<path d="M232 150 L270 150" fill="none" stroke-width="8"/>
+<path d="M262 108 C276 92 300 92 306 98 C298 116 280 122 262 116 Z" fill="#6cc04a" stroke-width="6"/>
+<!-- 身體 -->
+<path d="M182 330 L318 330 L322 474 C322 486 314 492 304 492 L282 492 L278 472 L222 472 L218 492 L196 492 C186 492 178 486 178 474 Z" fill="#d9a443"/>
+<path d="M196 384 L304 384 M194 424 L306 424 M196 456 L304 456" fill="none" stroke="#b8862e" stroke-width="5" opacity="0.5"/>
+<!-- 耳朵 -->
+<circle cx="182" cy="232" r="32" fill="#d9a443"/>
+<circle cx="318" cy="232" r="32" fill="#d9a443"/>
+<circle cx="184" cy="234" r="14" fill="#b8862e" stroke="none" opacity="0.6"/>
+<circle cx="316" cy="234" r="14" fill="#b8862e" stroke="none" opacity="0.6"/>
+<!-- 頭 -->
+<path d="M178 236 C200 224 300 224 322 236 C344 250 348 300 334 334 C320 352 180 352 166 334 C152 300 156 250 178 236 Z" fill="#d9a443"/>
+<!-- 瞇瞇眼、小鼻子、粉紅臉頰 -->
+<path d="M206 280 L238 280" fill="none" stroke-width="9"/>
+<path d="M294 280 L262 280" fill="none" stroke-width="9"/>
+<ellipse cx="251" cy="300" rx="7" ry="5" fill="#0a0f28" stroke="none"/>
+<ellipse cx="200" cy="314" rx="17" ry="11" fill="#ff8fa0" stroke="none" opacity="0.85"/>
+<ellipse cx="302" cy="314" rx="17" ry="11" fill="#ff8fa0" stroke="none" opacity="0.85"/>
+
+<!-- 手：舉在胸前 -->
+<path d="M196 344 C176 344 170 368 184 380 C194 388 212 384 218 372" fill="#d9a443"/>
+<path d="M304 344 C324 344 330 368 316 380 C306 388 288 384 282 372" fill="#d9a443"/>
+</g></g>
+
+</g>
+</svg>

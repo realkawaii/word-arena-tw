@@ -203,7 +203,7 @@ export const CHARACTER_ID_LIST = [
   'seth',
   'boltshell',
   'yaoyao',
-  'lanternwisp',
+  'applebear',
   'spotty',
   'squeaky',
   'daiwofei',
