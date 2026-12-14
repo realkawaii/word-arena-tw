@@ -12,8 +12,8 @@ import spottyIdle from './assets/chars/spotty-idle.svg';
 import spottyAttack from './assets/chars/spotty-attack.svg';
 import squeakyIdle from './assets/chars/squeaky-idle.svg';
 import squeakyAttack from './assets/chars/squeaky-attack.svg';
-import fantailIdle from './assets/chars/fantail-idle.svg';
-import fantailAttack from './assets/chars/fantail-attack.svg';
+import daiwofeiIdle from './assets/chars/daiwofei-idle.svg';
+import daiwofeiAttack from './assets/chars/daiwofei-attack.svg';
 import kuromameIdle from './assets/chars/kuromame-idle.svg';
 import kuromameAttack from './assets/chars/kuromame-attack.svg';
 import sethIdle from './assets/chars/seth-idle.svg';
@@ -25,7 +25,7 @@ import yaoyaoAttack from './assets/chars/yaoyao-attack.svg';
 import lanternwispIdle from './assets/chars/lanternwisp-idle.svg';
 import lanternwispAttack from './assets/chars/lanternwisp-attack.svg';
 
-export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -183,19 +183,19 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     idle: squeakyIdle,
     attack: squeakyAttack,
   },
-  fantail: {
-    id: 'fantail',
-    nameZh: '金尾',
-    nameEn: 'FANTAIL',
-    title: 'SILK SWIMMER',
-    color: '#ff7a3a',
-    glow: '#ffc8a0',
-    element: 'water',
-    superZh: '彩尾漩渦',
-    superEn: 'RIBBON WHIRL',
-    superLine: '大尾巴一甩 · 捲起彩色漩渦',
-    idle: fantailIdle,
-    attack: fantailAttack,
+  daiwofei: {
+    id: 'daiwofei',
+    nameZh: '帶我飛',
+    nameEn: 'FLY WITH ME',
+    title: 'DREAM GUARDIAN',
+    color: '#3a6fd8',
+    glow: '#fff3c0',
+    element: 'feather',
+    superZh: '夢的翅膀',
+    superEn: 'WINGS OF DREAMS',
+    superLine: '翅膀一展 · 帶你飛上天',
+    idle: daiwofeiIdle,
+    attack: daiwofeiAttack,
   },
 };
 
