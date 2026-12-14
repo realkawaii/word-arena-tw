@@ -97,6 +97,33 @@ const FACTOR_SETS: Array<[number, number, number, number]> = [
   [7, -3, 2, -1], [5, 2, 3, -1],
 ];
 
+// ---------- 數學：找一半的平方（配方法） ----------
+/**
+ * 給一個數 n = p/q，答案是 (n/2)² = p²/(4q²)。錯誤選項是學生常犯的錯：
+ * - 只取一半忘了平方：n/2
+ * - 直接平方忘了取一半：n²
+ * - 平方後只除以 2：n²/2
+ * - 負數的平方算成負的：−(n/2)²
+ * 負數題優先放「算成負的」這個錯誤。
+ */
+export function halfSquareItem(p: number, q = 1): WordEntry {
+  const answer = fracValue(p * p, 4 * q * q);
+  const cands =
+    p < 0
+      ? [fracValue(-p * p, 4 * q * q), fracValue(p, 2 * q), fracValue(p * p, 2 * q * q), fracValue(p * p, q * q)]
+      : [fracValue(p, 2 * q), fracValue(p * p, q * q), fracValue(p * p, 2 * q * q), fracValue(-p * p, 4 * q * q)];
+  const wrong: string[] = [];
+  for (const c of cands) if (c !== answer && wrong.indexOf(c) < 0 && wrong.length < 3) wrong.push(c);
+  return { en: fracValue(p, q) + ' 的一半的平方', zh: answer, wrong };
+}
+
+// 整數、負數、分數混著出
+const HALF_SQUARE_NUMS: Array<[number, number]> = [
+  [5, 1], [3, 1], [-3, 1], [2, 3], [7, 1], [-5, 1], [1, 2], [6, 1],
+  [3, 4], [-7, 1], [9, 1], [-1, 3], [4, 5], [1, 1], [-6, 1], [5, 3],
+  [11, 1], [-2, 5], [8, 1], [3, 2], [-9, 1], [-5, 4], [10, 1], [-6, 7],
+];
+
 // ---------- 數學：三角形三心 ----------
 const CENTERS = ['外心', '內心', '重心', '垂心'];
 const LINES = ['中垂線', '角平分線', '中線', '高'];
@@ -215,6 +242,18 @@ export const SAMPLE_LISTS: WordList[] = [
     createdAt: 0,
     updatedAt: 0,
     words: TRIANGLE_CENTER_WORDS,
+  },
+  {
+    id: 'builtin-math-half-square',
+    name: '找一半的平方',
+    grade: '國中',
+    unit: '數學 · 配方法',
+    builtin: true,
+    createdAt: 0,
+    updatedAt: 0,
+    words: HALF_SQUARE_NUMS.map(function (n) {
+      return halfSquareItem(n[0], n[1]);
+    }),
   },
   list('builtin-animals', '動物', '國小', [
     ['cat', '貓'],

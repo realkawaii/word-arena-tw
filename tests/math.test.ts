@@ -85,3 +85,31 @@ describe('數學題', () => {
     }
   });
 });
+
+describe('找一半的平方', () => {
+  it('整數、負數、分數的答案和錯誤選項', async () => {
+    const { halfSquareItem } = await import('../src/data/samples');
+    const a = halfSquareItem(5);
+    expect(a.en).toBe('5 的一半的平方');
+    expect(a.zh).toBe('25/4');
+    expect(a.wrong).toEqual(['5/2', '25', '25/2']);
+    const b = halfSquareItem(-3);
+    expect(b.en).toBe('−3 的一半的平方');
+    expect(b.zh).toBe('9/4');
+    expect(b.wrong).toEqual(['−9/4', '−3/2', '9/2']);
+    const c = halfSquareItem(2, 3);
+    expect(c.en).toBe('2/3 的一半的平方');
+    expect(c.zh).toBe('1/9');
+    expect(c.wrong).toEqual(['1/3', '4/9', '2/9']);
+    expect(halfSquareItem(6).zh).toBe('9');
+  });
+
+  it('每題 4 個選項都不重複', () => {
+    const l = SAMPLE_LISTS.find((x) => x.id === 'builtin-math-half-square')!;
+    expect(l.words.length).toBe(24);
+    for (const w of l.words) {
+      expect(w.wrong!.length).toBe(3);
+      expect(new Set([w.zh, ...w.wrong!]).size).toBe(4);
+    }
+  });
+});
