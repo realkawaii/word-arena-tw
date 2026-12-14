@@ -265,7 +265,7 @@ ${atk ? `<path d="M236 176 L296 184" fill="none" stroke="#ffd23f" stroke-width="
 <path d="M196 168 C220 150 260 146 292 158" fill="none" stroke="#4aa8e8" stroke-width="7"/>`;
 };
 
-// 2. 黑豆：照使用者提供的壁畫做的黑柴犬，奶油色豆豆眉
+// 2. 道俊尼：照使用者提供的壁畫做的黑柴犬，奶油色豆豆眉
 C.kuromame = (m) => {
   const fur = '#3a3f46', cream = '#f6e3b8', atk = m === 'attack';
   return `
