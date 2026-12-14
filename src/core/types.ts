@@ -207,6 +207,14 @@ export const CHARACTER_ID_LIST = [
   'spotty',
   'squeaky',
   'daiwofei',
+  'torchbun',
+  'bubblefin',
+  'voltmoth',
+  'frostmochi',
+  'boltshell',
+  'puffwing',
+  'lanternwisp',
+  'fantail',
 ] as const;
 export type CharacterId = (typeof CHARACTER_ID_LIST)[number];
 

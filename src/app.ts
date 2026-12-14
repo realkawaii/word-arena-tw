@@ -6,11 +6,12 @@ import { createAudio } from './audio/audio';
 import { onRemoteData, startCloudSync } from './core/cloud';
 import { mountHome } from './ui/screens/home';
 import { mountSetup } from './ui/screens/setup';
+import { mountCharSelect } from './ui/screens/charselect';
 import { mountLists } from './ui/screens/lists';
 import { mountResult } from './ui/screens/result';
 import { mountBattle } from './ui/battle/battle';
 
-export type ScreenName = 'home' | 'setup' | 'battle' | 'result' | 'lists';
+export type ScreenName = 'home' | 'setup' | 'charselect' | 'battle' | 'result' | 'lists';
 
 export interface AppContext {
   /** 切換介面。params 的型別見各介面說明（battle: BattleParams，result: ResultParams，其餘無引數）。 */
@@ -29,6 +30,7 @@ export type MountFn = (root: HTMLElement, ctx: AppContext, params: any) => (() =
 const SCREENS: Record<ScreenName, MountFn> = {
   home: mountHome,
   setup: mountSetup,
+  charselect: mountCharSelect,
   lists: mountLists,
   result: mountResult,
   battle: mountBattle,

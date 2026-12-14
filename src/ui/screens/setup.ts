@@ -1,14 +1,8 @@
 import type { MountFn } from '../../app';
-import { CHARACTERS, CHARACTER_IDS } from '../../characters';
 import { mathConfig } from '../../core/engine';
 import { loadLists } from '../../core/storage';
-import type {
-  BattleParams,
-  CharacterId,
-  PlayerId,
-  QuestionMode,
-  WordList,
-} from '../../core/types';
+import type { QuestionMode, WordList } from '../../core/types';
+import type { CharSelectParams } from './charselect';
 import { isMathList } from '../../core/types';
 import { validateForBattle } from '../../core/wordlist';
 import { h, onTap } from '../common/dom';
@@ -80,18 +74,12 @@ export const mountSetup: MountFn = (root, ctx) => {
   // 沒設定過時，數學題預設 10 題
   let questionLimit = ctx.settings.config.questionLimit > 0 ? ctx.settings.config.questionLimit : 10;
   let limitTouched = ctx.settings.config.questionLimit > 0;
-  let p1Char: CharacterId = ctx.settings.chars.p1;
-  let p2Char: CharacterId = ctx.settings.chars.p2;
-  let nameP1 = ctx.settings.names.p1 || '';
-  let nameP2 = ctx.settings.names.p2 || '';
 
   let toastTimer = 0;
 
   const persist = () => {
     ctx.updateSettings({
       lastListId: selectedId,
-      chars: { p1: p1Char, p2: p2Char },
-      names: { p1: nameP1, p2: nameP2 },
       config: {
         ...ctx.settings.config,
         mode: mode,
@@ -239,82 +227,6 @@ export const mountSetup: MountFn = (root, ctx) => {
     return row;
   }
 
-  function charRow(player: PlayerId, get: () => CharacterId, set: (id: CharacterId) => void): HTMLElement {
-    const row = h('div', { class: 'sc-char-row' });
-    const cards: HTMLElement[] = [];
-    const paint = () => {
-      for (let i = 0; i < CHARACTER_IDS.length; i++) {
-        const id = CHARACTER_IDS[i];
-        const on = get() === id;
-        cards[i].className = 'sc-char-card' + (on ? ' on' : '');
-        const ch = CHARACTERS[id];
-        // 卡片有 clip-path，外發光會被裁掉，所以選中態用內描邊 + 主色底
-        cards[i].style.boxShadow = on ? 'inset 0 0 0 5px ' + ch.color : 'inset 0 0 0 2px var(--line)';
-        cards[i].style.background = on
-          ? 'linear-gradient(180deg, ' + ch.color + '55 0%, ' + ch.color + '18 100%)'
-          : '';
-        cards[i].style.opacity = on ? '1' : '0.72';
-      }
-    };
-    for (let i = 0; i < CHARACTER_IDS.length; i++) {
-      (function (id: CharacterId) {
-        const ch = CHARACTERS[id];
-        const img = h('img', { src: ch.idle, alt: ch.nameZh, draggable: 'false' });
-        const card = h('div', { class: 'sc-char-card' },
-          h('div', { class: 'sc-char-bust' }, img),
-          h('div', { class: 'sc-char-label' },
-            h('span', { class: 'sc-char-zh cn-strong' }, ch.nameZh),
-            h('span', { class: 'sc-char-en display' }, ch.nameEn),
-          ),
-        );
-        onTap(card, () => {
-          tap();
-          set(id);
-          persist();
-          paint();
-        });
-        cards.push(card);
-        row.appendChild(card);
-      })(CHARACTER_IDS[i]);
-    }
-    paint();
-    return row;
-  }
-
-  const name1 = h('input', {
-    class: 'sc-name-input',
-    maxlength: 8,
-    placeholder: 'P1（可不填）',
-    value: nameP1,
-    onInput: (e: Event) => {
-      const el = e.target as HTMLInputElement;
-      let v = el.value;
-      if (v.length > 8) {
-        v = v.slice(0, 8);
-        el.value = v;
-      }
-      nameP1 = v;
-      persist();
-    },
-  }) as HTMLInputElement;
-
-  const name2 = h('input', {
-    class: 'sc-name-input',
-    maxlength: 8,
-    placeholder: 'P2（可不填）',
-    value: nameP2,
-    onInput: (e: Event) => {
-      const el = e.target as HTMLInputElement;
-      let v = el.value;
-      if (v.length > 8) {
-        v = v.slice(0, 8);
-        el.value = v;
-      }
-      nameP2 = v;
-      persist();
-    },
-  }) as HTMLInputElement;
-
   modeSec = h('div', { class: 'sc-sec' },
     h('div', { class: 'sc-sec-title cn-strong' }, '題型'),
     chipRow(MODE_ITEMS, () => mode, (v) => { mode = v; }),
@@ -336,24 +248,10 @@ export const mountSetup: MountFn = (root, ctx) => {
       h('div', { class: 'sc-sec-title cn-strong' }, '每題時間'),
       chipRow(TIME_ITEMS, () => timePerQuestion, (v) => { timePerQuestion = v; }),
     ),
-    h('div', { class: 'sc-sec' },
-      h('div', { class: 'sc-sec-title cn-strong' }, '選角色'),
-      h('div', { class: 'sc-player-lab sc-p1' }, 'P1'),
-      charRow('p1', () => p1Char, (id) => { p1Char = id; }),
-      h('div', { class: 'sc-player-lab sc-p2' }, 'P2'),
-      charRow('p2', () => p2Char, (id) => { p2Char = id; }),
-    ),
-    h('div', { class: 'sc-sec sc-sec-names' },
-      h('div', { class: 'sc-sec-title cn-strong' }, '玩家名字'),
-      h('div', { class: 'sc-name-row' },
-        h('div', { class: 'sc-name-col' }, name1),
-        h('div', { class: 'sc-name-col' }, name2),
-      ),
-    ),
   );
 
   const backBtn = h('button', { class: 'btn btn-ghost', type: 'button' }, '返回');
-  const fightBtn = h('button', { class: 'btn btn-primary sc-fight-btn', type: 'button' }, '開戰！');
+  const fightBtn = h('button', { class: 'btn btn-primary sc-fight-btn', type: 'button' }, '下一步：選角色 ▶');
   onTap(backBtn, () => {
     tap();
     ctx.go('home');
@@ -382,15 +280,13 @@ export const mountSetup: MountFn = (root, ctx) => {
     };
     const config = isMathList(picked) ? mathConfig(base) : base;
     persist();
-    const params: BattleParams = {
+    const params: CharSelectParams = {
       listId: picked.id,
       listName: picked.name,
       words: picked.words,
       config: config,
-      chars: { p1: p1Char, p2: p2Char },
-      names: { p1: nameP1, p2: nameP2 },
     };
-    ctx.go('battle', params);
+    ctx.go('charselect', params);
   });
 
   renderGrid();
