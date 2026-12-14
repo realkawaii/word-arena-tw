@@ -1,5 +1,6 @@
 import type { MountFn } from '../../app';
 import { CHARACTERS, CHARACTER_IDS } from '../../characters';
+import { mathConfig } from '../../core/engine';
 import { loadLists } from '../../core/storage';
 import type {
   BattleParams,
@@ -372,13 +373,14 @@ export const mountSetup: MountFn = (root, ctx) => {
       showToast(reason);
       return;
     }
-    const config = {
+    const base = {
       ...ctx.settings.config,
       mode: mode,
       maxHp: maxHp,
       timePerQuestion: timePerQuestion,
       questionLimit: isMathList(picked) ? questionLimit : 0,
     };
+    const config = isMathList(picked) ? mathConfig(base) : base;
     persist();
     const params: BattleParams = {
       listId: picked.id,

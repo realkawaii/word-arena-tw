@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createBattle } from '../src/core/engine';
+import { createBattle, mathConfig } from '../src/core/engine';
 import { mulberry32 } from '../src/core/rng';
 import { DEFAULT_CONFIG, type BattleConfig, type BattleEvent, type WordEntry } from '../src/core/types';
 
@@ -314,5 +314,63 @@ describe('題數模式（questionLimit）', () => {
     for (let i = 0; i < 30; i++) step(e, 'p1', false, (t += 2000));
     expect(e.state.players.p1.phase).not.toBe('done');
     expect(e.state.status).toBe('fighting');
+  });
+});
+
+describe('數學題數模式（mathConfig）', () => {
+  function step(e: ReturnType<typeof createBattle>, p: 'p1' | 'p2', ok: boolean, now: number) {
+    const ev = ok ? correct(e, p, now) : wrong(e, p, now);
+    return ev.concat(e.update(now + 1000));
+  }
+  function mathBattle(patch: Partial<BattleConfig>) {
+    return createBattle(WORDS, mathConfig(cfg(patch)), mulberry32(3));
+  }
+
+  it('每題傷害 = 滿血 ÷ 題數，沒有回血、護盾、大招', () => {
+    const c = mathConfig(cfg({ maxHp: 2000, questionLimit: 6, timePerQuestion: 10 }));
+    expect(c.damageLadder).toEqual([334]);
+    expect(c.wrongHeal).toBe(0);
+    expect(c.shields).toBe(0);
+    expect(c.noSuper).toBe(true);
+    expect(c.scoreByCorrect).toBe(false);
+    expect(mathConfig(cfg({ questionLimit: 6, timePerQuestion: 0 })).scoreByCorrect).toBe(true);
+    // 題數不限時維持一般規則
+    expect(mathConfig(cfg({ questionLimit: 0 })).damageLadder).toEqual(DEFAULT_CONFIG.damageLadder);
+  });
+
+  it('有限時：先全對答完的一方把對手打倒', () => {
+    const e = mathBattle({ maxHp: 2000, questionLimit: 5, timePerQuestion: 10 });
+    e.start(0);
+    let t = 0;
+    let all: BattleEvent[] = [];
+    for (let i = 0; i < 3; i++) all = all.concat(step(e, 'p2', true, (t += 1500)));
+    for (let i = 0; i < 5 && e.state.status === 'fighting'; i++) all = all.concat(step(e, 'p1', true, (t += 1500)));
+    expect(all.some((x) => x.type === 'charge')).toBe(false);
+    expect(all.find((x) => x.type === 'ko')).toEqual({ type: 'ko', winner: 'p1', loser: 'p2' });
+    expect(e.state.players.p2.hp).toBe(0);
+    expect(e.state.players.p1.hp).toBe(2000 - 3 * 400);
+  });
+
+  it('不限時：血扣光也不會 K.O.，等雙方答完比答對題數', () => {
+    const e = mathBattle({ maxHp: 2000, questionLimit: 4, timePerQuestion: 0 });
+    e.start(0);
+    let t = 0;
+    let all: BattleEvent[] = [];
+    for (let i = 0; i < 4; i++) all = all.concat(step(e, 'p1', true, (t += 1500)));
+    expect(e.state.players.p2.hp).toBe(0);
+    expect(e.state.status).toBe('fighting');
+    for (let i = 0; i < 4; i++) all = all.concat(step(e, 'p2', i < 3, (t += 1500)));
+    expect(all.some((x) => x.type === 'ko')).toBe(false);
+    expect(all.find((x) => x.type === 'end')).toEqual({ type: 'end', winner: 'p1' });
+  });
+
+  it('不限時：答對題數一樣就平手', () => {
+    const e = mathBattle({ maxHp: 2000, questionLimit: 3, timePerQuestion: 0 });
+    e.start(0);
+    let t = 0;
+    let all: BattleEvent[] = [];
+    for (let i = 0; i < 3; i++) all = all.concat(step(e, 'p1', i !== 1, (t += 1500)));
+    for (let i = 0; i < 3; i++) all = all.concat(step(e, 'p2', i !== 0, (t += 1500)));
+    expect(all.find((x) => x.type === 'end')).toEqual({ type: 'end', winner: null });
   });
 });

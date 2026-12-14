@@ -57,7 +57,7 @@ function healthHud(player: PlayerId, char: CharacterDef, params: BattleParams) {
   const charge = h('div', { class: 'bt-charge' });
   for (let i = 0; i < params.config.superCharge; i += 1) charge.appendChild(h('i', { class: 'bt-charge-cell' }));
   const combo = h('div', { class: 'bt-combo display' }, 'COMBO ×0');
-  const resources = h('div', { class: 'bt-resources' }, h('span', { class: 'bt-resource-label' }, '護盾'), shields, h('span', { class: 'bt-resource-label bt-charge-label' }, '能量'), charge);
+  const resources = h('div', { class: `bt-resources${params.config.noSuper ? ' bt-hidden' : ''}` }, h('span', { class: 'bt-resource-label' }, '護盾'), shields, h('span', { class: 'bt-resource-label bt-charge-label' }, '能量'), charge);
   const hud = h('div', { class: `bt-hud bt-hud-${player}` }, h('div', { class: 'bt-player-tag display' }, player.toUpperCase()), health, h('div', { class: 'bt-hud-meta' }, identity, resources, combo));
   return { hud, fill, trail, hpText, combo, shields, charge };
 }
@@ -104,7 +104,13 @@ function buildUi(root: HTMLElement, params: BattleParams) {
   const pauseButton = h('button', { class: 'icon-btn bt-pause', type: 'button', title: '暫停' }, 'Ⅱ');
   const center = h('div', { class: 'bt-center-hud' }, h('div', { class: 'bt-vs' }, h('span', { class: 'display' }, 'VS')), h('div', { class: 'bt-mode' }, modeText(params.config, params.words)), pauseButton);
   const p1 = makePanel('p1', chars.p1, params); const p2 = makePanel('p2', chars.p2, params);
-  const footer = h('div', { class: 'bt-rule' }, `連對傷害 ${params.config.damageLadder.join(' → ')} · 答錯給對方回血 ${params.config.wrongHeal} · 連對 ${params.config.superCharge} 題攢滿大招`);
+  const c = params.config;
+  const ruleText = c.noSuper && c.questionLimit > 0
+    ? (c.scoreByCorrect
+      ? `每答對一題扣對手 ${c.damageLadder[0]} 血 · 不限時：雙方都答完 ${c.questionLimit} 題，比答對題數`
+      : `每答對一題扣對手 ${c.damageLadder[0]} 血 · 全對 ${c.questionLimit} 題就把對手打倒，出手越快越先贏`)
+    : `連對傷害 ${c.damageLadder.join(' → ')} · 答錯給對方回血 ${c.wrongHeal} · 連對 ${c.superCharge} 題攢滿大招`;
+  const footer = h('div', { class: 'bt-rule' }, ruleText);
   root.appendChild(background); root.appendChild(h('div', { class: 'bt-vignette' })); root.appendChild(arena);
   root.appendChild(h1.hud); root.appendChild(h2.hud); root.appendChild(center);
   root.appendChild(p1.panel); root.appendChild(p2.panel); root.appendChild(p1.superButton); root.appendChild(p2.superButton); root.appendChild(footer); root.appendChild(overlay);
@@ -190,7 +196,7 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
     const view = ui.players[player]; view.panel.classList.add('bt-feedback-hold');
     view.options[chosen].classList.add('bt-wrong'); view.options[answerIndex].classList.add('bt-answer');
     (view.options[answerIndex].querySelector('.bt-mark') as HTMLElement).textContent = '✓'; replay(view.options[chosen], 'bt-wrong-shake');
-    combo(player, 0); feedback(player, '答錯！對手回血', 'wrong'); ctx.audio.play('wrong');
+    combo(player, 0); feedback(player, params.config.wrongHeal > 0 ? '答錯！對手回血' : '答錯！', 'wrong'); ctx.audio.play('wrong');
   };
   const timeout = (player: PlayerId, answerIndex: number): void => {
     const view = ui.players[player]; view.panel.classList.add('bt-feedback-hold');
@@ -304,6 +310,7 @@ export const mountBattle: MountFn = (root, ctx, incoming: BattleParams | undefin
     ui.root.appendChild(mask); unbinds.push(onTap(goOn, resume)); unbinds.push(onTap(again, () => ctx.go('battle', params))); unbinds.push(onTap(home, () => ctx.go('home')));
   };
   PLAYERS.forEach((p) => { ui.players[p].options.forEach((b, i) => unbinds.push(onTap(b, () => answer(p, i)))); unbinds.push(onTap(ui.players[p].superButton, () => release(p))); });
+  if (params.config.noSuper) hideSupers();
   unbinds.push(onTap(ui.pauseButton, pause));
   const keydown = (e: KeyboardEvent): void => {
     if (e.repeat) return; const key = e.key.toLowerCase();

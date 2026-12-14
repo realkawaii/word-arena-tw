@@ -84,6 +84,7 @@
 .bt-timer.bt-danger .bt-timer-seconds { color: #ff5c71; text-shadow: 0 0 15px #ff273d; }
 .bt-timer.bt-danger .bt-timer-fill { background: linear-gradient(90deg,#ff334f,#ff9b47); }
 .bt-timer.bt-hidden { visibility: hidden; }
+.bt-resources.bt-hidden { visibility: hidden; }
 .bt-prompt { height: 130px; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; color: #fff; font-family: var(--font-ui); font-size: 72px; font-weight: 900; line-height: 1.08; letter-spacing: 0; text-align: center; text-shadow: 0 3px 0 rgba(0,0,0,.4),0 0 22px rgba(255,255,255,.12); }
 .bt-prompt-ready { font-family: var(--font-cn); font-size: 72px; }
 .bt-prompt-en { font-size: 96px; }

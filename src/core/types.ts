@@ -65,6 +65,10 @@ export interface BattleConfig {
   mode: QuestionMode;
   /** 每位玩家要答幾題，答完比剩餘血量；0 = 不限題數，打到一方倒下為止 */
   questionLimit: number;
+  /** 數學題數模式：沒有大招（不充能） */
+  noSuper?: boolean;
+  /** 不限時的數學題數模式：血量扣光也不 K.O.，等雙方都答完再比答對題數 */
+  scoreByCorrect?: boolean;
 }
 
 export const DEFAULT_CONFIG: BattleConfig = {

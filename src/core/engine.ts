@@ -27,6 +27,8 @@ function copyConfig(config: BattleConfig): BattleConfig {
     shields: config.shields,
     feedbackMs: config.feedbackMs,
     mode: config.mode,
+    noSuper: !!config.noSuper,
+    scoreByCorrect: !!config.scoreByCorrect,
   };
 }
 
@@ -136,7 +138,7 @@ class BattleEngine implements IBattleEngine {
     const events: BattleEvent[] = [
       { type: 'super', from: player, to: foe.id, damage: actual, hpAfter: foe.hp },
     ];
-    if (foe.hp <= 0) this.applyKo(player, now, events);
+    if (foe.hp <= 0 && !this.state.config.scoreByCorrect) this.applyKo(player, now, events);
     return events;
   }
 
@@ -250,10 +252,12 @@ class BattleEngine implements IBattleEngine {
     const tier = Math.min(p.combo, 3) as HitTier;
     events.push({ type: 'correct', player, chosen, combo: p.combo, tier });
     this.applyAttack(player, foe, damage, tier, events);
-    p.charge = Math.min(p.charge + 1, this.state.config.superCharge);
-    if (p.charge >= this.state.config.superCharge) p.superReady = true;
-    events.push({ type: 'charge', player, charge: p.charge, ready: p.superReady });
-    if (foe.hp <= 0) this.applyKo(player, now, events);
+    if (!this.state.config.noSuper) {
+      p.charge = Math.min(p.charge + 1, this.state.config.superCharge);
+      if (p.charge >= this.state.config.superCharge) p.superReady = true;
+      events.push({ type: 'charge', player, charge: p.charge, ready: p.superReady });
+    }
+    if (foe.hp <= 0 && !this.state.config.scoreByCorrect) this.applyKo(player, now, events);
   }
 
   private applyAttack(
@@ -322,7 +326,9 @@ class BattleEngine implements IBattleEngine {
     const a = this.state.players.p1;
     const b = this.state.players.p2;
     let winner: PlayerId | null = null;
-    if (a.hp !== b.hp) winner = a.hp > b.hp ? 'p1' : 'p2';
+    if (this.state.config.scoreByCorrect) {
+      if (a.correct !== b.correct) winner = a.correct > b.correct ? 'p1' : 'p2';
+    } else if (a.hp !== b.hp) winner = a.hp > b.hp ? 'p1' : 'p2';
     else if (a.correct !== b.correct) winner = a.correct > b.correct ? 'p1' : 'p2';
     this.state.status = 'ko';
     this.state.endedAt = now;
@@ -337,6 +343,24 @@ class BattleEngine implements IBattleEngine {
     this.state.winner = winner;
     events.push({ type: 'ko', winner, loser: other(winner) });
   }
+}
+
+/**
+ * 數學題數模式的規則：每答對一題扣對手「滿血 ÷ 題數」，答滿題數剛好扣光。
+ * 沒有連擊加成、答錯不回血、沒有護盾和大招，出手越快越先把對手打倒。
+ * 不限時（timePerQuestion = 0）時不會中途 K.O.，等雙方都答完再比答對題數。
+ * 題數「不限」（questionLimit = 0）維持一般規則。
+ */
+export function mathConfig(config: BattleConfig): BattleConfig {
+  const c = copyConfig(config);
+  if (c.questionLimit <= 0) return c;
+  const dmg = Math.ceil(c.maxHp / c.questionLimit);
+  c.damageLadder = [dmg];
+  c.wrongHeal = 0;
+  c.shields = 0;
+  c.noSuper = true;
+  c.scoreByCorrect = c.timePerQuestion === 0;
+  return c;
 }
 
 export function createBattle(
