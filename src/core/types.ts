@@ -201,7 +201,7 @@ export const CHARACTER_ID_LIST = [
   'guabao',
   'kuromame',
   'seth',
-  'boltshell',
+  'teacherqiu',
   'yaoyao',
   'applebear',
   'spotty',

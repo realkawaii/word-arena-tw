@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+<ellipse cx="250" cy="582" rx="140" ry="14" fill="#0a0f28" opacity="0.28"/>
+<g stroke="#0a0f28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(14 4) rotate(-6 250 570)">
+<!-- 腳：白襪＋白球鞋 -->
+<rect x="196" y="500" width="30" height="40" fill="#ffdcc0"/>
+<rect x="262" y="500" width="30" height="40" fill="#ffdcc0"/>
+<rect x="194" y="528" width="34" height="22" fill="#fff"/>
+<rect x="260" y="528" width="34" height="22" fill="#fff"/>
+<path d="M176 572 C172 554 188 544 208 544 C226 544 236 552 236 566 L236 580 L180 580 Z" fill="#f4f4f8"/>
+<path d="M254 566 C254 552 264 544 282 544 C302 544 318 554 314 572 L310 580 L254 580 Z" fill="#f4f4f8"/>
+<path d="M178 574 L236 574 M254 574 L312 574" fill="none" stroke="#9aa0b4" stroke-width="5"/>
+<path d="M200 552 L214 556 M276 556 L290 552" fill="none" stroke="#9aa0b4" stroke-width="3"/>
+<!-- 藍短褲 -->
+<path d="M180 430 L310 430 L318 508 L254 510 L246 470 L238 510 L172 508 Z" fill="#3a5fa8"/>
+<!-- 灰色 T 恤 -->
+<path d="M184 326 L300 326 C316 330 330 344 336 362 L310 376 L306 442 L178 442 L176 380 L150 370 C156 348 168 332 184 326 Z" fill="#c9ccd6"/>
+<path d="M214 326 C222 340 262 340 270 326" fill="none" stroke="#a8acb8" stroke-width="5"/>
+<!-- 舉起來拿教鞭的手 -->
+<path d="M314 346 C334 338 352 326 368 316 L378 334 C362 346 344 358 322 368 Z" fill="#ffdcc0"/>
+<path d="M300 334 C316 334 330 344 336 362 L314 372 C310 356 304 346 296 340 Z" fill="#c9ccd6"/>
+<path d="M372 312 L486 300" stroke="#0a0f28" stroke-width="13"/><path d="M372 312 L486 300" stroke="#e8c890" stroke-width="6"/>
+<path d="M480 286 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#fff3a8" stroke-width="3"/>
+<circle cx="378" cy="318" r="16" fill="#ffdcc0"/>
+<!-- 抱在胸前的藍色數學課本 -->
+<g transform="rotate(-14 200 420)">
+<rect x="150" y="360" width="96" height="124" rx="6" fill="#2f6fd0"/>
+<path d="M246 366 L254 370 L254 488 L246 484 Z" fill="#f4f0e4" stroke-width="4"/>
+<rect x="170" y="392" width="56" height="40" rx="3" fill="#fff" stroke-width="3"/>
+<path d="M178 426 L190 402 L202 426 Z" fill="#ffcf3a" stroke-width="3"/>
+<circle cx="212" cy="414" r="10" fill="#8ec8ff" stroke-width="3"/>
+</g>
+<path d="M150 372 C132 392 134 430 160 446 C182 456 206 448 214 432 C200 438 178 430 170 414 C164 402 164 388 168 378 Z" fill="#ffdcc0"/>
+<path d="M188 430 C200 422 218 424 222 436 C224 448 210 454 196 450" fill="#ffdcc0" stroke-width="5"/>
+<!-- 耳朵 -->
+<ellipse cx="146" cy="262" rx="18" ry="24" fill="#ffdcc0"/>
+<!-- 頭 -->
+<path d="M150 216 C150 160 196 132 244 132 C296 132 340 164 340 220 C340 282 304 330 244 330 C184 330 150 286 150 216 Z" fill="#ffdcc0"/>
+<!-- 頭髮 -->
+<path d="M119.8 253.0 Q124.3 244.3 134.7 234.6 Q122.4 227.5 116.0 220.1 Q122.6 212.9 135.1 206.1 Q125.0 196.1 120.8 187.3 Q129.0 182.1 142.9 178.8 Q135.7 166.5 133.8 156.9 Q143.1 153.9 157.3 154.3 Q153.5 140.5 154.2 130.8 Q163.9 130.3 177.6 134.3 Q177.4 120.1 180.6 110.8 Q190.1 112.8 202.3 120.2 Q205.8 106.4 211.2 98.3 Q219.9 102.7 229.8 112.9 Q236.7 100.5 244.0 94.0 Q251.3 100.5 258.2 112.9 Q268.1 102.7 276.8 98.3 Q282.2 106.4 285.7 120.2 Q297.9 112.8 307.4 110.8 Q310.6 120.1 310.4 134.3 Q324.1 130.3 333.8 130.8 Q334.5 140.5 330.7 154.3 Q344.9 153.9 354.2 156.9 Q352.3 166.5 345.1 178.8 Q359.0 182.1 367.2 187.3 Q363.0 196.1 352.9 206.1 Q365.4 212.9 372.0 220.1 Q365.6 227.5 353.3 234.6 Q363.7 244.3 368.2 253.0 L326 206 L304 190 L296 214 L280 190 L266 216 L252 190 L238 214 L226 188 L212 212 L200 192 C178 200 162 222 156 252 L134 240 Z" fill="#1e1c24" stroke-width="5"/>
+<path d="M196 130 L204 150 M246 116 L250 140 M290 124 L284 146" fill="none" stroke="#4a4858" stroke-width="4"/>
+<!-- 笑到瞇起來的眼睛 -->
+<path d="M184 252 Q202 236 218 252" fill="none" stroke-width="6"/>
+<path d="M268 252 Q286 236 302 252" fill="none" stroke-width="6"/>
+<path d="M180 222 L218 214 M270 214 L306 222" fill="none" stroke="#1e1c24" stroke-width="7"/>
+<ellipse cx="186" cy="282" rx="17" ry="10" fill="#ff9a8a" opacity="0.75" stroke="none"/><ellipse cx="304" cy="282" rx="17" ry="10" fill="#ff9a8a" opacity="0.75" stroke="none"/>
+<!-- 大笑的嘴 -->
+<path d="M206 288 Q244 346 282 288 Q244 298 206 288 Z" fill="#c2304a" stroke-width="5"/>
+<path d="M212 292 Q244 300 276 292 L272 302 Q244 308 216 302 Z" fill="#fff" stroke="none"/>
+<path d="M226 324 Q244 312 262 324 Q244 336 226 324 Z" fill="#ff8aa0" stroke="none"/>
+<!-- 圓眼鏡 -->
+<circle cx="202" cy="250" r="34" fill="#ffffff" fill-opacity="0.15" stroke-width="6"/>
+<circle cx="286" cy="250" r="34" fill="#ffffff" fill-opacity="0.15" stroke-width="6"/>
+<path d="M236 248 Q244 242 252 248" fill="none" stroke-width="5"/>
+<path d="M168 246 L150 238" fill="none" stroke-width="5"/>
+<path d="M190 232 L198 228" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M274 232 L282 228" fill="none" stroke="#fff" stroke-width="4"/></g>
+
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#0a0f28" stroke-width="13"><path d="M420 330 L452 330 M436 314 L436 346"/><path d="M462 392 L486 416 M486 392 L462 416"/><path d="M408 452 L440 452 M408 466 L440 466"/></g>
+<g stroke="#ffffff" stroke-width="6"><path d="M420 330 L452 330 M436 314 L436 346"/></g>
+<g stroke="#ffe680" stroke-width="6"><path d="M462 392 L486 416 M486 392 L462 416"/></g>
+<g stroke="#ff9ac0" stroke-width="6"><path d="M408 452 L440 452 M408 466 L440 466"/></g>
+</g>
+</g>
+</svg>

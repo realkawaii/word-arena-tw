@@ -51,6 +51,13 @@ function blobUnion(circles, fill) {
 
 // ---------- 出招特效（畫在右側，角色面向右） ----------
 const FX = {
+  chalk: () => `
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="${OUT}" stroke-width="13"><path d="M420 330 L452 330 M436 314 L436 346"/><path d="M462 392 L486 416 M486 392 L462 416"/><path d="M408 452 L440 452 M408 466 L440 466"/></g>
+<g stroke="#ffffff" stroke-width="6"><path d="M420 330 L452 330 M436 314 L436 346"/></g>
+<g stroke="#ffe680" stroke-width="6"><path d="M462 392 L486 416 M486 392 L462 416"/></g>
+<g stroke="#ff9ac0" stroke-width="6"><path d="M408 452 L440 452 M408 466 L440 466"/></g>
+</g>`,
   apple: () => `
 <g stroke="${OUT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M394 342 L420 338 M390 372 L418 372 M396 402 L420 406" fill="none" stroke="#fff" stroke-width="6"/>
@@ -308,30 +315,86 @@ ${atk
 ${cheeks([[160, 336], [340, 336]], '#ff9a8a')}`;
 };
 
-// 4. 螺甲：背著鋼板殼的犰狳
-C.boltshell = (m) => {
-  const shell = '#9aa3c7', face = '#e4dbff';
-  const head = m === 'attack' ? 'translate(18 -6)' : '';
-  return `<g transform="translate(-36 0)">
-<path d="M96 500 C70 500 56 480 58 458 L84 470 L80 446 L104 462 Z" fill="${shell}"/>
-<rect x="132" y="520" width="44" height="50" rx="16" fill="#7c84a8"/>
-<rect x="196" y="526" width="44" height="46" rx="16" fill="#7c84a8"/>
-<rect x="300" y="526" width="44" height="46" rx="16" fill="#7c84a8"/>
-<path d="M96 530 C96 380 170 270 270 270 C360 270 404 360 404 470 L404 530 Z" fill="${shell}"/>
-<path d="M150 530 C150 400 200 300 270 284 M210 530 C214 420 250 320 300 290 M270 530 C280 430 310 350 352 312" fill="none" stroke-width="5"/>
-<path d="M120 440 C180 420 300 420 400 440" fill="none" stroke="#c9cfeb" stroke-width="10"/>
-<g fill="#d2baff" stroke-width="4">
-<circle cx="170" cy="380" r="9"/><circle cx="232" cy="340" r="9"/><circle cx="300" cy="320" r="9"/><circle cx="196" cy="470" r="9"/><circle cx="262" cy="460" r="9"/>
+// 4. 邱老師：照使用者提供的圖做的角色——亂亂的黑髮、圓眼鏡、笑到瞇眼、灰色 T 恤、藍短褲、抱著數學課本、舉著教鞭
+C.teacherqiu = (m) => {
+  const atk = m === 'attack';
+  const skin = '#ffdcc0', hair = '#1e1c24', shirt = '#c9ccd6', shorts = '#3a5fa8', book = '#2f6fd0';
+  // 頭髮：一圈尖尖的亂髮
+  // 頭髮：蓬蓬的亂髮，用一圈圓弧小髮束組成
+  const tufts = [];
+  for (let k = 0; k <= 28; k++) {
+    const ang = (166 + (208 * k) / 28) * Math.PI / 180;
+    const r = k % 2 ? 110 : 128;
+    tufts.push([244 + r * Math.cos(ang), 222 + r * Math.sin(ang)]);
+  }
+  let hairPath = 'M' + tufts[0][0].toFixed(1) + ' ' + tufts[0][1].toFixed(1);
+  for (let k = 1; k < tufts.length; k++) {
+    const [x0, y0] = tufts[k - 1];
+    const [x1, y1] = tufts[k];
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    const dx = mx - 244, dy = my - 222, d = Math.hypot(dx, dy);
+    hairPath += ` Q${(mx + (dx / d) * 3).toFixed(1)} ${(my + (dy / d) * 3).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  hairPath += ' L326 206 L304 190 L296 214 L280 190 L266 216 L252 190 L238 214 L226 188 L212 212 L200 192 C178 200 162 222 156 252 L134 240 Z';
+  const pointer = atk
+    ? `<path d="M372 312 L486 300" stroke="${OUT}" stroke-width="13"/><path d="M372 312 L486 300" stroke="#e8c890" stroke-width="6"/>
+<path d="M480 286 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#fff3a8" stroke-width="3"/>`
+    : `<path d="M378 300 L448 168" stroke="${OUT}" stroke-width="13"/><path d="M378 300 L448 168" stroke="#e8c890" stroke-width="6"/>`;
+  return `
+<!-- 腳：白襪＋白球鞋 -->
+<rect x="196" y="500" width="30" height="40" fill="${skin}"/>
+<rect x="262" y="500" width="30" height="40" fill="${skin}"/>
+<rect x="194" y="528" width="34" height="22" fill="#fff"/>
+<rect x="260" y="528" width="34" height="22" fill="#fff"/>
+<path d="M176 572 C172 554 188 544 208 544 C226 544 236 552 236 566 L236 580 L180 580 Z" fill="#f4f4f8"/>
+<path d="M254 566 C254 552 264 544 282 544 C302 544 318 554 314 572 L310 580 L254 580 Z" fill="#f4f4f8"/>
+<path d="M178 574 L236 574 M254 574 L312 574" fill="none" stroke="#9aa0b4" stroke-width="5"/>
+<path d="M200 552 L214 556 M276 556 L290 552" fill="none" stroke="#9aa0b4" stroke-width="3"/>
+<!-- 藍短褲 -->
+<path d="M180 430 L310 430 L318 508 L254 510 L246 470 L238 510 L172 508 Z" fill="${shorts}"/>
+<!-- 灰色 T 恤 -->
+<path d="M184 326 L300 326 C316 330 330 344 336 362 L310 376 L306 442 L178 442 L176 380 L150 370 C156 348 168 332 184 326 Z" fill="${shirt}"/>
+<path d="M214 326 C222 340 262 340 270 326" fill="none" stroke="#a8acb8" stroke-width="5"/>
+<!-- 舉起來拿教鞭的手 -->
+${atk
+    ? `<path d="M314 346 C334 338 352 326 368 316 L378 334 C362 346 344 358 322 368 Z" fill="${skin}"/>`
+    : `<path d="M316 350 C334 336 352 318 366 300 L382 312 C368 332 350 352 328 370 Z" fill="${skin}"/>`}
+<path d="M300 334 C316 334 330 344 336 362 L314 372 C310 356 304 346 296 340 Z" fill="${shirt}"/>
+${pointer}
+<circle cx="${atk ? 378 : 378}" cy="${atk ? 318 : 304}" r="16" fill="${skin}"/>
+<!-- 抱在胸前的藍色數學課本 -->
+<g transform="rotate(-14 200 420)">
+<rect x="150" y="360" width="96" height="124" rx="6" fill="${book}"/>
+<path d="M246 366 L254 370 L254 488 L246 484 Z" fill="#f4f0e4" stroke-width="4"/>
+<rect x="170" y="392" width="56" height="40" rx="3" fill="#fff" stroke-width="3"/>
+<path d="M178 426 L190 402 L202 426 Z" fill="#ffcf3a" stroke-width="3"/>
+<circle cx="212" cy="414" r="10" fill="#8ec8ff" stroke-width="3"/>
 </g>
-<g transform="${head}">
-<path d="M330 380 C310 350 316 320 336 316 C350 330 354 352 352 372 Z" fill="${face}"/>
-<path d="M392 372 C400 340 420 326 436 332 C438 352 424 372 404 386 Z" fill="${face}"/>
-<ellipse cx="372" cy="452" rx="84" ry="74" fill="${face}"/>
-<path d="M300 400 C330 380 410 380 440 400 L430 410 C400 396 340 396 310 410 Z" fill="#a78bff"/>
-${eyes([[346, 446, 22], [410, 446, 22]], '#8a5cff', m, face)}
-${cheeks([[324, 482], [438, 482]], '#ff8ab0')}
-${mouth(384, 486, m)}
-</g></g>`;
+<path d="M150 372 C132 392 134 430 160 446 C182 456 206 448 214 432 C200 438 178 430 170 414 C164 402 164 388 168 378 Z" fill="${skin}"/>
+<path d="M188 430 C200 422 218 424 222 436 C224 448 210 454 196 450" fill="${skin}" stroke-width="5"/>
+<!-- 耳朵 -->
+<ellipse cx="146" cy="262" rx="18" ry="24" fill="${skin}"/>
+<!-- 頭 -->
+<path d="M150 216 C150 160 196 132 244 132 C296 132 340 164 340 220 C340 282 304 330 244 330 C184 330 150 286 150 216 Z" fill="${skin}"/>
+<!-- 頭髮 -->
+<path d="${hairPath}" fill="${hair}" stroke-width="5"/>
+<path d="M196 130 L204 150 M246 116 L250 140 M290 124 L284 146" fill="none" stroke="#4a4858" stroke-width="4"/>
+<!-- 笑到瞇起來的眼睛 -->
+<path d="M${atk ? 184 : 186} ${atk ? 252 : 256} Q202 ${atk ? 236 : 240} 218 ${atk ? 252 : 256}" fill="none" stroke-width="6"/>
+<path d="M${atk ? 268 : 270} ${atk ? 252 : 256} Q286 ${atk ? 236 : 240} 302 ${atk ? 252 : 256}" fill="none" stroke-width="6"/>
+<path d="M180 222 L218 214 M270 214 L306 222" fill="none" stroke="${hair}" stroke-width="7"/>
+${cheeks([[186, 282], [304, 282]], '#ff9a8a')}
+<!-- 大笑的嘴 -->
+<path d="M206 288 Q244 ${atk ? 346 : 338} 282 288 Q244 298 206 288 Z" fill="#c2304a" stroke-width="5"/>
+<path d="M212 292 Q244 300 276 292 L272 302 Q244 308 216 302 Z" fill="#fff" stroke="none"/>
+<path d="M226 ${atk ? 324 : 318} Q244 ${atk ? 312 : 308} 262 ${atk ? 324 : 318} Q244 ${atk ? 336 : 330} 226 ${atk ? 324 : 318} Z" fill="#ff8aa0" stroke="none"/>
+<!-- 圓眼鏡 -->
+<circle cx="202" cy="250" r="34" fill="#ffffff" fill-opacity="0.15" stroke-width="6"/>
+<circle cx="286" cy="250" r="34" fill="#ffffff" fill-opacity="0.15" stroke-width="6"/>
+<path d="M236 248 Q244 242 252 248" fill="none" stroke-width="5"/>
+<path d="M168 246 L150 238" fill="none" stroke-width="5"/>
+<path d="M190 232 L198 228" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M274 232 L282 228" fill="none" stroke="#fff" stroke-width="4"/>`;
 };
 
 // 5. 圓仔：圓滾滾的平頭男孩，穿藍色星星 T 恤、橘色球鞋（原創造型）
@@ -728,7 +791,7 @@ ${atk
 };
 
 const ELEMENT = {
-  pupig: 'plunger', seth: 'sand', kuromame: 'bone', boltshell: 'steel',
+  pupig: 'plunger', seth: 'sand', kuromame: 'bone', teacherqiu: 'chalk',
   yuanzai: 'star', guabao: 'grass', yaoyao: 'chomp', applebear: 'apple',
   spotty: 'star', squeaky: 'cheese', daiwofei: 'feather',
 };

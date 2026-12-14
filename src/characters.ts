@@ -18,14 +18,14 @@ import kuromameIdle from './assets/chars/kuromame-idle.svg';
 import kuromameAttack from './assets/chars/kuromame-attack.svg';
 import sethIdle from './assets/chars/seth-idle.svg';
 import sethAttack from './assets/chars/seth-attack.svg';
-import boltshellIdle from './assets/chars/boltshell-idle.svg';
-import boltshellAttack from './assets/chars/boltshell-attack.svg';
+import teacherqiuIdle from './assets/chars/teacherqiu-idle.svg';
+import teacherqiuAttack from './assets/chars/teacherqiu-attack.svg';
 import yaoyaoIdle from './assets/chars/yaoyao-idle.svg';
 import yaoyaoAttack from './assets/chars/yaoyao-attack.svg';
 import applebearIdle from './assets/chars/applebear-idle.svg';
 import applebearAttack from './assets/chars/applebear-attack.svg';
 
-export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'chalk' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -113,19 +113,19 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     idle: sethIdle,
     attack: sethAttack,
   },
-  boltshell: {
-    id: 'boltshell',
-    nameZh: '螺甲',
-    nameEn: 'BOLTSHELL',
-    title: 'IRON ROLLER',
-    color: '#a78bff',
-    glow: '#e2d8ff',
-    element: 'steel',
-    superZh: '鋼甲滾擊',
-    superEn: 'STEEL ROLLOUT',
-    superLine: '縮成鋼球 · 直接撞過去',
-    idle: boltshellIdle,
-    attack: boltshellAttack,
+  teacherqiu: {
+    id: 'teacherqiu',
+    nameZh: '邱老師',
+    nameEn: 'TEACHER QIU',
+    title: 'MATH MASTER',
+    color: '#3a5fa8',
+    glow: '#fff3a8',
+    element: 'chalk',
+    superZh: '帥氣的教學',
+    superEn: 'COOL LESSON',
+    superLine: '教鞭一指 · 全班都聽懂了',
+    idle: teacherqiuIdle,
+    attack: teacherqiuAttack,
   },
   yaoyao: {
     id: 'yaoyao',
