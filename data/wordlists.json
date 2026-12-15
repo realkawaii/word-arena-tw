@@ -1,8 +1,70 @@
 {
  "app": "word-arena",
  "version": 1,
- "updatedAt": 1797301609639,
+ "updatedAt": 1797302379574,
  "lists": [
+  {
+   "id": "list-mx8o6ev8s0y4v",
+   "name": "月份",
+   "grade": "國中",
+   "unit": "",
+   "words": [
+    {
+     "en": "month",
+     "zh": "月份"
+    },
+    {
+     "en": "January",
+     "zh": "一月"
+    },
+    {
+     "en": "February",
+     "zh": "二月"
+    },
+    {
+     "en": "March",
+     "zh": "三月"
+    },
+    {
+     "en": "April",
+     "zh": "四月"
+    },
+    {
+     "en": "May",
+     "zh": "五月"
+    },
+    {
+     "en": "June",
+     "zh": "六月"
+    },
+    {
+     "en": "July",
+     "zh": "七月"
+    },
+    {
+     "en": "August",
+     "zh": "八月"
+    },
+    {
+     "en": "September",
+     "zh": "九月"
+    },
+    {
+     "en": "October",
+     "zh": "十月"
+    },
+    {
+     "en": "November",
+     "zh": "十一月"
+    },
+    {
+     "en": "December",
+     "zh": "十二月"
+    }
+   ],
+   "createdAt": 1796369909190,
+   "updatedAt": 1796370097258
+  },
   {
    "id": "list-mx8u9ks6f8kx1",
    "name": "翰林",
@@ -336,6 +398,282 @@
    ],
    "createdAt": 1796607156086,
    "updatedAt": 1796607156086
+  },
+  {
+   "id": "list-mxclwikosz0bd",
+   "name": "身體部位",
+   "grade": "國中",
+   "unit": "",
+   "words": [
+    {
+     "en": "mouth",
+     "zh": "嘴巴"
+    },
+    {
+     "en": "nose",
+     "zh": "鼻子"
+    },
+    {
+     "en": "tongue",
+     "zh": "舌頭"
+    },
+    {
+     "en": "tooth",
+     "zh": "牙齒"
+    },
+    {
+     "en": "ankle",
+     "zh": "腳踝"
+    },
+    {
+     "en": "arm",
+     "zh": "手臂"
+    },
+    {
+     "en": "back",
+     "zh": "背部"
+    },
+    {
+     "en": "body",
+     "zh": "身體"
+    },
+    {
+     "en": "bone",
+     "zh": "骨頭"
+    },
+    {
+     "en": "finger",
+     "zh": "手指"
+    },
+    {
+     "en": "foot",
+     "zh": "腳"
+    },
+    {
+     "en": "hand",
+     "zh": "手"
+    },
+    {
+     "en": "head",
+     "zh": "頭"
+    },
+    {
+     "en": "hip",
+     "zh": "臀部"
+    },
+    {
+     "en": "knee",
+     "zh": "膝蓋"
+    },
+    {
+     "en": "leg",
+     "zh": "腿"
+    },
+    {
+     "en": "nail",
+     "zh": "指甲"
+    },
+    {
+     "en": "neck",
+     "zh": "脖子"
+    },
+    {
+     "en": "shoulder",
+     "zh": "肩膀"
+    },
+    {
+     "en": "skin",
+     "zh": "皮膚"
+    },
+    {
+     "en": "throat",
+     "zh": "喉嚨"
+    },
+    {
+     "en": "thumb",
+     "zh": "拇指"
+    },
+    {
+     "en": "toe",
+     "zh": "腳趾"
+    },
+    {
+     "en": "waist",
+     "zh": "腰部"
+    },
+    {
+     "en": "wrist",
+     "zh": "手腕"
+    }
+   ],
+   "createdAt": 1796607881446,
+   "updatedAt": 1796607881446
+  },
+  {
+   "id": "list-mxcm35uhx9mxj",
+   "name": "B5L5南一",
+   "grade": "國中",
+   "unit": "",
+   "words": [
+    {
+     "en": "radio",
+     "zh": "廣播；收音機"
+    },
+    {
+     "en": "mail",
+     "zh": "信件"
+    },
+    {
+     "en": "elementary school",
+     "zh": "國小"
+    },
+    {
+     "en": "bright",
+     "zh": "鮮豔的"
+    },
+    {
+     "en": "color-blind",
+     "zh": "色盲的"
+    },
+    {
+     "en": "quickly",
+     "zh": "快速地"
+    },
+    {
+     "en": "correct",
+     "zh": "正確的"
+    },
+    {
+     "en": "pop up",
+     "zh": "出現"
+    },
+    {
+     "en": "host",
+     "zh": "主持人"
+    },
+    {
+     "en": "bull",
+     "zh": "公牛"
+    },
+    {
+     "en": "cape",
+     "zh": "披風"
+    },
+    {
+     "en": "on air",
+     "zh": "正在播出"
+    },
+    {
+     "en": "slide",
+     "zh": "滑梯"
+    },
+    {
+     "en": "swing",
+     "zh": "鞦韆"
+    },
+    {
+     "en": "seesaw",
+     "zh": "蹺蹺板"
+    },
+    {
+     "en": "pipe",
+     "zh": "水管"
+    },
+    {
+     "en": "blanket",
+     "zh": "毛毯"
+    },
+    {
+     "en": "smoke",
+     "zh": "煙霧"
+    },
+    {
+     "en": "campfire",
+     "zh": "營火"
+    },
+    {
+     "en": "pet",
+     "zh": "寵物"
+    },
+    {
+     "en": "push",
+     "zh": "推"
+    },
+    {
+     "en": "energy",
+     "zh": "能量"
+    },
+    {
+     "en": "pull",
+     "zh": "拉"
+    },
+    {
+     "en": "planet",
+     "zh": "行星"
+    },
+    {
+     "en": "allow",
+     "zh": "使……有可能"
+    },
+    {
+     "en": "gray",
+     "zh": "灰色；灰色的"
+    },
+    {
+     "en": "round",
+     "zh": "圓形的"
+    },
+    {
+     "en": "angle",
+     "zh": "角度"
+    },
+    {
+     "en": "north",
+     "zh": "北方"
+    },
+    {
+     "en": "east",
+     "zh": "東方"
+    },
+    {
+     "en": "west",
+     "zh": "西方"
+    },
+    {
+     "en": "south",
+     "zh": "南方"
+    },
+    {
+     "en": "movement",
+     "zh": "動作"
+    },
+    {
+     "en": "visual",
+     "zh": "視覺的"
+    },
+    {
+     "en": "degree",
+     "zh": "度數"
+    },
+    {
+     "en": "vision",
+     "zh": "視覺"
+    },
+    {
+     "en": "study",
+     "zh": "研究"
+    },
+    {
+     "en": "show",
+     "zh": "顯示"
+    },
+    {
+     "en": "appear",
+     "zh": "呈現"
+    }
+   ],
+   "createdAt": 1796608142233,
+   "updatedAt": 1797301802756
   },
   {
    "id": "list-mxdv00894thfm",
