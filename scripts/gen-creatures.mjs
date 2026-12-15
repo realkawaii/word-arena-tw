@@ -51,6 +51,10 @@ function blobUnion(circles, fill) {
 
 // ---------- 出招特效（畫在右側，角色面向右） ----------
 const FX = {
+  sparkle: () => {
+    const st = (x, y, r, c) => `<path d="M${x} ${y - r} Q${x + r * 0.18} ${y - r * 0.18} ${x + r} ${y} Q${x + r * 0.18} ${y + r * 0.18} ${x} ${y + r} Q${x - r * 0.18} ${y + r * 0.18} ${x - r} ${y} Q${x - r * 0.18} ${y - r * 0.18} ${x} ${y - r} Z" fill="${c}" stroke="${OUT}" stroke-width="3"/>`;
+    return st(452, 236, 22, '#fff6b0') + st(476, 300, 14, '#fff') + st(440, 352, 18, '#e6dcff') + st(470, 410, 10, '#fff6b0');
+  },
   anger: () => `
 <g stroke="${OUT}" stroke-linecap="round">
 <path d="M420 300 L440 286 M432 340 L462 334 M424 384 L450 396" fill="none" stroke="#fff" stroke-width="7"/>
@@ -1061,7 +1065,81 @@ ${anger(atk ? 172 : 178, atk ? 140 : 146, atk ? 1.15 : 1)}
 <path d="M190 240 L198 236 M274 240 L282 236" fill="none" stroke="#fff" stroke-width="4"/>`;
 };
 
+// 21. 大吉男學生：照使用者提供的插畫做的角色——短刺刺黑髮、棕色大眼、開口大笑、紫白拼色運動服（胸前「大吉」）
+C.daji = (m) => {
+  const atk = m === 'attack';
+  const skin = '#ffd9b8', hair = '#16151c', purple = '#6b54c4', shorts = '#3b2f7a';
+  const shirt = 'M190 338 L310 338 C330 344 346 360 352 380 L322 398 L318 452 L182 452 L178 398 L148 380 C154 360 170 344 190 338 Z';
+  const spark = (x, y, r, c) => `<path d="M${x} ${y - r} Q${x + r * 0.18} ${y - r * 0.18} ${x + r} ${y} Q${x + r * 0.18} ${y + r * 0.18} ${x} ${y + r} Q${x - r * 0.18} ${y + r * 0.18} ${x - r} ${y} Q${x - r * 0.18} ${y - r * 0.18} ${x} ${y - r} Z" fill="${c}" stroke-width="3"/>`;
+  const leftArm = `<path d="M158 376 C146 400 140 430 142 452 L164 454 C164 432 170 408 180 392 Z" fill="${skin}"/><circle cx="153" cy="462" r="15" fill="${skin}"/>`;
+  const rightArm = atk
+    ? `<path d="M330 376 C356 360 376 334 386 306 L406 314 C396 346 372 378 344 398 Z" fill="${skin}"/>
+<path d="M392 290 L382 254 M404 288 L412 252" fill="none" stroke="${OUT}" stroke-width="17" stroke-linecap="round"/>
+<path d="M392 290 L382 254 M404 288 L412 252" fill="none" stroke="${skin}" stroke-width="9" stroke-linecap="round"/>
+<circle cx="398" cy="298" r="17" fill="${skin}"/>
+<path d="M388 302 Q398 308 408 300" fill="none" stroke-width="3"/>`
+    : `<path d="M342 376 C354 400 360 430 358 452 L336 454 C336 432 330 408 320 392 Z" fill="${skin}"/><circle cx="347" cy="462" r="15" fill="${skin}"/>`;
+  return `
+<!-- 腳：白襪＋白底紫線球鞋 -->
+<rect x="198" y="506" width="30" height="38" fill="${skin}"/>
+<rect x="272" y="506" width="30" height="38" fill="${skin}"/>
+<rect x="198" y="530" width="30" height="16" fill="#fff"/>
+<rect x="272" y="530" width="30" height="16" fill="#fff"/>
+<path d="M166 580 C162 560 180 548 200 548 C220 548 232 556 232 570 L232 582 L170 582 Z" fill="#f4f4f8"/>
+<path d="M268 570 C268 556 280 548 300 548 C320 548 338 560 334 580 L330 582 L268 582 Z" fill="#f4f4f8"/>
+<path d="M186 562 L214 560 M286 560 L314 562" fill="none" stroke="${purple}" stroke-width="5"/>
+<path d="M168 576 L232 576 M268 576 L332 576" fill="none" stroke="#9aa0b4" stroke-width="5"/>
+<!-- 深紫運動短褲 -->
+<path d="M184 446 L316 446 L324 512 L258 514 L250 478 L242 514 L176 512 Z" fill="${shorts}"/>
+<path d="M190 506 L238 508 M262 508 L318 506" fill="none" stroke="#fff" stroke-width="4"/>
+<!-- 手臂 -->
+${leftArm}
+${atk ? '' : rightArm}
+<!-- 脖子 -->
+<rect x="234" y="316" width="32" height="26" fill="${skin}"/>
+<!-- 紫白拼色運動服 -->
+<path d="${shirt}" fill="#f7f7fb"/>
+<path d="M190 338 L310 338 C330 344 346 360 352 380 L322 398 L321 394 L179 394 L178 398 L148 380 C154 360 170 344 190 338 Z" fill="${purple}" stroke="none"/>
+<path d="M180 394 L320 394" fill="none" stroke="#9cc8f0" stroke-width="5"/>
+<path d="${shirt}" fill="none"/>
+<path d="M222 338 C230 360 270 360 278 338" fill="none" stroke="#f4f4f8" stroke-width="10"/>
+<path d="M217 338 C226 366 274 366 283 338" fill="none" stroke-width="3"/>
+<path d="M162 372 L176 380 M338 372 L324 380" fill="none" stroke="#8a78dc" stroke-width="4"/>
+<text x="300" y="420" font-size="19" font-weight="900" fill="#4a5bb0" stroke="none" font-family="sans-serif">大</text>
+<text x="300" y="442" font-size="19" font-weight="900" fill="#4a5bb0" stroke="none" font-family="sans-serif">吉</text>
+${atk ? rightArm : ''}
+<!-- 耳朵 -->
+<ellipse cx="154" cy="252" rx="17" ry="24" fill="${skin}"/>
+<ellipse cx="346" cy="252" rx="17" ry="24" fill="${skin}"/>
+<!-- 頭 -->
+<path d="M156 222 C156 160 200 134 250 134 C302 134 344 164 344 222 C344 284 308 330 250 330 C192 330 156 288 156 222 Z" fill="${skin}"/>
+<!-- 短刺刺黑髮 -->
+<path d="M150 236 C140 190 150 150 180 128 L176 110 L200 120 L204 98 L226 112 L240 90 L256 108 L276 92 L284 112 L306 102 L306 124 L328 120 L322 140 C346 160 354 200 348 236 L338 236 C334 212 328 196 318 186 L306 200 L296 180 L282 198 L270 178 L256 196 L244 178 L230 198 L218 180 L206 200 L194 184 C178 200 170 218 166 238 Z" fill="${hair}"/>
+<path d="M214 130 L222 150 M262 120 L266 142 M296 132 L292 152" fill="none" stroke="#4a4858" stroke-width="4"/>
+<!-- 濃眉 -->
+<path d="M192 214 Q210 204 228 212 M272 212 Q290 204 308 214" fill="none" stroke="${hair}" stroke-width="8"/>
+<!-- 棕色大眼（笑的時候瞇一點） -->
+<ellipse cx="212" cy="242" rx="16" ry="${atk ? 15 : 18}" fill="#fff" stroke-width="4"/>
+<ellipse cx="288" cy="242" rx="16" ry="${atk ? 15 : 18}" fill="#fff" stroke-width="4"/>
+<circle cx="213" cy="244" r="12" fill="#7a4520" stroke="none"/>
+<circle cx="287" cy="244" r="12" fill="#7a4520" stroke="none"/>
+<circle cx="213" cy="245" r="6" fill="#2a160a" stroke="none"/>
+<circle cx="287" cy="245" r="6" fill="#2a160a" stroke="none"/>
+<circle cx="217" cy="239" r="4" fill="#fff" stroke="none"/>
+<circle cx="291" cy="239" r="4" fill="#fff" stroke="none"/>
+<!-- 臉紅 -->
+<ellipse cx="188" cy="272" rx="14" ry="8" fill="#ff9a9a" fill-opacity="0.55" stroke="none"/>
+<ellipse cx="312" cy="272" rx="14" ry="8" fill="#ff9a9a" fill-opacity="0.55" stroke="none"/>
+<path d="M251 256 Q246 268 253 270" fill="none" stroke="#c98a6a" stroke-width="3"/>
+<!-- 開口大笑 -->
+<path d="M214 282 Q250 288 286 282 C284 314 268 326 250 326 C232 326 216 314 214 282 Z" fill="#b5434f" stroke-width="5"/>
+<path d="M219 285 Q250 291 281 285 C280 293 220 293 219 285 Z" fill="#fff" stroke="none"/>
+<path d="M232 318 Q250 304 268 318 Q250 328 232 318 Z" fill="#ff8a9a" stroke="none"/>
+${atk ? spark(150, 170, 16, '#fff6b0') + spark(356, 180, 12, '#fff') : spark(360, 176, 10, '#fff6b0')}`;
+};
+
 const ELEMENT = {
+  daji: 'sparkle',
   angryqiu: 'anger',
   torchbun: 'fire', bubblefin: 'water', voltmoth: 'thunder', frostmochi: 'ice',
   boltshell: 'steel', puffwing: 'wind', lanternwisp: 'ghost', fantail: 'water',

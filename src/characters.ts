@@ -42,8 +42,10 @@ import fantailIdle from './assets/chars/fantail-idle.svg';
 import fantailAttack from './assets/chars/fantail-attack.svg';
 import angryqiuIdle from './assets/chars/angryqiu-idle.svg';
 import angryqiuAttack from './assets/chars/angryqiu-attack.svg';
+import dajiIdle from './assets/chars/daji-idle.svg';
+import dajiAttack from './assets/chars/daji-attack.svg';
 
-export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'chalk' | 'anger' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'chalk' | 'anger' | 'sparkle' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -340,6 +342,20 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     superLine: '手指一指 · 全班立刻坐好',
     idle: angryqiuIdle,
     attack: angryqiuAttack,
+  },
+  daji: {
+    id: 'daji',
+    nameZh: '大吉男學生',
+    nameEn: 'DAJI BOY',
+    title: 'SCHOOL HEARTTHROB',
+    color: '#6b54c4',
+    glow: '#e6dcff',
+    element: 'sparkle',
+    superZh: '全校我最帥',
+    superEn: 'HANDSOMEST IN SCHOOL',
+    superLine: '笑容一閃 · 全校都尖叫',
+    idle: dajiIdle,
+    attack: dajiAttack,
   },
 };
 

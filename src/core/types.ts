@@ -216,6 +216,7 @@ export const CHARACTER_ID_LIST = [
   'lanternwisp',
   'fantail',
   'angryqiu',
+  'daji',
 ] as const;
 export type CharacterId = (typeof CHARACTER_ID_LIST)[number];
 
