@@ -874,7 +874,7 @@
 }
 .cs-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   grid-auto-rows: 138px;
   gap: 8px;
 }
@@ -908,7 +908,7 @@
   object-fit: contain;
 }
 .cs-card-name {
-  font-size: 22px;
+  font-size: 20px;
   line-height: 28px;
   white-space: nowrap;
 }
@@ -927,4 +927,4 @@
   font-size: 30px;
   color: var(--text-dim);
 }
-.cs-card-name.cs-card-name-long { font-size: 17px; letter-spacing: -0.5px; }
+.cs-card-name.cs-card-name-long { font-size: 15px; letter-spacing: -1px; }

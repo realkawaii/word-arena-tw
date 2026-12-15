@@ -44,8 +44,10 @@ import angryqiuIdle from './assets/chars/angryqiu-idle.svg';
 import angryqiuAttack from './assets/chars/angryqiu-attack.svg';
 import dajiIdle from './assets/chars/daji-idle.svg';
 import dajiAttack from './assets/chars/daji-attack.svg';
+import angryzouIdle from './assets/chars/angryzou-idle.svg';
+import angryzouAttack from './assets/chars/angryzou-attack.svg';
 
-export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'chalk' | 'anger' | 'sparkle' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'chalk' | 'anger' | 'sparkle' | 'fist' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -356,6 +358,20 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     superLine: '笑容一閃 · 全校都尖叫',
     idle: dajiIdle,
     attack: dajiAttack,
+  },
+  angryzou: {
+    id: 'angryzou',
+    nameZh: '憤怒的鄒老師',
+    nameEn: 'ANGRY ZOU',
+    title: 'IRON FIST TEACHER',
+    color: '#4f8fcf',
+    glow: '#ffcf7a',
+    element: 'fist',
+    superZh: '無敵鐵拳',
+    superEn: 'INVINCIBLE IRON FIST',
+    superLine: '握緊拳頭 · 一拳讓你清醒',
+    idle: angryzouIdle,
+    attack: angryzouAttack,
   },
 };
 
