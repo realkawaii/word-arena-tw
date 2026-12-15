@@ -159,11 +159,13 @@ export const mountResult: MountFn = (root, ctx, params) => {
     : playerLabel(winner, data.battle) + ' 獲勝！';
 
   const again = h('button', { class: 'btn btn-primary sc-result-again', type: 'button' }, '再來一局');
-  const setup = h('button', { class: 'btn btn-ghost', type: 'button' }, '換詞表 / 換人');
+  const setup = h('button', { class: 'btn btn-ghost', type: 'button' }, '換詞表 / 改規則');
   const home = h('button', { class: 'btn btn-ghost', type: 'button' }, '回主頁');
   onTap(again, () => {
     ctx.audio.play('tap');
-    ctx.go('battle', data.battle);
+    // 再來一局：同一個詞表和規則，直接回到選角色畫面（上一局選的角色會先幫你選好）
+    const { listId, listName, words, config } = data.battle;
+    ctx.go('charselect', { listId, listName, words, config });
   });
   onTap(setup, () => {
     ctx.audio.play('tap');
