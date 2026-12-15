@@ -116,8 +116,35 @@ function httpError(status: number, action: string): Error {
   return new Error(action + '失敗（HTTP ' + status + '）');
 }
 
+function rawUrl(): string {
+  const r = repoInfo();
+  return 'https://raw.githubusercontent.com/' + r.owner + '/' + r.repo + '/' + BRANCH + '/' + FILE_PATH;
+}
+
+/** 沒有金鑰的裝置共用同一個網路時（例如整間教室），GitHub API 每小時讀取次數有限；
+ * 被限制時改從 raw.githubusercontent.com 下載（可能慢幾分鐘才看到最新內容）。 */
+async function fetchRaw(): Promise<Remote> {
+  const res = await fetch(rawUrl() + '?t=' + Date.now(), { cache: 'no-store' });
+  if (res.status === 404) return { data: { lists: [], deleted: {} }, sha: null };
+  if (!res.ok) throw httpError(res.status, '讀取雲端詞表');
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(await res.text());
+  } catch {
+    parsed = null;
+  }
+  return { data: normalizeSyncData(parsed), sha: null };
+}
+
 async function fetchRemote(): Promise<Remote> {
-  const res = await fetch(apiUrl() + '?ref=' + BRANCH + '&t=' + Date.now(), { headers: headers(), cache: 'no-store' });
+  let res: Response;
+  try {
+    res = await fetch(apiUrl() + '?ref=' + BRANCH + '&t=' + Date.now(), { headers: headers(), cache: 'no-store' });
+  } catch (e) {
+    if (!getToken()) return fetchRaw();
+    throw e;
+  }
+  if (!getToken() && (res.status === 403 || res.status === 429)) return fetchRaw();
   if (res.status === 404) {
     // 檔案還沒建立：repo 存在但沒有詞表
     return { data: { lists: [], deleted: {} }, sha: null };
@@ -160,6 +187,21 @@ const dataListeners: Array<() => void> = [];
 let running: Promise<void> | null = null;
 let again = false;
 let pushTimer: number | undefined;
+let lastRemote: SyncData | null = null;
+
+/** 這台裝置上有幾份詞表還沒出現在雲端（沒金鑰、或還沒上傳成功）。還沒連過雲端時回傳 -1。 */
+export function localOnlyCount(): number {
+  if (!lastRemote) return -1;
+  const remote: Record<string, number> = {};
+  for (let i = 0; i < lastRemote.lists.length; i++) remote[lastRemote.lists[i].id] = lastRemote.lists[i].updatedAt;
+  const local = getLocalSyncData().lists;
+  let n = 0;
+  for (let i = 0; i < local.length; i++) {
+    const r = remote[local[i].id];
+    if (r === undefined || r < local[i].updatedAt) n++;
+  }
+  return n;
+}
 
 function setStatus(s: CloudStatus): void {
   status = s;
@@ -198,9 +240,11 @@ async function syncOnce(): Promise<void> {
       replaceLocalSyncData(merged);
       for (let i = 0; i < dataListeners.length; i++) dataListeners[i]();
     }
+    lastRemote = remote.data;
     if (!canUpload() || sameSyncData(merged, remote.data)) break;
     const r = await putRemote(merged, remote.sha);
     if (r === 'ok') {
+      lastRemote = merged;
       pushed = true;
       break;
     }

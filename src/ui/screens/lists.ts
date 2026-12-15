@@ -10,7 +10,7 @@ import {
 } from '../../core/storage';
 import { parseWordText, serializeWords, validateForBattle, type ParseError } from '../../core/wordlist';
 import { h, onTap, uid } from '../common/dom';
-import { canUpload, getStatus, getToken, onRemoteData, onStatus, repoInfo, setToken, syncNow, type CloudStatus } from '../../core/cloud';
+import { canUpload, getStatus, localOnlyCount, getToken, onRemoteData, onStatus, repoInfo, setToken, syncNow, type CloudStatus } from '../../core/cloud';
 
 type FilterKey = '全部' | '國小' | '國中' | '數學' | '我的';
 
@@ -332,8 +332,9 @@ export const mountLists: MountFn = (root, ctx, params) => {
       updatedAt: now,
     };
     saveList(list);
-    showToast('已儲存');
     goBrowse();
+    if (canUpload()) showToast('已儲存，正在上傳到雲端');
+    else warnNoKey('『' + list.name + '』已存在這台裝置。');
   }
 
   function doDelete() {
@@ -347,8 +348,9 @@ export const mountLists: MountFn = (root, ctx, params) => {
       okClass: 'btn-danger',
       onOk: () => {
         deleteList(id);
-        showToast('已刪除');
         goBrowse();
+        if (canUpload()) showToast('已刪除');
+        else warnNoKey('已在這台裝置刪除。');
       },
     });
   }
@@ -412,8 +414,9 @@ export const mountLists: MountFn = (root, ctx, params) => {
         showToast(result.error);
         return;
       }
-      showToast('匯入 ' + result.added + ' 份，跳過 ' + result.skipped + ' 份');
       if (view === 'browse') paintBrowse();
+      if (canUpload() || result.added === 0) showToast('匯入 ' + result.added + ' 份，跳過 ' + result.skipped + ' 份');
+      else warnNoKey('匯入了 ' + result.added + ' 份詞表，存在這台裝置。');
     };
     reader.onerror = () => showToast('讀取檔案失敗');
     reader.readAsText(file, 'utf-8');
@@ -422,8 +425,20 @@ export const mountLists: MountFn = (root, ctx, params) => {
   // ---------- 雲端同步 ----------
   let cloudText: HTMLElement | null = null;
 
+  /** 沒有金鑰的裝置存了詞表：講清楚其他電腦看不到，並可直接去設定金鑰。 */
+  function warnNoKey(what: string) {
+    showModal({
+      title: '其他電腦還看不到',
+      body: what + '這台裝置還沒設定 GitHub 金鑰，所以只存在這台，不會上傳到雲端。設定金鑰後，這台的詞表會自動上傳，其他電腦打開遊戲就看得到。',
+      ok: '現在設定金鑰',
+      okClass: 'btn-primary',
+      onOk: () => showCloudSettings(),
+    });
+  }
+
   function cloudLabel(st: CloudStatus): string {
-    const mode = canUpload() ? '' : '（這台只下載）';
+    const pending = localOnlyCount();
+    const mode = canUpload() ? '' : pending > 0 ? '（有 ' + pending + ' 份只存在這台，其他電腦看不到）' : '（這台只下載）';
     if (st.kind === 'syncing') return '同步中…';
     if (st.kind === 'error') return st.message;
     if (st.kind === 'ok') {
@@ -438,7 +453,7 @@ export const mountLists: MountFn = (root, ctx, params) => {
     if (!cloudText) return;
     const st = getStatus();
     cloudText.textContent = cloudLabel(st);
-    cloudText.className = 'ls-cloud-text' + (st.kind === 'error' ? ' err' : '');
+    cloudText.className = 'ls-cloud-text' + (st.kind === 'error' || (!canUpload() && localOnlyCount() > 0) ? ' err' : '');
   }
 
   function showCloudSettings() {
