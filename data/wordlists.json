@@ -1,7 +1,7 @@
 {
  "app": "word-arena",
  "version": 1,
- "updatedAt": 1796765006185,
+ "updatedAt": 1797292806226,
  "lists": [
   {
    "id": "list-mx8u9ks6f8kx1",
@@ -446,6 +446,36 @@
    ],
    "createdAt": 1796764984604,
    "updatedAt": 1796764984604
+  },
+  {
+   "id": "list-mxnxqcsyfur3m",
+   "name": "1215",
+   "grade": "其他",
+   "unit": "",
+   "words": [
+    {
+     "en": "south",
+     "zh": "南方"
+    },
+    {
+     "en": "host",
+     "zh": "主持人"
+    },
+    {
+     "en": "bull",
+     "zh": "公牛"
+    },
+    {
+     "en": "cape",
+     "zh": "披風"
+    },
+    {
+     "en": "on air",
+     "zh": "正在播出"
+    }
+   ],
+   "createdAt": 1797292806226,
+   "updatedAt": 1797292806226
   }
  ],
  "deleted": {
