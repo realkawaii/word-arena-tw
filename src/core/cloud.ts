@@ -11,6 +11,7 @@ import {
   sameSyncData,
   type SyncData,
 } from './storage';
+import { SHEET_SYNC_URL } from './cloud-config';
 
 const KEY_TOKEN = 'wordarena.cloud.token';
 const KEY_LAST = 'wordarena.cloud.last';
@@ -67,8 +68,12 @@ export function getToken(): string {
 export function setToken(token: string): void {
   safeSet(KEY_TOKEN, token.trim() ? token.trim() : null);
 }
+/** 是否使用 Google 試算表同步（不需要金鑰，每台裝置都能上傳）。 */
+export function sheetMode(): boolean {
+  return !!SHEET_SYNC_URL;
+}
 export function canUpload(): boolean {
-  return !!getToken();
+  return sheetMode() || !!getToken();
 }
 export function lastSyncAt(): number {
   const v = Number(safeGet(KEY_LAST) || 0);
@@ -180,6 +185,64 @@ async function putRemote(data: SyncData, sha: string | null): Promise<'ok' | 'co
   return 'ok';
 }
 
+// ---------- Google 試算表 ----------
+function sheetError(): Error {
+  return new Error('雲端試算表暫時連不上，詞表先存在這台裝置');
+}
+
+async function fetchSheet(): Promise<SyncData> {
+  const res = await fetch(SHEET_SYNC_URL + (SHEET_SYNC_URL.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw sheetError();
+  const body = await res.json();
+  if (!body || body.error) throw sheetError();
+  return normalizeSyncData(body);
+}
+
+/** 上傳到試算表：那邊會和現有內容合併，再把合併結果傳回來。 */
+async function postSheet(data: SyncData): Promise<SyncData> {
+  const res = await fetch(SHEET_SYNC_URL, {
+    method: 'POST',
+    // 用 text/plain 避免瀏覽器先送預檢請求（Apps Script 不支援）
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ lists: JSON.parse(canonicalSync(data)).lists, deleted: data.deleted }),
+  });
+  if (!res.ok) throw sheetError();
+  const body = await res.json();
+  if (!body || body.error) throw sheetError();
+  return normalizeSyncData(body);
+}
+
+function emitData(): void {
+  for (let i = 0; i < dataListeners.length; i++) dataListeners[i]();
+}
+
+async function syncSheetOnce(): Promise<boolean> {
+  let remote = await fetchSheet();
+  if (remote.lists.length === 0 && Object.keys(remote.deleted).length === 0) {
+    // 試算表剛建好還是空的：先把原本放在 GitHub 的詞表搬進去
+    try {
+      remote = mergeSyncData(remote, (await fetchRaw()).data);
+    } catch {
+      // 搬不到就算了，至少會上傳這台裝置的詞表
+    }
+  }
+  lastRemote = remote;
+  let merged = mergeSyncData(getLocalSyncData(), remote);
+  let pushed = false;
+  if (!sameSyncData(merged, remote)) {
+    const saved = await postSheet(merged);
+    lastRemote = saved;
+    pushed = true;
+    // 上傳期間這台如果又改了，再合併一次
+    merged = mergeSyncData(getLocalSyncData(), saved);
+  }
+  if (!sameSyncData(merged, getLocalSyncData())) {
+    replaceLocalSyncData(merged);
+    emitData();
+  }
+  return pushed;
+}
+
 // ---------- 同步流程 ----------
 let status: CloudStatus = { kind: 'idle' };
 const listeners: Array<(s: CloudStatus) => void> = [];
@@ -231,6 +294,12 @@ export function onRemoteData(fn: () => void): () => void {
 }
 
 async function syncOnce(): Promise<void> {
+  if (sheetMode()) {
+    const p = await syncSheetOnce();
+    safeSet(KEY_LAST, String(Date.now()));
+    setStatus({ kind: 'ok', at: Date.now(), pushed: p });
+    return;
+  }
   let pushed = false;
   for (let attempt = 0; attempt < 3; attempt++) {
     const remote = await fetchRemote();

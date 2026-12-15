@@ -10,7 +10,7 @@ import {
 } from '../../core/storage';
 import { parseWordText, serializeWords, validateForBattle, type ParseError } from '../../core/wordlist';
 import { h, onTap, uid } from '../common/dom';
-import { canUpload, getStatus, localOnlyCount, getToken, onRemoteData, onStatus, repoInfo, setToken, syncNow, type CloudStatus } from '../../core/cloud';
+import { canUpload, getStatus, localOnlyCount, sheetMode, getToken, onRemoteData, onStatus, repoInfo, setToken, syncNow, type CloudStatus } from '../../core/cloud';
 
 type FilterKey = '全部' | '國小' | '國中' | '數學' | '我的';
 
@@ -458,6 +458,19 @@ export const mountLists: MountFn = (root, ctx, params) => {
 
   function showCloudSettings() {
     closeModal();
+    if (sheetMode()) {
+      showModal({
+        title: '雲端詞表',
+        body: '詞表存在老師的 Google 試算表裡，不用金鑰：每台裝置新增、修改、刪除詞表都會自動上傳，其他裝置打開遊戲（或切回遊戲畫面）就會看到。',
+        ok: '立即同步',
+        okClass: 'btn-primary',
+        onOk: () => {
+          showToast('正在同步…');
+          void syncNow();
+        },
+      });
+      return;
+    }
     const r = repoInfo();
     const input = h('input', {
       class: 'ls-input ls-token-input',
