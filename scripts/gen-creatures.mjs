@@ -51,6 +51,14 @@ function blobUnion(circles, fill) {
 
 // ---------- 出招特效（畫在右側，角色面向右） ----------
 const FX = {
+  anger: () => `
+<g stroke="${OUT}" stroke-linecap="round">
+<path d="M420 300 L440 286 M432 340 L462 334 M424 384 L450 396" fill="none" stroke="#fff" stroke-width="7"/>
+<g transform="translate(470 360) scale(1.1)"><circle r="26" fill="#fff" stroke-width="5"/>
+<g fill="none" stroke="#e23b30" stroke-width="7"><path d="M-17 -5 Q-6 -6 -5 -17"/><path d="M5 -17 Q6 -6 17 -5"/><path d="M17 5 Q6 6 5 17"/><path d="M-5 17 Q-6 6 -17 5"/></g></g>
+<path d="M448 430 L452 470 M454 486 L454 488" fill="none" stroke="#e23b30" stroke-width="10"/>
+<path d="M476 430 L478 470 M480 486 L480 488" fill="none" stroke="#e23b30" stroke-width="10"/>
+</g>`,
   chalk: () => `
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <g stroke="${OUT}" stroke-width="13"><path d="M420 330 L452 330 M436 314 L436 346"/><path d="M462 392 L486 416 M486 392 L462 416"/><path d="M408 452 L440 452 M408 466 L440 466"/></g>
@@ -972,7 +980,89 @@ ${m === 'attack'
     : `<path d="M310 500 C330 540 360 540 370 520 C350 510 336 500 324 486 Z" fill="${fin1}"/>`}`;
 };
 
+// 20. 憤怒的邱老師：照使用者提供的圖做的角色——頭上冒青筋（紅色怒氣符號）、皺眉斜眼、張嘴大罵、一手叉腰、一手指向前方
+C.angryqiu = (m) => {
+  const atk = m === 'attack';
+  const skin = '#ffdcc0', hair = '#1e1c24', shirt = '#c9ccd6', shorts = '#3a5fa8';
+  // 頭髮：跟邱老師一樣的蓬蓬亂髮
+  const tufts = [];
+  for (let k = 0; k <= 28; k++) {
+    const ang = (166 + (208 * k) / 28) * Math.PI / 180;
+    const r = k % 2 ? 110 : 128;
+    tufts.push([244 + r * Math.cos(ang), 222 + r * Math.sin(ang)]);
+  }
+  let hairPath = 'M' + tufts[0][0].toFixed(1) + ' ' + tufts[0][1].toFixed(1);
+  for (let k = 1; k < tufts.length; k++) {
+    const [x0, y0] = tufts[k - 1];
+    const [x1, y1] = tufts[k];
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    const dx = mx - 244, dy = my - 222, d = Math.hypot(dx, dy);
+    hairPath += ` Q${(mx + (dx / d) * 3).toFixed(1)} ${(my + (dy / d) * 3).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  hairPath += ' L326 206 L304 190 L296 214 L280 190 L266 216 L252 190 L238 214 L226 188 L212 212 L200 192 C178 200 162 222 156 252 L134 240 Z';
+  // 紅色怒氣符號（四段彎彎的括號）
+  const anger = (cx, cy, sc) => `<g transform="translate(${cx} ${cy}) scale(${sc})">
+<circle r="30" fill="#fff" stroke-width="5"/>
+<g fill="none" stroke="#e23b30" stroke-width="8" stroke-linecap="round">
+<path d="M-20 -6 Q-7 -7 -6 -20"/><path d="M6 -20 Q7 -7 20 -6"/><path d="M20 6 Q7 7 6 20"/><path d="M-6 20 Q-7 7 -20 6"/>
+</g></g>`;
+  const reach = atk ? 30 : 0; // 出招時手指往前伸更遠
+  return `
+<!-- 張開站穩的腳：白襪＋白球鞋 -->
+<path d="M200 496 L230 496 L214 540 L184 536 Z" fill="${skin}"/>
+<path d="M262 496 L292 496 L310 536 L280 540 Z" fill="${skin}"/>
+<path d="M184 528 L216 532 L210 552 L178 548 Z" fill="#fff"/>
+<path d="M280 532 L312 528 L318 548 L286 552 Z" fill="#fff"/>
+<path d="M150 576 C146 558 162 546 182 546 C202 546 214 554 214 568 L214 582 L154 582 Z" fill="#f4f4f8"/>
+<path d="M280 568 C280 554 292 546 312 546 C332 546 348 558 344 576 L340 582 L280 582 Z" fill="#f4f4f8"/>
+<path d="M152 576 L214 576 M280 576 L342 576" fill="none" stroke="#9aa0b4" stroke-width="5"/>
+<!-- 藍短褲 -->
+<path d="M180 430 L310 430 L322 506 L256 508 L246 468 L236 508 L168 506 Z" fill="${shorts}"/>
+<!-- 叉腰的手（左） -->
+<path d="M180 340 C156 356 132 380 128 404 C126 424 150 442 176 444 L180 424 C164 420 152 412 154 402 C158 386 172 372 186 364 Z" fill="${skin}"/>
+<ellipse cx="182" cy="436" rx="16" ry="14" fill="${skin}"/>
+<!-- 灰色 T 恤 -->
+<path d="M184 326 L300 326 C316 330 330 344 336 362 L310 376 L306 442 L178 442 L176 380 L150 370 C156 348 168 332 184 326 Z" fill="${shirt}"/>
+<path d="M214 326 C222 340 262 340 270 326" fill="none" stroke="#a8acb8" stroke-width="5"/>
+<path d="M156 350 C150 358 148 366 150 372 L176 380 L180 350 Z" fill="${shirt}"/>
+<!-- 往前指的手（右） -->
+<path d="M306 344 C330 340 352 336 ${372 + reach} 334 L${374 + reach} 360 C352 364 330 370 312 376 Z" fill="${skin}"/>
+<path d="M300 334 C318 334 332 344 336 360 L314 372 C310 356 304 346 296 340 Z" fill="${shirt}"/>
+<path d="M${366 + reach} 326 C${378 + reach} 318 ${396 + reach} 320 ${402 + reach} 330 L${446 + reach} 330 C${458 + reach} 330 ${458 + reach} 346 ${446 + reach} 346 L${404 + reach} 348 C${406 + reach} 360 ${398 + reach} 372 ${384 + reach} 374 C${370 + reach} 376 ${360 + reach} 364 ${360 + reach} 350 Z" fill="${skin}"/>
+<path d="M${382 + reach} 350 C${388 + reach} 354 ${394 + reach} 356 ${400 + reach} 356 M${380 + reach} 362 C${386 + reach} 366 ${392 + reach} 366 ${398 + reach} 364" fill="none" stroke-width="4"/>
+<!-- 耳朵 -->
+<ellipse cx="146" cy="262" rx="18" ry="24" fill="${skin}"/>
+<!-- 頭 -->
+<path d="M150 216 C150 160 196 132 244 132 C296 132 340 164 340 220 C340 282 304 330 244 330 C184 330 150 286 150 216 Z" fill="${skin}"/>
+<!-- 頭髮 -->
+<path d="${hairPath}" fill="${hair}" stroke-width="5"/>
+<path d="M246 116 L250 140 M290 124 L284 146" fill="none" stroke="#4a4858" stroke-width="4"/>
+${anger(atk ? 172 : 178, atk ? 140 : 146, atk ? 1.15 : 1)}
+<!-- 生氣的濃眉（往中間壓）＋眉間皺紋 -->
+<path d="M174 ${atk ? 218 : 222} L228 ${atk ? 246 : 242}" fill="none" stroke="${hair}" stroke-width="11"/>
+<path d="M314 ${atk ? 218 : 222} L260 ${atk ? 246 : 242}" fill="none" stroke="${hair}" stroke-width="11"/>
+<path d="M238 236 L242 250 M250 236 L248 250" fill="none" stroke="#c98a6a" stroke-width="3"/>
+<!-- 斜眼瞪人：眼皮壓低、眼珠看向前方 -->
+<path d="M182 252 L222 260 C220 272 208 276 196 274 C186 272 180 262 182 252 Z" fill="#fff" stroke-width="4"/>
+<path d="M306 252 L266 260 C268 272 280 276 292 274 C302 272 308 262 306 252 Z" fill="#fff" stroke-width="4"/>
+<circle cx="212" cy="265" r="8" fill="${OUT}" stroke="none"/>
+<circle cx="296" cy="265" r="8" fill="${OUT}" stroke="none"/>
+<circle cx="214" cy="262" r="2.5" fill="#fff" stroke="none"/>
+<circle cx="298" cy="262" r="2.5" fill="#fff" stroke="none"/>
+<!-- 張大嘴罵人 -->
+<path d="M214 ${atk ? 290 : 294} C226 282 262 282 274 ${atk ? 290 : 294} C278 ${atk ? 318 : 310} 262 ${atk ? 332 : 324} 244 ${atk ? 332 : 324} C226 ${atk ? 332 : 324} 210 ${atk ? 318 : 310} 214 ${atk ? 290 : 294} Z" fill="#c2304a" stroke-width="5"/>
+<path d="M220 ${atk ? 292 : 296} C232 288 256 288 268 ${atk ? 292 : 296} L264 ${atk ? 300 : 302} C250 298 238 298 224 ${atk ? 300 : 302} Z" fill="#fff" stroke="none"/>
+<path d="M228 ${atk ? 320 : 314} Q244 ${atk ? 308 : 304} 260 ${atk ? 320 : 314} Q244 ${atk ? 328 : 320} 228 ${atk ? 320 : 314} Z" fill="#ff8aa0" stroke="none"/>
+<!-- 圓眼鏡 -->
+<circle cx="202" cy="258" r="34" fill="#ffffff" fill-opacity="0.12" stroke-width="6"/>
+<circle cx="286" cy="258" r="34" fill="#ffffff" fill-opacity="0.12" stroke-width="6"/>
+<path d="M236 256 Q244 250 252 256" fill="none" stroke-width="5"/>
+<path d="M168 254 L150 246" fill="none" stroke-width="5"/>
+<path d="M190 240 L198 236 M274 240 L282 236" fill="none" stroke="#fff" stroke-width="4"/>`;
+};
+
 const ELEMENT = {
+  angryqiu: 'anger',
   torchbun: 'fire', bubblefin: 'water', voltmoth: 'thunder', frostmochi: 'ice',
   boltshell: 'steel', puffwing: 'wind', lanternwisp: 'ghost', fantail: 'water',
   pupig: 'plunger', seth: 'sand', kuromame: 'bone', teacherqiu: 'chalk',

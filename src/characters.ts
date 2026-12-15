@@ -40,8 +40,10 @@ import lanternwispIdle from './assets/chars/lanternwisp-idle.svg';
 import lanternwispAttack from './assets/chars/lanternwisp-attack.svg';
 import fantailIdle from './assets/chars/fantail-idle.svg';
 import fantailAttack from './assets/chars/fantail-attack.svg';
+import angryqiuIdle from './assets/chars/angryqiu-idle.svg';
+import angryqiuAttack from './assets/chars/angryqiu-attack.svg';
 
-export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'chalk' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
+export type Element = 'fire' | 'plunger' | 'bone' | 'sand' | 'chomp' | 'feather' | 'apple' | 'chalk' | 'anger' | 'water' | 'grass' | 'thunder' | 'ice' | 'steel' | 'wind' | 'ghost' | 'star' | 'cheese';
 
 export interface CharacterDef {
   id: CharacterId;
@@ -324,6 +326,20 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     superLine: '大尾巴一甩 · 捲起彩色漩渦',
     idle: fantailIdle,
     attack: fantailAttack,
+  },
+  angryqiu: {
+    id: 'angryqiu',
+    nameZh: '憤怒的邱老師',
+    nameEn: 'ANGRY QIU',
+    title: 'CLASS COMMANDER',
+    color: '#e23b30',
+    glow: '#ffb0a0',
+    element: 'anger',
+    superZh: '給我好好上課呀',
+    superEn: 'PAY ATTENTION!',
+    superLine: '手指一指 · 全班立刻坐好',
+    idle: angryqiuIdle,
+    attack: angryqiuAttack,
   },
 };
 

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+<ellipse cx="250" cy="582" rx="140" ry="14" fill="#0a0f28" opacity="0.28"/>
+<g stroke="#0a0f28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g >
+<!-- 張開站穩的腳：白襪＋白球鞋 -->
+<path d="M200 496 L230 496 L214 540 L184 536 Z" fill="#ffdcc0"/>
+<path d="M262 496 L292 496 L310 536 L280 540 Z" fill="#ffdcc0"/>
+<path d="M184 528 L216 532 L210 552 L178 548 Z" fill="#fff"/>
+<path d="M280 532 L312 528 L318 548 L286 552 Z" fill="#fff"/>
+<path d="M150 576 C146 558 162 546 182 546 C202 546 214 554 214 568 L214 582 L154 582 Z" fill="#f4f4f8"/>
+<path d="M280 568 C280 554 292 546 312 546 C332 546 348 558 344 576 L340 582 L280 582 Z" fill="#f4f4f8"/>
+<path d="M152 576 L214 576 M280 576 L342 576" fill="none" stroke="#9aa0b4" stroke-width="5"/>
+<!-- 藍短褲 -->
+<path d="M180 430 L310 430 L322 506 L256 508 L246 468 L236 508 L168 506 Z" fill="#3a5fa8"/>
+<!-- 叉腰的手（左） -->
+<path d="M180 340 C156 356 132 380 128 404 C126 424 150 442 176 444 L180 424 C164 420 152 412 154 402 C158 386 172 372 186 364 Z" fill="#ffdcc0"/>
+<ellipse cx="182" cy="436" rx="16" ry="14" fill="#ffdcc0"/>
+<!-- 灰色 T 恤 -->
+<path d="M184 326 L300 326 C316 330 330 344 336 362 L310 376 L306 442 L178 442 L176 380 L150 370 C156 348 168 332 184 326 Z" fill="#c9ccd6"/>
+<path d="M214 326 C222 340 262 340 270 326" fill="none" stroke="#a8acb8" stroke-width="5"/>
+<path d="M156 350 C150 358 148 366 150 372 L176 380 L180 350 Z" fill="#c9ccd6"/>
+<!-- 往前指的手（右） -->
+<path d="M306 344 C330 340 352 336 372 334 L374 360 C352 364 330 370 312 376 Z" fill="#ffdcc0"/>
+<path d="M300 334 C318 334 332 344 336 360 L314 372 C310 356 304 346 296 340 Z" fill="#c9ccd6"/>
+<path d="M366 326 C378 318 396 320 402 330 L446 330 C458 330 458 346 446 346 L404 348 C406 360 398 372 384 374 C370 376 360 364 360 350 Z" fill="#ffdcc0"/>
+<path d="M382 350 C388 354 394 356 400 356 M380 362 C386 366 392 366 398 364" fill="none" stroke-width="4"/>
+<!-- 耳朵 -->
+<ellipse cx="146" cy="262" rx="18" ry="24" fill="#ffdcc0"/>
+<!-- 頭 -->
+<path d="M150 216 C150 160 196 132 244 132 C296 132 340 164 340 220 C340 282 304 330 244 330 C184 330 150 286 150 216 Z" fill="#ffdcc0"/>
+<!-- 頭髮 -->
+<path d="M119.8 253.0 Q124.3 244.3 134.7 234.6 Q122.4 227.5 116.0 220.1 Q122.6 212.9 135.1 206.1 Q125.0 196.1 120.8 187.3 Q129.0 182.1 142.9 178.8 Q135.7 166.5 133.8 156.9 Q143.1 153.9 157.3 154.3 Q153.5 140.5 154.2 130.8 Q163.9 130.3 177.6 134.3 Q177.4 120.1 180.6 110.8 Q190.1 112.8 202.3 120.2 Q205.8 106.4 211.2 98.3 Q219.9 102.7 229.8 112.9 Q236.7 100.5 244.0 94.0 Q251.3 100.5 258.2 112.9 Q268.1 102.7 276.8 98.3 Q282.2 106.4 285.7 120.2 Q297.9 112.8 307.4 110.8 Q310.6 120.1 310.4 134.3 Q324.1 130.3 333.8 130.8 Q334.5 140.5 330.7 154.3 Q344.9 153.9 354.2 156.9 Q352.3 166.5 345.1 178.8 Q359.0 182.1 367.2 187.3 Q363.0 196.1 352.9 206.1 Q365.4 212.9 372.0 220.1 Q365.6 227.5 353.3 234.6 Q363.7 244.3 368.2 253.0 L326 206 L304 190 L296 214 L280 190 L266 216 L252 190 L238 214 L226 188 L212 212 L200 192 C178 200 162 222 156 252 L134 240 Z" fill="#1e1c24" stroke-width="5"/>
+<path d="M246 116 L250 140 M290 124 L284 146" fill="none" stroke="#4a4858" stroke-width="4"/>
+<g transform="translate(178 146) scale(1)">
+<circle r="30" fill="#fff" stroke-width="5"/>
+<g fill="none" stroke="#e23b30" stroke-width="8" stroke-linecap="round">
+<path d="M-20 -6 Q-7 -7 -6 -20"/><path d="M6 -20 Q7 -7 20 -6"/><path d="M20 6 Q7 7 6 20"/><path d="M-6 20 Q-7 7 -20 6"/>
+</g></g>
+<!-- 生氣的濃眉（往中間壓）＋眉間皺紋 -->
+<path d="M174 222 L228 242" fill="none" stroke="#1e1c24" stroke-width="11"/>
+<path d="M314 222 L260 242" fill="none" stroke="#1e1c24" stroke-width="11"/>
+<path d="M238 236 L242 250 M250 236 L248 250" fill="none" stroke="#c98a6a" stroke-width="3"/>
+<!-- 斜眼瞪人：眼皮壓低、眼珠看向前方 -->
+<path d="M182 252 L222 260 C220 272 208 276 196 274 C186 272 180 262 182 252 Z" fill="#fff" stroke-width="4"/>
+<path d="M306 252 L266 260 C268 272 280 276 292 274 C302 272 308 262 306 252 Z" fill="#fff" stroke-width="4"/>
+<circle cx="212" cy="265" r="8" fill="#0a0f28" stroke="none"/>
+<circle cx="296" cy="265" r="8" fill="#0a0f28" stroke="none"/>
+<circle cx="214" cy="262" r="2.5" fill="#fff" stroke="none"/>
+<circle cx="298" cy="262" r="2.5" fill="#fff" stroke="none"/>
+<!-- 張大嘴罵人 -->
+<path d="M214 294 C226 282 262 282 274 294 C278 310 262 324 244 324 C226 324 210 310 214 294 Z" fill="#c2304a" stroke-width="5"/>
+<path d="M220 296 C232 288 256 288 268 296 L264 302 C250 298 238 298 224 302 Z" fill="#fff" stroke="none"/>
+<path d="M228 314 Q244 304 260 314 Q244 320 228 314 Z" fill="#ff8aa0" stroke="none"/>
+<!-- 圓眼鏡 -->
+<circle cx="202" cy="258" r="34" fill="#ffffff" fill-opacity="0.12" stroke-width="6"/>
+<circle cx="286" cy="258" r="34" fill="#ffffff" fill-opacity="0.12" stroke-width="6"/>
+<path d="M236 256 Q244 250 252 256" fill="none" stroke-width="5"/>
+<path d="M168 254 L150 246" fill="none" stroke-width="5"/>
+<path d="M190 240 L198 236 M274 240 L282 236" fill="none" stroke="#fff" stroke-width="4"/></g>
+
+</g>
+</svg>

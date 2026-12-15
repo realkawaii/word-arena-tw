@@ -49,7 +49,7 @@ export const mountCharSelect: MountFn = (root, ctx, params: CharSelectParams) =>
       const ch = CHARACTERS[id];
       const card = h('div', { class: 'cs-card' },
         h('div', { class: 'cs-card-img' }, h('img', { src: ch.idle, alt: ch.nameZh, draggable: 'false' })),
-        h('div', { class: 'cs-card-name cn-strong' }, ch.nameZh),
+        h('div', { class: 'cs-card-name cn-strong' + (ch.nameZh.length >= 5 ? ' cs-card-name-long' : '') }, ch.nameZh),
       );
       card.style.setProperty('--cs-color', ch.color);
       onTap(card, () => {

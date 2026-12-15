@@ -27,6 +27,7 @@
 .bt-identity { display: flex; align-items: center; text-align: left; min-width: 180px; }
 .bt-char-zh { font: 900 48px/52px var(--font-cn); color: #fff; -webkit-text-stroke: 1px var(--p1); text-shadow: 0 0 7px var(--p1),0 0 20px var(--p1); }
 .bt-hud-p2 .bt-char-zh { -webkit-text-stroke-color: var(--p2); text-shadow: 0 0 7px var(--p2),0 0 20px var(--p2); }
+.bt-char-zh.bt-char-zh-long { font-size: 34px; line-height: 52px; white-space: nowrap; }
 .bt-char-copy { margin-left: 11px; display: flex; flex-direction: column; align-items: flex-start; }
 .bt-char-en { font-size: 24px; font-style: italic; font-weight: 900; line-height: 27px; letter-spacing: .06em; color: var(--p1-glow); }
 .bt-hud-p2 .bt-char-en { color: var(--p2-glow); }
@@ -167,6 +168,7 @@
 .bt-plunger { width: 78px; height: 46px; border-radius: 0; background: radial-gradient(ellipse 24px 22px at 100% 50%,#d9364a 0 92%,#5a0f1c 94% 100%,transparent 101%) no-repeat,linear-gradient(#c98a4a,#c98a4a) 0 50% / 60px 9px no-repeat; filter: drop-shadow(0 0 8px #ffc27a); }
 .bt-plunger.bt-projectile-p2 { background: radial-gradient(ellipse 24px 22px at 0% 50%,#d9364a 0 92%,#5a0f1c 94% 100%,transparent 101%) no-repeat,linear-gradient(#c98a4a,#c98a4a) 100% 50% / 60px 9px no-repeat; }
 .bt-cheese { width: 58px; height: 40px; border-radius: 0; background: radial-gradient(circle at 35% 60%,#e8b42a 0 5px,transparent 6px),radial-gradient(circle at 65% 45%,#e8b42a 0 4px,transparent 5px),#ffd23f; clip-path: polygon(0 100%,100% 0,100% 100%); box-shadow: 0 0 16px #ffd23f; }
+.bt-anger { width: 56px; height: 56px; border-radius: 0; background: radial-gradient(circle,#fff 0 30%,#ff5a4a 31% 60%,#c22a20 61%); clip-path: polygon(50% 0,61% 30%,95% 20%,72% 48%,100% 70%,64% 68%,58% 100%,44% 70%,8% 86%,30% 56%,0 30%,36% 32%); filter: drop-shadow(0 0 8px #ffb0a0); }
 .bt-chalk { width: 50px; height: 50px; border-radius: 0; background: #fff; clip-path: polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%); filter: drop-shadow(0 0 8px #fff3a8); }
 .bt-apple { width: 54px; height: 54px; background: radial-gradient(circle at 34% 32%,#ffb0a0 0 10%,#e8443a 32%,#b82820 68%,transparent 72%); box-shadow: 0 0 22px #ff6a4a; }
 .bt-feather { width: 80px; height: 30px; border-radius: 100% 0; background: linear-gradient(170deg,#fff 0 45%,#9cc4ff 46% 50%,#eef4ff 51%); filter: drop-shadow(0 0 8px #fff3c0); }

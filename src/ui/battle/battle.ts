@@ -49,7 +49,7 @@ function healthHud(player: PlayerId, char: CharacterDef, params: BattleParams) {
   const hpText = h('span', { class: 'bt-hp-text' }, `${params.config.maxHp} / ${params.config.maxHp}`);
   const health = h('div', { class: 'bt-health' }, trail, fill, h('div', { class: 'bt-hp-stripes' }), hpText);
   const identity = h('div', { class: 'bt-identity' },
-    h('strong', { class: 'bt-char-zh' }, char.nameZh),
+    h('strong', { class: 'bt-char-zh' + (char.nameZh.length >= 5 ? ' bt-char-zh-long' : '') }, char.nameZh),
     h('div', { class: 'bt-char-copy' }, h('span', { class: 'bt-char-en display' }, char.nameEn), h('small', null, params.names[player] || (player === 'p1' ? '玩家一' : '玩家二'))),
   );
   const shields = h('div', { class: 'bt-shields' });
