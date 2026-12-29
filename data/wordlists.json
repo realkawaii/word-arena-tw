@@ -1,7 +1,7 @@
 {
  "app": "word-arena",
  "version": 1,
- "updatedAt": 1797302455208,
+ "updatedAt": 1798510490609,
  "lists": [
   {
    "id": "list-mx8o6ev8s0y4v",
@@ -954,6 +954,120 @@
    ],
    "createdAt": 1797301544500,
    "updatedAt": 1797301544500
+  },
+  {
+   "id": "list-my827j1mtowfm",
+   "name": "翰林B1L6",
+   "grade": "國中",
+   "unit": "翰林B1L6",
+   "words": [
+    {
+     "en": "lion",
+     "zh": "獅子"
+    },
+    {
+     "en": "over there",
+     "zh": "在那裡"
+    },
+    {
+     "en": "king",
+     "zh": "國王"
+    },
+    {
+     "en": "some",
+     "zh": "一些（的）"
+    },
+    {
+     "en": "elephant",
+     "zh": "大象"
+    },
+    {
+     "en": "so",
+     "zh": "如此地"
+    },
+    {
+     "en": "any",
+     "zh": "任何（的）"
+    },
+    {
+     "en": "tiger",
+     "zh": "老虎"
+    },
+    {
+     "en": "zebra",
+     "zh": "斑馬"
+    },
+    {
+     "en": "back",
+     "zh": "背；後面"
+    },
+    {
+     "en": "help",
+     "zh": "幫助；幫忙"
+    },
+    {
+     "en": "right",
+     "zh": "正確的"
+    },
+    {
+     "en": "monkey",
+     "zh": "猴子"
+    },
+    {
+     "en": "fox",
+     "zh": "狐狸"
+    },
+    {
+     "en": "horse",
+     "zh": "馬"
+    },
+    {
+     "en": "rat",
+     "zh": "老鼠"
+    },
+    {
+     "en": "bear",
+     "zh": "熊"
+    },
+    {
+     "en": "world",
+     "zh": "世界"
+    },
+    {
+     "en": "example",
+     "zh": "實例"
+    },
+    {
+     "en": "bug",
+     "zh": "蟲子"
+    },
+    {
+     "en": "food",
+     "zh": "食物"
+    },
+    {
+     "en": "clean up",
+     "zh": "清理；打掃"
+    },
+    {
+     "en": "full",
+     "zh": "飽的；滿的"
+    },
+    {
+     "en": "healthy",
+     "zh": "健康的"
+    },
+    {
+     "en": "thanks to",
+     "zh": "幸虧；由於"
+    },
+    {
+     "en": "lean",
+     "zh": "乾淨的"
+    }
+   ],
+   "createdAt": 1798510489242,
+   "updatedAt": 1798510489242
   }
  ],
  "deleted": {
